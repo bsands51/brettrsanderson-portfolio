@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="en">
+<head>
+  <meta charset="utf-8" />
 
   <!-- Professional entity structured data -->
   <script type="application/ld+json">
@@ -150,14 +152,14 @@
   <div class="site-shell">
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Brett Sanderson home">Brett Sanderson</a>
-      <nav aria-label="Main navigation">
+      <nav id="main-navigation" aria-label="Main navigation">
         <a href="#approach">Approach</a>
         <a href="#ai-system">AI GTM System</a>
         <a href="#portfolio">Portfolio</a>
  
         <a class="nav-contact" href="#contact">Let's chat</a>
       </nav>
-      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
     </header>
 
     <main id="top">
@@ -167,7 +169,7 @@
           <h1>Turning complex technology into <em>clear market advantage.</em></h1>
           <p class="hero-deck">I connect product strategy, sharp positioning, and go-to-market execution to help technology businesses turn innovation into commercial value.</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#selected-work">Explore my approach <span>↘</span></a>
+            <a class="button button-dark" href="#approach">Explore my approach <span aria-hidden="true">↘</span></a>
             </div>
           <div class="hero-meta"><span>New York</span><span class="meta-rule"></span><span>Ad tech · MarTech · SaaS</span></div>
         </div>
@@ -226,7 +228,7 @@
   </svg>
 </div><h3>Measure and evolve</h3><p>Use adoption, field feedback, competitive outcomes, and commercial signals to improve what happens next.</p></article>
         </div>
-        <div class="approach-note reveal"><span class="note-mark">↳</span><p><strong>The principle:</strong> product marketing shapes strategy upstream and drives execution downstream. A launch is a moment. Go-to-market is the system around it.</p></div>
+        <div class="approach-note reveal"><p>Product marketing shapes strategy upstream and drives execution downstream. A launch is a moment. Go-to-market is the system around it.</p></div>
       </section>
 
       <section class="ai-section" id="ai-system">
@@ -250,7 +252,7 @@
       <span class="node-kicker">01 / DIRECTION</span>
       <strong>Human direction</strong>
       <small>Business goals, priorities, and judgment</small>
-      <b class="node-arrow">VIEW DETAILS <span class="system-node-icon" aria-hidden="true">+</span></b>
+      <b class="node-arrow"><span class="system-node-icon" aria-hidden="true">+</span></b>
     </button>
 
     <div class="flow-connector"><span></span></div>
@@ -259,7 +261,7 @@
       <span class="node-kicker">02 / CONTEXT</span>
       <strong>Strategic context</strong>
       <small>Positioning, messaging, and knowledge</small>
-      <b class="node-arrow">VIEW DETAILS <span class="system-node-icon" aria-hidden="true">+</span></b>
+      <b class="node-arrow"><span class="system-node-icon" aria-hidden="true">+</span></b>
     </button>
 
     <div class="flow-connector"><span></span></div>
@@ -268,7 +270,7 @@
       <span class="node-kicker">03 / WORKFLOWS</span>
       <strong>Connected workflows</strong>
       <small>Repeatable processes across GTM</small>
-      <b class="node-arrow">VIEW DETAILS <span class="system-node-icon" aria-hidden="true">+</span></b>
+      <b class="node-arrow"><span class="system-node-icon" aria-hidden="true">+</span></b>
     </button>
 
     <div class="flow-connector"><span></span></div>
@@ -277,7 +279,7 @@
       <span class="node-kicker">04 / ACTIVATION</span>
       <strong>GTM execution</strong>
       <small>Faster delivery, consistent execution</small>
-      <b class="node-arrow">VIEW DETAILS <span class="system-node-icon" aria-hidden="true">+</span></b>
+      <b class="node-arrow"><span class="system-node-icon" aria-hidden="true">+</span></b>
     </button>
   </div>
 
@@ -292,7 +294,6 @@
         <p id="detail-example">Clear priorities, defined objectives, and a focused direction for GTM execution.</p>
       </div>
     </div>
-    <span class="detail-spark">✦</span>
   </div>
 
   <div class="system-principles">
@@ -380,7 +381,7 @@
         <a class="linkedin-contact" href="https://www.linkedin.com/in/brettrsanderson/" target="_blank" rel="noopener noreferrer"><span class="linkedin-mini">in</span> Connect on LinkedIn <span aria-hidden="true">↗</span></a><span class="resume-note">Résumé available upon request.</span></div></div></section>
     </main>
 
-    <footer class="site-footer section-wrap"><a class="wordmark" href="#top" aria-label="Back to top">Brett Sanderson</a><div class="footer-credit"><span>Designed and built by Brett Sanderson using Claude, GitHub, Vercel, and GoDaddy.</span><span>© <span id="year"></span> Brett Sanderson. All rights reserved.</span></div><a class="footer-top" href="#top">Back to top</a></footer>
+    <footer class="site-footer section-wrap"><a class="wordmark" href="#top" aria-label="Back to top">Brett Sanderson</a><div class="footer-credit"><span>Designed, built, and deployed by Brett Sanderson using Claude, GitHub, and Vercel.</span><span>© <span id="year"></span> Brett Sanderson. All rights reserved.</span></div><a class="footer-top" href="#top">Back to top</a></footer>
   </div>
   <script src="script.js"></script>
 </body>
