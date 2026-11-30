@@ -34,8 +34,10 @@
 .footer-top:hover { color: var(--ink) !important; }
 
 /* Wordmark refinement: let the name carry the identity. */
-.wordmark{font-weight:750;letter-spacing:-.65px;color:var(--ink)}
-.site-footer .wordmark{font-weight:750}
+.wordmark{font-size:26px;font-weight:750;letter-spacing:-1px;color:var(--ink)}
+.site-header .wordmark{font-size:26px}
+@media(max-width:680px){.site-header .wordmark{font-size:23px}}
+.site-footer .wordmark{font-size:19px;font-weight:750;letter-spacing:-.65px}
 
 
 .nav-contact {
