@@ -565,3 +565,25 @@ html body .reveal.visible {
     padding: 18px;
   }
 }
+.work-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.work-main {
+  min-width: 0;
+}
+
+.work-link {
+  justify-self: end;
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  .work-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .work-link {
+    justify-self: start;
+  }
+}
