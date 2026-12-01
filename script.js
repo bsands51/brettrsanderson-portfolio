@@ -2,28 +2,28 @@
 const layerContent = {
   direction: {
 
-    label: 'STAGE 01 · THE STARTING POINT',
+    label: '1. DIRECTION',
     title: 'Strategy starts with human direction.',
     copy: 'Business objectives, market realities, and commercial priorities establish what the GTM system needs to accomplish. Human judgment sets the direction; AI helps accelerate the work that follows.',
     example: 'Clear priorities, defined objectives, and a focused direction for GTM execution.'
   },
   foundation: {
 
-    label: 'STAGE 02 · THE STRATEGIC FOUNDATION',
+    label: '2. CONTEXT',
     title: 'Strategic context creates consistency.',
     copy: 'A defined foundation keeps the work anchored to the right positioning, voice, priorities, and standards. AI can accelerate execution because the strategic direction is already clear.',
     example: 'Consistent positioning, approved messaging, and a reliable source of strategic knowledge.'
   },
   execution: {
     
-    label: 'STAGE 03 · THE WORKFLOW ENGINE',
+    label: '3. WORKFLOWS',
     title: 'Connected workflows turn strategy into useful work.',
     copy: 'Repeatable workflows connect different GTM needs, from seller readiness and content development to research and operational follow-through. Each workflow builds on the same strategic foundation rather than operating as a disconnected task.',
     example: 'Repeatable processes for sales enablement, content, research, and GTM operations.'
   },
   activation: {
 
-    label: 'STAGE 04 · COMMERCIAL ACTIVATION',
+    label: '4. ACTIVATION',
     title: 'The output has to work in the real world.',
     copy: 'The measure is not how much content gets generated. It is whether teams can use the work, tell a consistent story, respond to buyers, and move opportunities forward.',
     example: 'Usable sales tools, consistent market-facing content, and execution tied to business priorities.'
