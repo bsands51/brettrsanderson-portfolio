@@ -2112,6 +2112,12 @@ font: 700 18px/1.4 var(--sans);
   max-width: 100%;
 }
 
+@media (min-width: 901px) {
+  #contact .contact-actions {
+    margin-top: 32px;
+  }
+}
+
 #contact .contact-actions .button-dark,
 #contact .contact-actions .linkedin-contact {
   display: flex;
