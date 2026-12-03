@@ -1509,9 +1509,12 @@ body { font-size: 18px; line-height: 1.65; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   #approach .approach-card:nth-child(1) .card-icon svg > :first-child,
   #approach .approach-card:nth-child(1) .card-icon svg > :last-child { transform-origin:20px 20px; }
-  #approach .approach-card:nth-child(1):hover .card-icon svg > :first-child { transform:scale(1.28); }
-  #approach .approach-card:nth-child(1):hover .card-icon svg > :nth-child(2) { transform:translate(2px,2px); }
-  #approach .approach-card:nth-child(1):hover .card-icon svg > :last-child { transform:scale(1.55); }
+  #approach .approach-card:nth-child(1):hover .card-icon svg > :first-child { transform:none; }
+  #approach .approach-card:nth-child(1):hover .card-icon svg > :nth-child(2) { transform:none; }
+  #approach .approach-card:nth-child(1):hover .card-icon svg > :last-child {
+    transform:scale(1.35);
+    vector-effect:non-scaling-stroke;
+  }
   #approach .approach-card:nth-child(2):hover .card-icon svg > :first-child { transform:translateY(-5px); }
   #approach .approach-card:nth-child(2):hover .card-icon svg > :last-child { transform:translateY(5px); }
     #approach .approach-card:nth-child(3):hover .card-icon svg > circle {
