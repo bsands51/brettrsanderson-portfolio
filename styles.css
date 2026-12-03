@@ -1507,28 +1507,48 @@ body { font-size: 18px; line-height: 1.65; }
   #approach .approach-card:hover .card-icon { background:#d3e0f2; }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  #approach .approach-card:nth-child(1) .card-icon svg > :first-child,
-  #approach .approach-card:nth-child(1) .card-icon svg > :last-child { transform-origin:20px 20px; }
-   #approach .approach-card:nth-child(1):hover .card-icon svg {
-    transform:scale(1.25);
-  }
-  #approach .approach-card:nth-child(2):hover .card-icon svg > :first-child { transform:translateY(-5px); }
-  #approach .approach-card:nth-child(2):hover .card-icon svg > :last-child { transform:translateY(5px); }
+  #approach .approach-card:hover .search-lens {
+  animation: search-zoom 950ms cubic-bezier(.2,.75,.25,1) both;
+}
+#approach .approach-card:hover .search-plus {
+  animation: search-plus 950ms ease both;
+}
+#approach .approach-card:hover .search-detail {
+  animation: search-reveal 950ms ease both;
+}
+#approach .approach-card:hover .search-focus {
+  animation: search-focus 950ms ease-out both;
+}
+  #approach .approach-card:hover .diff-center {
+  animation: diff-vanish 900ms ease both;
+}
+#approach .approach-card:hover .diff-diamond {
+  animation: diff-distinct 900ms ease both;
+}
+#approach .approach-card:hover .diff-peers {
+  animation: diff-recede 900ms ease both;
+}
+#approach .approach-card:hover .diff-halo {
+  animation: diff-pulse 900ms ease-out both;
+}
       #approach .approach-card:nth-child(3):hover .power-symbol {
     animation: power-press 650ms ease both;
   }
   #approach .approach-card:nth-child(3):hover .power-pulse {
     animation: power-pulse 650ms ease-out both;
   }
-  #approach .approach-card:nth-child(4) .card-icon svg > :nth-child(2),
-  #approach .approach-card:nth-child(4) .card-icon svg > :last-child {
-    transform-origin:13px 29px;
-    vector-effect:non-scaling-stroke;
-  }
-  #approach .approach-card:nth-child(4):hover .card-icon svg > :nth-child(2),
-  #approach .approach-card:nth-child(4):hover .card-icon svg > :last-child {
-    transform:scale(1.25,1.4);
-  }
+  #approach .approach-card:hover .measure-original {
+  animation: measure-original 850ms ease both;
+}
+#approach .approach-card:hover .measure-growth {
+  animation: measure-draw 850ms ease both;
+}
+#approach .approach-card:hover .measure-arrow {
+  animation: measure-arrow 850ms ease both;
+}
+#approach .approach-card:hover .measure-endpoint {
+  animation: measure-pulse 850ms ease-out both;
+}
 }
 @media(max-width:680px) {
   #approach .approach-grid { gap:12px; }
@@ -1766,5 +1786,172 @@ body { font-size: 18px; line-height: 1.65; }
   100% {
     opacity: 0;
     transform: scale(1.55);
+  }
+}
+
+/* Approach: purposeful icon microinteractions */
+
+/* Understand the market */
+#approach .search-lens,
+#approach .search-plus,
+#approach .search-detail,
+#approach .search-focus {
+  transform-box: view-box;
+  transform-origin: 20px 20px;
+}
+
+#approach .search-detail,
+#approach .search-focus {
+  opacity: 0;
+}
+
+#approach .search-detail circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+@keyframes search-zoom {
+  0%, 100% { transform: none; }
+  35%, 72% {
+    transform: translate(1.5px, 1.5px) scale(1.23);
+  }
+}
+
+@keyframes search-plus {
+  0%, 100% { opacity: 1; }
+  30%, 78% { opacity: 0; }
+}
+
+@keyframes search-reveal {
+  0%, 20%, 100% {
+    opacity: 0;
+    transform: scale(.5);
+  }
+  40%, 72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes search-focus {
+  0%, 30% {
+    opacity: 0;
+    transform: scale(.8);
+  }
+  42% { opacity: .65; }
+  75%, 100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* Define differentiation */
+#approach .diff-center,
+#approach .diff-diamond,
+#approach .diff-halo {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+}
+
+#approach .diff-diamond,
+#approach .diff-halo {
+  opacity: 0;
+}
+
+@keyframes diff-vanish {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  30%, 80% {
+    opacity: 0;
+    transform: scale(.4);
+  }
+}
+
+@keyframes diff-distinct {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(.5);
+  }
+  40%, 75% {
+    opacity: 1;
+    transform: scale(1);
+    fill: currentColor;
+  }
+}
+
+@keyframes diff-recede {
+  0%, 100% { opacity: 1; }
+  35%, 75% { opacity: .3; }
+}
+
+@keyframes diff-pulse {
+  0%, 35% {
+    opacity: 0;
+    transform: scale(.7);
+  }
+  45% { opacity: .7; }
+  85%, 100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+
+/* Measure and evolve */
+#approach .measure-growth,
+#approach .measure-arrow,
+#approach .measure-endpoint {
+  opacity: 0;
+}
+
+#approach .measure-growth {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+#approach .measure-endpoint {
+  transform-box: view-box;
+  transform-origin: 41px 7px;
+}
+
+@keyframes measure-original {
+  0%, 100% { opacity: 1; }
+  10%, 85% { opacity: 0; }
+}
+
+@keyframes measure-draw {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 100;
+  }
+  10% {
+    opacity: 1;
+    stroke-dashoffset: 100;
+  }
+  65%, 85% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes measure-arrow {
+  0%, 55%, 100% { opacity: 0; }
+  65%, 85% { opacity: 1; }
+}
+
+@keyframes measure-pulse {
+  0%, 60% {
+    opacity: 0;
+    transform: scale(.3);
+  }
+  70% { opacity: .7; }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
   }
 }
