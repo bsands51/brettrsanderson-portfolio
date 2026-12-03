@@ -926,7 +926,7 @@ html body .reveal.visible {
   --ease-refined: cubic-bezier(.2,.75,.25,1);
 }
 body { font-size: 18px; line-height: 1.65; }
-.hero { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 24px; min-height: 680px; padding-block: 80px 88px; }
+.hero { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 24px; min-height: 600px; padding-block: 40px 64px; }
 .site-header .brand-lockup {
   display: flex;
   flex-direction: column;
@@ -945,12 +945,6 @@ body { font-size: 18px; line-height: 1.65; }
   font-weight: 500;
   line-height: 1.4;
   color: var(--muted);
-}
-
-.brand-descriptor::before {
-  content: '✦';
-  color: var(--accent);
-  margin-right: 5px;
 }
 
 @media (min-width: 681px) and (max-width: 900px) {
