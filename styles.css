@@ -1688,3 +1688,30 @@ body { font-size: 18px; line-height: 1.65; }
     gap: 4px;
   }
 }
+/* Balanced satellite positioning */
+@media (min-width: 1001px) {
+  .hero-art .art-label {
+    translate: -50% -50%;
+  }
+
+  .hero-art .label-one {
+    top: 15.36%;
+    left: 30%;
+    right: auto;
+    bottom: auto;
+  }
+
+  .hero-art .label-two {
+    top: 50%;
+    left: 90%;
+    right: auto;
+    bottom: auto;
+  }
+
+  .hero-art .label-three {
+    top: 84.64%;
+    left: 30%;
+    right: auto;
+    bottom: auto;
+  }
+}
