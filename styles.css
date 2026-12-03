@@ -966,7 +966,7 @@ body { font-size: 18px; line-height: 1.65; }
 .button span { display: inline-block; transition: transform 220ms var(--ease-refined); }
 @media (hover:hover) {
   .button:hover,.nav-contact:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(25,33,61,.15); }
-  .hero-actions .button:hover span { transform: translate(2px,3px); }
+  .hero-actions .button:hover span { transform: translateY(3px); }
   .contact-actions .button:hover span { transform: translate(3px,-3px); }
   .site-header nav a:not(.nav-contact) { position: relative; }
   .site-header nav a:not(.nav-contact)::after { content:''; position:absolute; left:0; right:0; bottom:-5px; height:1px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform 220ms var(--ease-refined); }
@@ -1140,7 +1140,7 @@ body { font-size: 18px; line-height: 1.65; }
 #portfolio .work-link { display:flex; justify-content:space-between; align-items:center; gap:12px; width:auto; height:auto; min-height:56px; margin:0 24px; padding:18px 0 20px; border:0; border-top:1px solid var(--line); font-size:18px; font-weight:700; background:transparent; color:var(--accent); }
 #portfolio .work-link span { font-size:22px; transition:transform 250ms var(--ease-refined); }
 #portfolio .work-link:focus-visible { outline-offset:-3px; }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) { #portfolio .work-item:hover { border-color:var(--line-strong); box-shadow:0 12px 28px rgba(25,33,61,.07); } #portfolio .work-item:hover .work-art svg { transform:scale(1.045); } #portfolio .work-link:hover span { transform:translate(3px,-3px); } }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) { #portfolio .work-item:hover { border-color:var(--line-strong); box-shadow:0 12px 28px rgba(25,33,61,.07); } #portfolio .work-item:hover .work-art svg { transform:scale(1.045); } #portfolio .work-link:hover span { transform:translateY(-3px); } }
 @media(max-width:900px) { #portfolio .work-list { grid-template-columns:repeat(3,minmax(260px,1fr)); overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:16px; } #portfolio .work-item { scroll-snap-align:start; } }
 @media(max-width:680px) { #portfolio .work-list { grid-template-columns:repeat(3,minmax(0,85%)); gap:16px; } #portfolio .work-main { padding:20px; } #portfolio .work-link { margin-inline:20px; } }
 @media(prefers-reduced-motion:reduce) { #portfolio .work-item,#portfolio .work-art svg,#portfolio .work-link span { transition:none; } }
@@ -1723,6 +1723,6 @@ body { font-size: 18px; line-height: 1.65; }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   #portfolio .work-item:last-child .work-link:hover span {
-    transform: translate(3px, 3px);
+    transform: translateY(3px);
   }
 }
