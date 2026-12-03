@@ -990,3 +990,57 @@ body { font-size: 18px; line-height: 1.65; }
 .motion-toggle:hover { color:var(--accent); border-color:var(--accent); }
 .motion-toggle:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
 @media(prefers-reduced-motion:reduce){.motion-toggle{display:none;}}
+
+/* Phase 3A: AI GTM interface. Scoped to preserve the approved site. */
+#ai-system .system-visual { border-radius: 10px; padding: clamp(18px,3vw,36px); background: radial-gradient(ellipse at 95% 0%,rgba(62,96,188,.13),transparent 65%),var(--dark-panel); }
+#ai-system .system-topline { align-items:center; margin-bottom:24px; font:500 14px/1.5 var(--sans); letter-spacing:0; }
+#ai-system .stage-progress { font-variant-numeric:tabular-nums; color:var(--dark-muted); }
+#ai-system .stage-progress b { color:var(--accent-light); font-weight:600; }
+#ai-system .system-flow { grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr); gap:6px; }
+#ai-system .system-node { border-radius:6px; border-top-width:1px; min-height:190px; padding:20px 16px 16px; }
+#ai-system .node-kicker { font:500 14px/1.2 var(--sans); font-variant-numeric:tabular-nums; color:var(--accent-light); margin-bottom:18px; }
+#ai-system .system-node strong { font:600 19px/1.3 var(--display); letter-spacing:-.025em; }
+#ai-system .system-node small { font-size:15px; }
+#ai-system .system-node.active { box-shadow:inset 0 3px var(--accent-light),0 8px 28px rgba(8,14,32,.2); }
+#ai-system .system-node.active::after { content:none; }
+#ai-system .node-arrow { position:static; padding:16px 0 0; }
+#ai-system .node-arrow span { transition:transform 220ms var(--ease-refined),background 220ms ease; }
+#ai-system .system-node.active .node-arrow span { background:var(--accent-light); color:var(--midnight); transform:rotate(45deg); }
+#ai-system .flow-connector { position:relative; background:var(--dark-line); }
+#ai-system .flow-connector::before { content:''; position:absolute; inset:0; background:var(--accent-light); transform:scaleX(0); transform-origin:left; transition:transform 350ms var(--ease-refined); }
+#ai-system .flow-connector.traversed::before { transform:scaleX(1); }
+#ai-system .flow-connector span { border-color:var(--dark-muted); transition:border-color 220ms ease; }
+#ai-system .flow-connector.traversed span { border-color:var(--accent-light); }
+#ai-system .system-detail { margin-top:32px; padding:28px 0 0; }
+#ai-system .detail-label { font:500 14px/1.4 var(--sans); letter-spacing:0; }
+#ai-system .system-detail h3 { font:600 clamp(24px,2.5vw,32px)/1.25 var(--display); letter-spacing:-.035em; margin:12px 0; }
+#ai-system .system-detail p { font-size:18px; line-height:1.65; max-width:900px; }
+#ai-system .detail-example { border-radius:0 6px 6px 0; padding:18px 22px; background:rgba(135,174,222,.07); }
+#ai-system .detail-example > span { font:600 14px/1.4 var(--sans); letter-spacing:0; }
+#ai-system .detail-example p { font-size:17px; }
+#ai-system .principles-grid { border:0; gap:24px; }
+#ai-system .principle-item { padding:0; gap:12px; }
+#ai-system .principle-item + .principle-item { padding-left:24px; }
+@media(max-width:1000px) {
+ #ai-system .system-flow { grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr); gap:12px; }
+ #ai-system .system-flow .flow-connector { display:block; width:auto; height:1px; min-width:0; justify-self:stretch; }
+ #ai-system .system-flow .node-foundation + .flow-connector { display:none; }
+ #ai-system .system-flow .node-execution { grid-column:1; }
+ #ai-system .system-flow .node-output { grid-column:3; }
+ #ai-system .system-node { min-height:160px; }
+}
+@media(max-width:680px) {
+ #ai-system .system-flow { grid-template-columns:minmax(0,1fr); gap:8px; }
+ #ai-system .system-flow .system-node { grid-column:1; min-height:0; padding:16px 52px 16px 16px; }
+ #ai-system .node-kicker { margin-bottom:8px; }
+ #ai-system .node-arrow { position:absolute; right:14px; left:auto; top:50%; bottom:auto; width:auto; padding:0; transform:translateY(-50%); }
+ #ai-system .system-flow .flow-connector { display:block; width:1px; height:14px; justify-self:center; }
+ #ai-system .flow-connector::before { transform:scaleY(0); transform-origin:top; }
+ #ai-system .flow-connector.traversed::before { transform:scaleY(1); }
+ #ai-system .flow-connector span { top:auto; bottom:0; right:-3px; transform:rotate(135deg); }
+ #ai-system .system-detail p { font-size:16px; }
+}
+@media(max-width:760px) {
+ #ai-system .principle-item + .principle-item { padding:18px 0 0; }
+ #ai-system .principles-grid { gap:18px; }
+}
