@@ -371,7 +371,7 @@
 .detail-example > span {
   display: block;
   margin-bottom: 8px;
-  color: #a9cfc5;
+  color: var(--accent-light);
   font: 9px var(--mono);
   letter-spacing: 1px;
 }
