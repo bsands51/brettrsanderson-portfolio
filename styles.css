@@ -2059,12 +2059,13 @@ font: 700 18px/1.4 var(--sans);
   z-index: -1;
 }
 
-/* Signature node and horizontal line */
+/* Signature node and forward-motion trail */
 #contact .contact-profile h2::before {
   content: '';
   display: block;
   width: 7px;
   height: 7px;
+  margin-left: 68px;
   margin-bottom: 24px;
   border-radius: 50%;
   background: var(--accent);
@@ -2079,13 +2080,13 @@ font: 700 18px/1.4 var(--sans);
   content: '';
   position: absolute;
   top: 3px;
-  left: 20px;
-  width: 48px;
+  left: 0;
+  width: 55px;
   height: 1px;
   background: linear-gradient(
     90deg,
-    var(--glacier),
-    transparent
+    transparent,
+    var(--glacier)
   );
 }
 
