@@ -2239,3 +2239,12 @@ font: 700 18px/1.4 var(--sans);
     right: -170px;
   }
 }
+/* AI section: align headline and supporting copy */
+#ai-system .ai-heading {
+  align-items: center;
+}
+
+#ai-system .ai-heading h2,
+#ai-system .ai-heading > p {
+  margin-block: 0;
+}
