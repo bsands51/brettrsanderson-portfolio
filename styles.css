@@ -2015,3 +2015,111 @@ font: 700 18px/1.4 var(--sans);
     transform: scale(1.8);
   }
 }
+/* Contact: signature closing panel */
+#contact .contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: linear-gradient(
+    110deg,
+    var(--surface) 0%,
+    #EDF2F8 52%,
+    #D4E1F2 100%
+  );
+}
+
+/* Orbital geometry */
+#contact .contact-card::before {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 380px;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid rgba(135,174,222,.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#contact .contact-card::after {
+  content: '';
+  position: absolute;
+  width: 380px;
+  height: 250px;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%) rotate(-38deg);
+  border: 1px solid rgba(135,174,222,.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Signature node and horizontal line */
+#contact .contact-profile h2::before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(62,96,188,.12);
+}
+
+#contact .contact-profile h2 {
+  position: relative;
+}
+
+#contact .contact-profile h2::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 20px;
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    var(--glacier),
+    transparent
+  );
+}
+
+/* Headline accent */
+#contact .contact-card h2 em {
+  font-style: normal;
+  color: var(--lapis);
+}
+
+/* Keep content above the orbital geometry */
+#contact .contact-profile,
+#contact .contact-actions {
+  position: relative;
+  z-index: 1;
+}
+
+/* Primary CTA */
+#contact .button-dark {
+  padding: 17px 22px;
+  border-radius: 5px;
+  font-weight: 600;
+}
+
+@media (hover:hover) {
+  #contact .button-dark:hover {
+    background: var(--lapis);
+  }
+}
+
+/* Mobile orbital positioning */
+@media (max-width: 680px) {
+  #contact .contact-card::before,
+  #contact .contact-card::after {
+    top: 85%;
+    right: -170px;
+  }
+}
