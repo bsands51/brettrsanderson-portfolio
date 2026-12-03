@@ -1524,8 +1524,15 @@ body { font-size: 18px; line-height: 1.65; }
   #approach .approach-card:nth-child(3):hover .card-icon svg > path {
     transform:none;
   }
+  #approach .approach-card:nth-child(4) .card-icon svg > :nth-child(2),
+  #approach .approach-card:nth-child(4) .card-icon svg > :last-child {
+    transform-origin:13px 29px;
+    vector-effect:non-scaling-stroke;
+  }
   #approach .approach-card:nth-child(4):hover .card-icon svg > :nth-child(2),
-  #approach .approach-card:nth-child(4):hover .card-icon svg > :last-child { transform:translateY(-5px) scaleY(1.12); }
+  #approach .approach-card:nth-child(4):hover .card-icon svg > :last-child {
+    transform:scale(1.12,1.2);
+  }
 }
 @media(max-width:680px) {
   #approach .approach-grid { gap:12px; }
