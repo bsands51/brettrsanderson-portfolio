@@ -2248,3 +2248,8 @@ font: 700 18px/1.4 var(--sans);
 #ai-system .ai-heading > p {
   margin-block: 0;
 }
+/* Header: optical alignment of signature node */
+.site-header .brand-star {
+  position: relative;
+  top: -1px;
+}
