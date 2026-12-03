@@ -93,3 +93,23 @@ if ('IntersectionObserver' in window) {
 } else {
   revealItems.forEach((item) => item.classList.add('visible'));
 }
+
+// Pause ambient motion on demand and while the illustration is off screen.
+const orbitalArt = document.querySelector('.hero-art');
+const motionToggle = document.querySelector('.motion-toggle');
+if (orbitalArt && motionToggle) {
+  let paused = false;
+  let inView = true;
+  const syncMotion = () => orbitalArt.classList.toggle('motion-paused', paused || !inView || document.hidden);
+  motionToggle.addEventListener('click', () => {
+    paused = !paused;
+    motionToggle.setAttribute('aria-pressed', String(paused));
+    motionToggle.setAttribute('aria-label', paused ? 'Resume orbital animation' : 'Pause orbital animation');
+    motionToggle.textContent = paused ? '▶' : 'Ⅱ';
+    syncMotion();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; syncMotion(); }).observe(orbitalArt);
+  }
+  document.addEventListener('visibilitychange', syncMotion);
+}
