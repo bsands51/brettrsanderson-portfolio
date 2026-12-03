@@ -1494,3 +1494,6 @@ body { font-size: 18px; line-height: 1.65; }
 @media (prefers-reduced-motion:reduce) {
   #approach .approach-grid .approach-card,#approach .approach-card .card-icon,#approach .card-icon svg > * { transition:none; }
 }
+.contact-card {
+  border-radius: 8px;
+}
