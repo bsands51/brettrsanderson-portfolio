@@ -1584,8 +1584,8 @@ body { font-size: 18px; line-height: 1.65; }
 #ai-system .insight-callout > .insight-label {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font: 600 14px/1.4 var(--sans);
+gap: 10px;
+font: 700 18px/1.4 var(--sans);
   letter-spacing: 0;
   text-transform: none;
   margin: 0;
@@ -1600,8 +1600,8 @@ body { font-size: 18px; line-height: 1.65; }
 }
 
 .insight-label svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
 }
 
