@@ -1,4 +1,4 @@
-
+.site-header .wordmark{font-size:30px}
 :root {
   /* Ruri — core brand palette */
   --midnight: #19213D;
@@ -329,8 +329,8 @@
 
 /* Wordmark refinement: let the name carry the identity. */
 .wordmark{font-size:26px;font-weight:750;letter-spacing:-1px;color:var(--ink)}
-.site-header .wordmark{font-size:26px}
-@media(max-width:680px){.site-header .wordmark{font-size:23px}}
+.site-header .wordmark{font-size:30px}
+@media(max-width:680px){.site-header .wordmark{font-size:25px}}
 .site-footer .wordmark{font-size:19px;font-weight:750;letter-spacing:-.65px}
 
 
@@ -942,7 +942,7 @@ body { font-size: 18px; line-height: 1.65; }
 
 .brand-descriptor {
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.4;
   color: var(--muted);
