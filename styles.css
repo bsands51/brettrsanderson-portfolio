@@ -748,26 +748,35 @@ html body .reveal.visible {
   display: inline-block;
   margin-right: 8px;
   color: var(--accent);
-  font-style: normal;
-  font-size: 11px;
-  line-height: 1;
+ 
+  /* Global signature node */
+.signature-star,
+.art-label i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(62, 96, 188, .12);
+  font-size: 0;
+  line-height: 0;
+  vertical-align: middle;
+  flex-shrink: 0;
 }
 
 .art-label i::before {
-  content: "✦";
-  font-size: 14px;
+  content: none;
 }
 
 .ai-section .signature-star,
 .about-band .signature-star {
-  color: var(--accent-light);
+  background: var(--accent-light);
+  box-shadow: 0 0 0 4px rgba(135, 174, 222, .15);
 }
 
-
 .signature-star {
-  display: inline-block;
-  margin-right: 5px;
-  font-size: 12px;
+  margin-right: 8px;
 }
 
 
@@ -1703,8 +1712,16 @@ font: 700 18px/1.4 var(--sans);
 }
 
 .brand-star {
-  color: var(--accent);
-  font-size: 12px;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(62, 96, 188, .12);
+  font-size: 0;
+  line-height: 0;
 }
 
 @media (max-width: 680px) {
