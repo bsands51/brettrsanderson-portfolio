@@ -43,6 +43,9 @@ function selectStage(index, animate = true) {
     item.setAttribute('aria-pressed', String(i === index));
   });
   connectors.forEach((connector, i) => connector.classList.toggle('traversed', i < index));
+  const railProgress = document.querySelector('#rail-progress');
+  if (railProgress) railProgress.style.width = `${(index / Math.max(1, systemNodes.length - 1)) * 100}%`;
+  document.querySelectorAll('.rail-point').forEach((point, i) => { point.classList.toggle('is-current', i === index); point.classList.toggle('is-past', i < index); });
   document.querySelector('#stage-current').textContent = String(index + 1).padStart(2, '0');
   detail.querySelector('.detail-label').textContent = content.label;
   detail.querySelector('#detail-title').textContent = content.title;
