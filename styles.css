@@ -2188,9 +2188,25 @@ font: 700 18px/1.4 var(--sans);
   white-space: nowrap;
 }
 
+/* Consistent contact button interactions */
+#contact .contact-actions .button-dark,
+#contact .contact-actions .linkedin-contact {
+  transform: none;
+  transition: background 250ms ease,
+              border-color 250ms ease,
+              box-shadow 250ms ease;
+}
+
 @media (hover:hover) {
+  #contact .contact-actions .button-dark:hover,
+  #contact .contact-actions .linkedin-contact:hover {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(25,33,61,.10);
+  }
+
   #contact .contact-actions .button-dark:hover {
     background: var(--lapis);
+    border-color: var(--lapis);
   }
 
   #contact .contact-actions .linkedin-contact:hover {
@@ -2202,7 +2218,9 @@ font: 700 18px/1.4 var(--sans);
     transform: translate(2px, -2px);
   }
 
-  #contact .contact-actions a:hover .contact-button-label {
+  #contact .contact-actions a:hover .contact-button-label,
+  #contact .contact-actions a:hover .contact-mail-icon,
+  #contact .contact-actions a:hover .linkedin-mini {
     transform: none;
   }
 }
