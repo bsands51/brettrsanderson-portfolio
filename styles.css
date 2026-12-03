@@ -2102,16 +2102,108 @@ font: 700 18px/1.4 var(--sans);
   z-index: 1;
 }
 
-/* Primary CTA */
-#contact .button-dark {
-  padding: 17px 22px;
+/* Contact: matched CTA buttons */
+#contact .contact-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  width: 200px;
+  max-width: 100%;
+}
+
+#contact .contact-actions .button-dark,
+#contact .contact-actions .linkedin-contact {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+  padding: 0 16px;
+  margin: 0;
+  border: 1px solid transparent;
   border-radius: 5px;
-  font-weight: 600;
+  font: 600 15px/1 var(--sans);
+  text-decoration: none;
+  transition: background 250ms ease, border-color 250ms ease;
+}
+
+#contact .contact-actions .button-dark {
+  background: var(--midnight);
+  color: #fff;
+}
+
+#contact .contact-actions .linkedin-contact {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--midnight);
+}
+
+#contact .contact-mail-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#contact .linkedin-mini {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #0A66C2;
+  color: #fff;
+  font: 700 14px/1 Arial, sans-serif;
+  letter-spacing: -1px;
+}
+
+#contact .contact-button-label {
+  flex: 1;
+  text-align: left;
+  transform: none;
+}
+
+#contact .contact-arrow {
+  margin-left: auto;
+  font-size: 18px;
+  transition: transform 250ms ease;
+}
+
+#contact .resume-note {
+  width: 100%;
+  margin: 2px 0 0;
+  text-align: center;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
 @media (hover:hover) {
-  #contact .button-dark:hover {
+  #contact .contact-actions .button-dark:hover {
     background: var(--lapis);
+  }
+
+  #contact .contact-actions .linkedin-contact:hover {
+    background: #E3EAF3;
+    border-color: var(--lapis);
+  }
+
+  #contact .contact-actions a:hover .contact-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  #contact .contact-actions a:hover .contact-button-label {
+    transform: none;
   }
 }
 
