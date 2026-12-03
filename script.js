@@ -92,21 +92,21 @@ if (year) {
   year.textContent = new Date().getFullYear();
 }
 
-const revealItems = document.querySelectorAll('.reveal');
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+// Progressive enhancement: content remains visible even if JavaScript fails.
+const revealItems = document.querySelectorAll('.reveal:not(.hero-copy):not(.hero-art)');
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const item = entry.target;
+      if (item.animate && !item.contains(document.activeElement)) {
+        const stagger = item.matches('.approach-card,.work-item') ? [...item.parentElement.children].indexOf(item) * 55 : 0;
+        item.animate([{opacity:.65, translate:'0 10px'}, {opacity:1, translate:'0 0'}], {duration:420, delay:stagger, easing:'cubic-bezier(.2,.75,.25,1)'});
       }
+      observer.unobserve(item);
     });
-  }, { threshold: 0.12 });
-
-  revealItems.forEach((item) => observer.observe(item));
-} else {
-  revealItems.forEach((item) => item.classList.add('visible'));
+  }, {threshold:0.08});
+  revealItems.forEach(item => observer.observe(item));
 }
 
 // Pause ambient motion on demand and while the illustration is off screen.
