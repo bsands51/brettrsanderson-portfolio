@@ -1509,11 +1509,8 @@ body { font-size: 18px; line-height: 1.65; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
   #approach .approach-card:nth-child(1) .card-icon svg > :first-child,
   #approach .approach-card:nth-child(1) .card-icon svg > :last-child { transform-origin:20px 20px; }
-  #approach .approach-card:nth-child(1):hover .card-icon svg > :first-child { transform:none; }
-  #approach .approach-card:nth-child(1):hover .card-icon svg > :nth-child(2) { transform:none; }
-  #approach .approach-card:nth-child(1):hover .card-icon svg > :last-child {
-    transform:scale(1.35);
-    vector-effect:non-scaling-stroke;
+   #approach .approach-card:nth-child(1):hover .card-icon svg {
+    transform:scale(1.25);
   }
   #approach .approach-card:nth-child(2):hover .card-icon svg > :first-child { transform:translateY(-5px); }
   #approach .approach-card:nth-child(2):hover .card-icon svg > :last-child { transform:translateY(5px); }
@@ -1531,7 +1528,7 @@ body { font-size: 18px; line-height: 1.65; }
   }
   #approach .approach-card:nth-child(4):hover .card-icon svg > :nth-child(2),
   #approach .approach-card:nth-child(4):hover .card-icon svg > :last-child {
-    transform:scale(1.12,1.2);
+    transform:scale(1.25,1.4);
   }
 }
 @media(max-width:680px) {
