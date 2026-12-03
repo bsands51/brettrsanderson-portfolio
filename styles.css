@@ -1618,3 +1618,40 @@ body { font-size: 18px; line-height: 1.65; }
     margin-top: 0;
   }
 }
+/* Personal brand lockup */
+.site-header .brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  line-height: 1.1;
+}
+
+.brand-descriptor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.brand-star {
+  color: var(--accent);
+  font-size: 12px;
+}
+
+@media (max-width: 680px) {
+  .brand-descriptor {
+    font-size: 10px;
+    white-space: normal;
+  }
+
+  .site-header .brand-lockup {
+    max-width: calc(100% - 75px);
+    gap: 4px;
+  }
+}
