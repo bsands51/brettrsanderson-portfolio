@@ -1564,3 +1564,57 @@ body { font-size: 18px; line-height: 1.65; }
     padding: 20px;
   }
 }
+/* Approach introduction layout */
+#approach {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  column-gap: 64px;
+  align-items: start;
+}
+
+#approach > .section-intro {
+  max-width: none;
+  margin: 0;
+}
+
+#approach > .section-intro h2 {
+  max-width: none;
+  font-size: clamp(34px, 3.5vw, 48px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+#approach > .approach-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+}
+
+#approach > .approach-copy p {
+  margin: 0;
+}
+
+#approach > .approach-grid {
+  grid-column: 1 / -1;
+  margin-top: 48px;
+}
+
+#approach > .approach-note {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  #approach {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  #approach > .approach-grid {
+    margin-top: 8px;
+  }
+
+  #approach > .approach-note {
+    margin-top: 0;
+  }
+}
