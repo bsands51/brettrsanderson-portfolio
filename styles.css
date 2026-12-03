@@ -1137,8 +1137,8 @@ body { font-size: 18px; line-height: 1.65; }
 #portfolio .work-main>p:not(.work-type) { font-size:17px; line-height:1.65; }
 #portfolio .work-tags { gap:6px 12px; margin-top:20px; }
 #portfolio .work-tags span { border:0; background:none; padding:0; font:500 13px/1.5 var(--sans); }
-#portfolio .work-link { display:flex; justify-content:space-between; align-items:center; gap:12px; width:auto; height:auto; min-height:48px; margin:0 24px; padding:14px 0 18px; border:0; border-top:1px solid var(--line); font-size:15px; font-weight:600; background:transparent; color:var(--accent); }
-#portfolio .work-link span { transition:transform 250ms var(--ease-refined); }
+#portfolio .work-link { display:flex; justify-content:space-between; align-items:center; gap:12px; width:auto; height:auto; min-height:56px; margin:0 24px; padding:18px 0 20px; border:0; border-top:1px solid var(--line); font-size:18px; font-weight:700; background:transparent; color:var(--accent); }
+#portfolio .work-link span { font-size:22px; transition:transform 250ms var(--ease-refined); }
 #portfolio .work-link:focus-visible { outline-offset:-3px; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) { #portfolio .work-item:hover { border-color:var(--line-strong); box-shadow:0 12px 28px rgba(25,33,61,.07); } #portfolio .work-item:hover .work-art svg { transform:scale(1.045); } #portfolio .work-link:hover span { transform:translate(3px,-3px); } }
 @media(max-width:900px) { #portfolio .work-list { grid-template-columns:repeat(3,minmax(260px,1fr)); overflow-x:auto; scroll-snap-type:x proximity; padding-bottom:16px; } #portfolio .work-item { scroll-snap-align:start; } }
@@ -1719,5 +1719,10 @@ body { font-size: 18px; line-height: 1.65; }
   .hero-art .label-three {
     left: calc(50% - var(--satellite-radius) * 0.5);
     top: calc(50% + var(--satellite-radius) * 0.866);
+  }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  #portfolio .work-item:last-child .work-link:hover span {
+    transform: translate(3px, 3px);
   }
 }
