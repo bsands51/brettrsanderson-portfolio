@@ -2297,3 +2297,20 @@ font: 700 18px/1.4 var(--sans);
     font-size: 16px;
   }
 }
+/* AI system: remove desktop connectors on mobile */
+@media (max-width: 760px) {
+  #ai-system .system-flow .flow-connector {
+    display: none !important;
+  }
+
+  #ai-system .system-rail {
+    display: none;
+  }
+
+  #ai-system .system-node:not(.active):hover {
+    background: rgba(38,52,84,.88);
+    border-color: var(--dark-line);
+    transform: none;
+    box-shadow: none;
+  }
+}
