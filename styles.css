@@ -1736,3 +1736,35 @@ body { font-size: 18px; line-height: 1.65; }
     transform: translateY(3px);
   }
 }
+/* Activate the market: power-on interaction */
+#approach .power-symbol,
+#approach .power-pulse {
+  transform-box: view-box;
+  transform-origin: 24px 24px;
+}
+
+#approach .power-pulse {
+  opacity: 0;
+  stroke-width: 1.5;
+}
+
+@keyframes power-press {
+  0%   { transform: scale(1); }
+  25%  { transform: scale(.8); }
+  65%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+@keyframes power-pulse {
+  0%, 25% {
+    opacity: 0;
+    transform: scale(.7);
+  }
+  40% {
+    opacity: .65;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
