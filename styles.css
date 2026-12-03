@@ -755,6 +755,7 @@ html body .reveal.visible {
 
 .art-label i::before {
   content: "✦";
+  font-size: 14px;
 }
 
 .ai-section .signature-star,
@@ -977,7 +978,16 @@ body { font-size: 18px; line-height: 1.65; }
 .orbit-three { width: 63%; height: 84%; }
 .art-core { width: clamp(185px,17vw,240px); height: auto; aspect-ratio: 1; transform:none; }
 .art-core span { font-size: 15px; letter-spacing: .12em; }
-.art-label { border-radius: 5px; font-size: 14px; padding: 12px 16px; }
+.art-label {
+  border-radius: 999px;
+  background: var(--surface-tint);
+  border: 1px solid var(--line-strong);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 20px;
+  box-shadow: 0 4px 12px rgba(25, 33, 61, 0.06);
+  white-space: nowrap;
+}
 .label-one { top: 12%; left: 2%; }
 .label-two { right: -2%; top: 45%; }
 .label-three { bottom: 10%; left: 9%; }
@@ -1002,7 +1012,7 @@ body { font-size: 18px; line-height: 1.65; }
   .hero-meta { margin-top:32px; flex-wrap:wrap; }
   .hero-art { height:310px; margin:0; transform:none; }
   .art-core { width:150px; } .art-core span { font-size:12px; }
-  .art-label { font-size:12px; padding:9px 10px; }
+  .art-label { font-size:13px; padding:9px 12px; }
   .label-two { right:0; } .section-pad { padding-block:72px; }
   .approach-copy { gap:16px; margin:24px 0 32px; }
   .contact-section { padding-block:56px; }
