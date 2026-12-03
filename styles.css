@@ -1690,28 +1690,34 @@ body { font-size: 18px; line-height: 1.65; }
 }
 /* Balanced satellite positioning */
 @media (min-width: 1001px) {
+  .hero-art {
+    --satellite-radius: clamp(175px, 16vw, 230px);
+  }
+
+  .hero-art .art-core {
+    width: clamp(185px, 17vw, 240px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
   .hero-art .art-label {
     translate: -50% -50%;
+    right: auto;
+    bottom: auto;
   }
 
   .hero-art .label-one {
-    top: 15.36%;
-    left: 30%;
-    right: auto;
-    bottom: auto;
+    left: calc(50% - var(--satellite-radius) * 0.5);
+    top: calc(50% - var(--satellite-radius) * 0.866);
   }
 
   .hero-art .label-two {
+    left: calc(50% + var(--satellite-radius) + 20px);
     top: 50%;
-    left: 90%;
-    right: auto;
-    bottom: auto;
   }
 
   .hero-art .label-three {
-    top: 84.64%;
-    left: 30%;
-    right: auto;
-    bottom: auto;
+    left: calc(50% - var(--satellite-radius) * 0.5);
+    top: calc(50% + var(--satellite-radius) * 0.866);
   }
 }
