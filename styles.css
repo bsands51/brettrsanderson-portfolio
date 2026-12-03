@@ -1497,3 +1497,70 @@ body { font-size: 18px; line-height: 1.65; }
 .contact-card {
   border-radius: 8px;
 }
+/* Shared insight callouts */
+#approach .insight-callout,
+#ai-system .insight-callout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 28px;
+  border: 0;
+  border-radius: 8px;
+}
+
+#approach .insight-callout {
+  background: var(--surface-tint);
+}
+
+#ai-system .insight-callout {
+  background: rgba(135, 174, 222, .09);
+}
+
+#approach .insight-callout > .insight-label,
+#ai-system .insight-callout > .insight-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 14px/1.4 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 0;
+}
+
+#approach .insight-label {
+  color: var(--accent);
+}
+
+#ai-system .insight-callout > .insight-label {
+  color: var(--accent-light);
+}
+
+.insight-label svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+#approach .insight-callout > p,
+#ai-system .insight-callout > p {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 0;
+}
+
+#approach .insight-callout > p {
+  color: var(--ink);
+}
+
+#ai-system .insight-callout > p {
+  color: #E0E9F7;
+}
+
+@media (max-width: 680px) {
+  #approach .insight-callout,
+  #ai-system .insight-callout {
+    padding: 20px;
+  }
+}
