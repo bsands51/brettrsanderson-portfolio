@@ -927,8 +927,37 @@ html body .reveal.visible {
 }
 body { font-size: 18px; line-height: 1.65; }
 .hero { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 24px; min-height: 680px; padding-block: 80px 88px; }
-.hero-role { font-size: 15px; font-weight: 500; color: var(--muted); margin: 0 0 24px; }
-.hero-role::before { content: '✦'; color: var(--accent); margin-right: 9px; }
+.site-header .brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.site-header .brand-lockup .wordmark {
+  line-height: 1.15;
+}
+
+.brand-descriptor {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.brand-descriptor::before {
+  content: '✦';
+  color: var(--accent);
+  margin-right: 5px;
+}
+
+@media (min-width: 681px) and (max-width: 900px) {
+  .site-header nav {
+    gap: 16px;
+  }
+}
 .hero h1 { font-size: clamp(44px,5.3vw,72px); line-height: 1.06; letter-spacing: -.052em; }
 .hero-deck { font-size: 18px; line-height: 1.65; margin: 24px 0 32px; }
 .hero-meta { margin-top: 48px; font-size: 14px; }
@@ -975,7 +1004,7 @@ body { font-size: 18px; line-height: 1.65; }
 @media (max-width:680px) {
   .hero { min-height:0; padding-block:48px 32px; gap:24px; }
   .hero h1 { font-size:clamp(38px,10vw,54px); }
-  .hero-role { margin-bottom:16px; font-size:14px; }
+  .brand-descriptor { font-size:11px; }
   .hero-meta { margin-top:32px; flex-wrap:wrap; }
   .hero-art { height:310px; margin:0; transform:none; }
   .art-core { width:150px; } .art-core span { font-size:12px; }
