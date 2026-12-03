@@ -1514,12 +1514,11 @@ body { font-size: 18px; line-height: 1.65; }
   }
   #approach .approach-card:nth-child(2):hover .card-icon svg > :first-child { transform:translateY(-5px); }
   #approach .approach-card:nth-child(2):hover .card-icon svg > :last-child { transform:translateY(5px); }
-    #approach .approach-card:nth-child(3):hover .card-icon svg > circle {
-    transform:scale(.6);
-    vector-effect:non-scaling-stroke;
+      #approach .approach-card:nth-child(3):hover .power-symbol {
+    animation: power-press 650ms ease both;
   }
-  #approach .approach-card:nth-child(3):hover .card-icon svg > path {
-    transform:none;
+  #approach .approach-card:nth-child(3):hover .power-pulse {
+    animation: power-pulse 650ms ease-out both;
   }
   #approach .approach-card:nth-child(4) .card-icon svg > :nth-child(2),
   #approach .approach-card:nth-child(4) .card-icon svg > :last-child {
