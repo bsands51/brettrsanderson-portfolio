@@ -1116,8 +1116,59 @@ body { font-size: 18px; line-height: 1.65; }
 .about-copy p { font-size:18px; line-height:1.7; color:#D1DDF0; margin:0 0 18px; }
 .about-copy p:last-child { margin-bottom:0; }
  .about-portrait { position:relative; isolation:isolate; display:grid; place-items:center; margin:0; min-width:0; width:100%; max-width:460px; aspect-ratio:1; justify-self:end; overflow:hidden; border-radius:8px; background:radial-gradient(ellipse at 50% 50%,rgba(62,96,188,.22),transparent 72%); }
-.about-portrait::before { content:''; position:absolute; inset:7%; border:1px solid rgba(135,174,222,.24); border-radius:50%; pointer-events:none; }
-.about-portrait::after { content:''; position:absolute; inset:18% 3%; border:1px solid rgba(135,174,222,.18); border-radius:50%; transform:rotate(-35deg); pointer-events:none; }
+.about-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border: 1px solid rgba(135,174,222,.24);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.about-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 18% 3%;
+  border: 1px solid rgba(135,174,222,.18);
+  border-radius: 50%;
+  transform: rotate(-35deg);
+  pointer-events: none;
+}
+
+/* About portrait orbital motion */
+.about-portrait .portrait-orbit-node {
+  position: absolute;
+  inset: 7%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.portrait-orbit-node::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #a8cfff;
+  box-shadow:
+    0 0 0 4px rgba(135,174,222,.15),
+    0 0 14px rgba(135,174,222,.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-portrait .portrait-orbit-node {
+    --start: 0deg;
+    animation: ruri-orbit 60s linear infinite;
+  }
+
+  .about-portrait::after {
+    --start: -35deg;
+    animation: ruri-orbit 80s linear infinite reverse;
+  }
+}
 .about-portrait-frame { position:relative; z-index:1; width:min(240px,68%); overflow:hidden; border-radius:6px; background:var(--surface-tint); aspect-ratio:1; border:1px solid rgba(135,174,222,.55); box-shadow:0 12px 36px rgba(0,0,0,.18); }
 .about-portrait img { display:block; width:100%; height:100%; object-fit:contain; }
 .about-facts { grid-column:1 / -1; margin-top:0; padding-top:28px; gap:32px; }
