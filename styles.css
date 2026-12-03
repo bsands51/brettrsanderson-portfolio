@@ -2255,3 +2255,45 @@ font: 700 18px/1.4 var(--sans);
   position: relative;
   top: -1px;
 }
+/* Portfolio: mobile layout */
+@media (max-width: 680px) {
+  #portfolio .work-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  #portfolio .work-item {
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: none;
+  }
+
+  #portfolio .work-art {
+    width: 100%;
+    aspect-ratio: 2.4 / 1;
+  }
+
+  #portfolio .work-main {
+    padding: 24px;
+    min-width: 0;
+  }
+
+  #portfolio .work-main h3 {
+    font-size: 26px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  #portfolio .work-main > p:not(.work-type) {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  #portfolio .work-link {
+    margin-inline: 24px;
+    font-size: 16px;
+  }
+}
