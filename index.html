@@ -4,39 +4,169 @@
   <meta charset="utf-8" />
 
   <!-- Professional entity structured data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Person",
-        "@id": "https://www.brettrsanderson.com/#person",
-        "name": "Brett Sanderson",
-        "url": "https://www.brettrsanderson.com/",
-        "image": "https://www.brettrsanderson.com/headshot.png",
-        "jobTitle": "Vice President, Product Marketing",
-        "description": "B2B technology marketing leader, strategic advisor, angel investor, and mentor specializing in product marketing, go-to-market strategy, organizational leadership, and AI-enabled execution.",
-        "worksFor": {
-          "@type": "Organization",
-          "name": "Infillion",
-          "url": "https://infillion.com/"
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://www.brettrsanderson.com/#person",
+      "name": "Brett Sanderson",
+      "url": "https://www.brettrsanderson.com/",
+      "image": "https://www.brettrsanderson.com/headshot.png",
+      "jobTitle": "Vice President, Product Marketing",
+      "description": "B2B technology marketing leader, strategic advisor, angel investor, and mentor specializing in product marketing, go-to-market strategy, organizational leadership, and AI-enabled execution.",
+      "worksFor": [
+        {
+          "@id": "https://www.brettrsanderson.com/#org-infillion"
         },
-        "affiliation": [
-          {
+        {
+          "@type": "Role",
+          "roleName": "Senior Director, US Product Marketing",
+          "startDate": "2023-06",
+          "endDate": "2024-12",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "MiQ"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Senior Director, Product Marketing",
+          "startDate": "2018-07",
+          "endDate": "2023-06",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Cadent"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Senior Manager, Product Marketing",
+          "startDate": "2017-06",
+          "endDate": "2018-07",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Eyeview"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Senior Manager, Product Marketing – Advertising",
+          "startDate": "2015-10",
+          "endDate": "2017-05",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Bazaarvoice"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Manager, Product Marketing – Rich Media Ad Formats & Features, DCO",
+          "startDate": "2014-10",
+          "endDate": "2015-10",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Sizmek"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Manager, Integrated Production",
+          "startDate": "2013-05",
+          "endDate": "2014-10",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Digitas"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Project Manager",
+          "startDate": "2012-10",
+          "endDate": "2013-05",
+          "worksFor": {
+            "@type": "Organization",
+            "name": "MXM"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Production Coordinator; Associate Producer; Producer",
+          "startDate": "2009-02",
+          "endDate": "2012-10",
+          "worksFor": {
+            "@id": "https://www.brettrsanderson.com/#org-360i"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Paid Search Account Strategy",
+          "startDate": "2008-10",
+          "endDate": "2009-02",
+          "worksFor": {
+            "@id": "https://www.brettrsanderson.com/#org-google"
+          }
+        }
+      ],
+      "affiliation": [
+        {
+          "@type": "Role",
+          "roleName": "Strategic Advisor, Marketing & Partnerships",
+          "startDate": "2022-05",
+          "affiliation": {
             "@type": "Organization",
             "@id": "https://www.noetictherapy.com/#organization",
             "name": "Noetic Therapy",
             "url": "https://www.noetictherapy.com/"
           }
-        ],
-        "alumniOf": {
-          "@type": "CollegeOrUniversity",
-          "name": "University of Massachusetts Amherst",
-          "url": "https://www.umass.edu/"
         },
-        "hasCredential": {
+        {
+          "@type": "Role",
+          "roleName": "Chief Marketing Officer (Fractional)",
+          "startDate": "2020-05",
+          "endDate": "2023-09",
+          "affiliation": {
+            "@id": "https://www.brettrsanderson.com/#org-altan-insights"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Strategic Advisor to the CEO",
+          "startDate": "2023-09",
+          "endDate": "2024-12",
+          "affiliation": {
+            "@id": "https://www.brettrsanderson.com/#org-altan-insights"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Limited Partner & Angel Investor",
+          "startDate": "2021-02",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "AngelList"
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Professional mentor",
+          "affiliation": {
+            "@type": "Organization",
+            "name": "212NYC"
+          }
+        }
+      ],
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "University of Massachusetts Amherst",
+        "url": "https://www.umass.edu/"
+      },
+      "hasCredential": [
+        {
           "@type": "EducationalOccupationalCredential",
-          "credentialCategory": "Bachelor of Business Administration",
+          "credentialCategory": "Bachelor's degree",
           "name": "BBA in Marketing",
           "recognizedBy": {
             "@type": "CollegeOrUniversity",
@@ -44,106 +174,1204 @@
             "url": "https://www.isenberg.umass.edu/"
           }
         },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Certified ANA Marketing Professional (CAMP)",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Association of National Advertisers"
+          },
+          "description": "Issued June 2019."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Product Marketing Certified: Leadership",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-product-marketing-alliance"
+          },
+          "description": "Issued January 2022."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Pragmatic Marketing Certified Level Three (PMC-III): Foundations, Market & Launch",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Pragmatic Institute"
+          },
+          "description": "Issued September 2016."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Certified ScrumMaster (CSM)",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Scrum Alliance"
+          },
+          "description": "Issued May 2014.",
+          "url": "https://www.scrumalliance.org/members/329182",
+          "identifier": "356303"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Account-Based Marketing Certified Strategist: Advanced",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-demandbase"
+          },
+          "description": "Issued April 2020."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Account-Based Marketing Certified Strategist: Foundations",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-demandbase"
+          },
+          "description": "Issued April 2020."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Conversational Marketing Certified",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Drift"
+          },
+          "description": "Issued August 2020."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Muck Rack Academy Certified: Fundamentals of Media Relations",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Muck Rack"
+          },
+          "description": "Issued June 2020."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "VisualStory Presentation & Storytelling Training",
+          "credentialCategory": "Professional training",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Duarte"
+          },
+          "description": "Completed July 2015."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Certified AdWords Advertising Professional",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-google"
+          },
+          "description": "Issued March 2010."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Rich Media QA Certified",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "DoubleClick"
+          },
+          "description": "Issued October 2010."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Agency Flight School Certified",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Twitter"
+          },
+          "description": "Issued August 2014."
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Business Strategy Certified",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Section"
+          },
+          "description": "Issued July 28, 2020.",
+          "url": "https://www.credly.com/badges/5338f0b9-67e5-47ec-abe1-d64418627042"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Edge Academy Certified: Data-Driven Media Planning",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-the-trade-desk"
+          },
+          "description": "Issued May 19, 2020.",
+          "url": "https://www.credly.com/badges/1f52b9d7-bc3f-40ca-b1f0-e0eab4b7f75e"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Edge Academy Certified: Executive Program",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-the-trade-desk"
+          },
+          "description": "Issued December 9, 2021.",
+          "url": "https://www.credly.com/badges/e19576d0-aa45-46d0-8640-82c8b8ed7f29"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Edge Academy: An Executive's Guide to CTV",
+          "credentialCategory": "Professional training",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-the-trade-desk"
+          },
+          "description": "Issued December 9, 2021.",
+          "url": "https://www.credly.com/badges/df46de5d-96ff-4ea7-9431-234eec78ea4e"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Data 360 Training",
+          "credentialCategory": "Professional training",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+          },
+          "description": "Issued August 30, 2019.",
+          "url": "https://www.credly.com/badges/5cd6bebe-5d43-4987-a86f-0a55f4b9e0c2"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Edge Academy Certified: Programmatic Marketing Foundations",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-the-trade-desk"
+          },
+          "description": "Issued May 18, 2020.",
+          "url": "https://www.credly.com/badges/a29c1751-d3cf-4cb4-92d6-95f1b9145ea7"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Roku Ads Ready Certified",
+          "credentialCategory": "Professional certification",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Roku"
+          },
+          "description": "Issued May 9, 2022.",
+          "url": "https://www.credly.com/badges/b2258848-ecd4-4465-9cb0-49863bf15084"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Edge Academy: The Future of Digital Identity",
+          "credentialCategory": "Professional training",
+          "recognizedBy": {
+            "@id": "https://www.brettrsanderson.com/#org-the-trade-desk"
+          },
+          "description": "Issued December 9, 2021.",
+          "url": "https://www.credly.com/badges/169c325d-dd00-4d36-801f-6a7877eb75c4"
+        }
+      ],
       "sameAs": [
-          "https://www.linkedin.com/in/brettrsanderson/",
-          "https://infillion.com/blog/author/brett-sanderson/",
-          "https://www.theofficialboard.com/biography/brett-sanderson-d38eg",
-          "https://www.crunchbase.com/person/brett-sanderson-53a9"
-        ],
-                "subjectOf": [
-          {
-            "@type": "NewsArticle",
-            "name": "Infillion Appoints Brett Sanderson as VP of Product Marketing",
-            "url": "https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/"
-          },
-          {
-            "@type": "NewsArticle",
-            "name": "Infillion Appoints Brett Sanderson as VP of Product Marketing",
-            "url": "https://www.newswire.com/news/infillion-appoints-brett-sanderson-as-vp-of-product-marketing-22532254"
-          },
-          {
-            "@type": "NewsArticle",
-            "name": "Infillion Appoints Brett Sanderson as VP of Product Marketing",
-            "url": "https://finance.yahoo.com/news/infillion-appoints-brett-sanderson-vp-160000484.html"
-          },
-          {
-            "@type": "NewsArticle",
-            "name": "Infillion Appoints Brett Sanderson as Vice President of Product Marketing",
-            "url": "https://lbbonline.com/news/infillion-appoints-brett-sanderson-as-vice-president-of-product-marketing?edition=uk"
-          },
-          {
-            "@type": "NewsArticle",
-            "name": "Cynopsis Executive Moves - March 10, 2025",
-            "url": "https://www.cynopsis.com/cynopsis-03-10-25-cbs-cancels-s-w-a-t-again-and-shemar-moore-has-an-offer/"
+        "https://www.linkedin.com/in/brettrsanderson/",
+        "https://infillion.com/blog/author/brett-sanderson/",
+        "https://www.theofficialboard.com/biography/brett-sanderson-d38eg",
+        "https://www.crunchbase.com/person/brett-sanderson-53a9",
+        "https://www.credly.com/users/brettrsanderson",
+        "https://github.com/bsands51"
+      ],
+      "subjectOf": [
+        {
+          "@type": "NewsArticle",
+          "name": "Infillion Appoints Brett Sanderson as VP of Product Marketing",
+          "url": "https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/"
+        },
+        {
+          "@type": "NewsArticle",
+          "name": "Infillion Appoints Brett Sanderson as VP of Product Marketing",
+          "url": "https://www.newswire.com/news/infillion-appoints-brett-sanderson-as-vp-of-product-marketing-22532254"
+        },
+        {
+          "@type": "NewsArticle",
+          "name": "Infillion Appoints Brett Sanderson as VP of Product Marketing",
+          "url": "https://finance.yahoo.com/news/infillion-appoints-brett-sanderson-vp-160000484.html"
+        },
+        {
+          "@type": "NewsArticle",
+          "name": "Infillion Appoints Brett Sanderson as Vice President of Product Marketing",
+          "url": "https://lbbonline.com/news/infillion-appoints-brett-sanderson-as-vice-president-of-product-marketing?edition=uk"
+        },
+        {
+          "@type": "NewsArticle",
+          "name": "Cynopsis Executive Moves - March 10, 2025",
+          "url": "https://www.cynopsis.com/cynopsis-03-10-25-cbs-cancels-s-w-a-t-again-and-shemar-moore-has-an-offer/"
+        }
+      ],
+      "knowsAbout": [
+        "B2B Product Marketing",
+        "Go-to-Market Strategy",
+        "Product Positioning and Messaging",
+        "Product Commercialization",
+        "Product Strategy",
+        "Competitive Intelligence",
+        "Market Research",
+        "Sales Enablement",
+        "Marketing Strategy",
+        "Executive Leadership",
+        "Organizational Development",
+        "Cross-functional Leadership",
+        "Team Development",
+        "Business Strategy",
+        "Growth Strategy",
+        "Marketing Operations",
+        "Advertising Technology",
+        "Marketing Technology",
+        "Programmatic Advertising",
+        "Connected TV",
+        "Enterprise Software",
+        "Software as a Service",
+        "Generative AI",
+        "AI-enabled Marketing",
+        "Marketing Automation",
+        "Workflow Automation",
+        "Knowledge Management",
+        "Entrepreneurship",
+        "Angel Investing",
+        "Emerging Technology"
+      ],
+      "memberOf": [
+        {
+          "@type": "Role",
+          "roleName": "Founding 500 Member",
+          "startDate": "2019-03",
+          "memberOf": {
+            "@id": "https://www.brettrsanderson.com/#org-product-marketing-alliance"
           }
-        ],
-        "award": [
-  "2022 AdExchanger Award for Best Data-Driven TV Campaign (Cadent and Catalina)",
-  "Cannes Lions Awards for Oreo campaigns (contributing team member)"
-],
-    "knowsAbout": [
-          "B2B Product Marketing",
-          "Go-to-Market Strategy",
-          "Product Positioning and Messaging",
-          "Product Commercialization",
-          "Product Strategy",
-          "Competitive Intelligence",
-          "Market Research",
-          "Sales Enablement",
-          "Marketing Strategy",
-          "Executive Leadership",
-          "Organizational Development",
-          "Cross-functional Leadership",
-          "Team Development",
-          "Business Strategy",
-          "Growth Strategy",
-          "Marketing Operations",
-          "Advertising Technology",
-          "Marketing Technology",
-          "Programmatic Advertising",
-          "Connected TV",
-          "Enterprise Software",
-          "Software as a Service",
-          "Generative AI",
-          "AI-enabled Marketing",
-          "Marketing Automation",
-          "Workflow Automation",
-          "Knowledge Management",
-          "Entrepreneurship",
-          "Angel Investing",
-          "Emerging Technology"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.brettrsanderson.com/#website",
-        "url": "https://www.brettrsanderson.com/",
-        "name": "Brett Sanderson",
-        "description": "Professional portfolio exploring product marketing, go-to-market strategy, leadership, and AI-enabled execution.",
-        "publisher": {
-          "@id": "https://www.brettrsanderson.com/#person"
         },
-        "inLanguage": "en-US"
-      },
-      {
-        "@type": "ProfilePage",
-        "@id": "https://www.brettrsanderson.com/#profile",
-        "url": "https://www.brettrsanderson.com/",
-        "name": "Brett Sanderson | Product Marketing, GTM & AI",
-        "description": "Product marketing leader, advisor, investor, and mentor. Connecting product strategy, positioning, and go-to-market execution to drive clear market advantage.",
-        "isPartOf": {
-          "@id": "https://www.brettrsanderson.com/#website"
+        {
+          "@type": "Role",
+          "roleName": "Member",
+          "startDate": "2018",
+          "endDate": "2018-12",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "IAB Advanced TV Committee",
+            "parentOrganization": {
+              "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+            }
+          }
         },
-        "mainEntity": {
-          "@id": "https://www.brettrsanderson.com/#person"
+        {
+          "@type": "Role",
+          "roleName": "Member",
+          "startDate": "2019",
+          "endDate": "2019-05",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "IAB Advanced TV Matrix Working Group",
+            "parentOrganization": {
+              "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+            }
+          }
         },
-        "author": {
-          "@id": "https://www.brettrsanderson.com/#person"
+        {
+          "@type": "Role",
+          "roleName": "Member",
+          "startDate": "2019",
+          "endDate": "2019-06",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "IAB Data-Driven Video Working Group",
+            "parentOrganization": {
+              "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+            }
+          }
         },
-        "inLanguage": "en-US"
+        {
+          "@type": "Role",
+          "roleName": "Member",
+          "startDate": "2019",
+          "endDate": "2019-12",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "IAB Digital Video Committee",
+            "parentOrganization": {
+              "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+            }
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Member",
+          "startDate": "2019",
+          "endDate": "2019-12",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "IAB Research Council",
+            "parentOrganization": {
+              "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+            }
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Member",
+          "startDate": "2016",
+          "endDate": "2017",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "IAB Dynamic Content Ad Standards Working Group",
+            "parentOrganization": {
+              "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+            }
+          }
+        },
+        {
+          "@type": "Role",
+          "roleName": "Member",
+          "startDate": "2020",
+          "endDate": "2020-12",
+          "memberOf": {
+            "@type": "Organization",
+            "name": "IAB Rearc Business Working Group",
+            "parentOrganization": {
+              "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+            }
+          }
+        }
+      ],
+      "mainEntityOfPage": {
+        "@id": "https://www.brettrsanderson.com/#profile"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.brettrsanderson.com/#website",
+      "url": "https://www.brettrsanderson.com/",
+      "name": "Brett Sanderson",
+      "description": "Professional portfolio exploring product marketing, go-to-market strategy, leadership, and AI-enabled execution.",
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://www.brettrsanderson.com/#profile",
+      "url": "https://www.brettrsanderson.com/",
+      "name": "Brett Sanderson | Product Marketing, GTM & AI",
+      "description": "Product marketing leader, advisor, investor, and mentor. Connecting product strategy, positioning, and go-to-market execution to drive clear market advantage.",
+      "isPartOf": {
+        "@id": "https://www.brettrsanderson.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "inLanguage": "en-US",
+      "hasPart": [
+        {
+          "@id": "https://www.brettrsanderson.com/#approach"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#ai-system"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#oreo-daily-twist"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#small-business-saturday"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#applegate"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#miq-hdi"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#cadent-aperture"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#cadent-catalina"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#sizmek-dynamic-creative"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#sizmek-showcase"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#arrival-mediamath"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#comcast-xfinity"
+        },
+        {
+          "@id": "https://www.brettrsanderson.com/#coca-cola-360i"
+        }
+      ],
+      "mentions": [
+        {
+          "@id": "https://alliantinsight.com/insights/3-best-practices-for-planning-a-data-driven-tv-ad-campaign/"
+        },
+        {
+          "@id": "https://www.data-axle.com/resources/blog/data-driven-advanced-tv-strategies-to-elevate-your-media-plan/"
+        },
+        {
+          "@id": "https://infillion.com/blog/arrival-infillions-cutting-edge-foot-traffic-measurement-comes-to-mediamath/"
+        },
+        {
+          "@id": "https://infillion.com/blog/from-automation-to-autonomy-how-agentic-ai-is-rewriting-the-rules-of-adtech/"
+        },
+        {
+          "@id": "https://infillion.com/blog/from-automation-to-magic-ai-powered-strategies-that-delight-holiday-shoppers/"
+        },
+        {
+          "@id": "https://infillion.com/blog/how-mediamath-empowers-smarter-buying-to-combat-programmatic-ad-waste/"
+        },
+        {
+          "@id": "https://infillion.com/blog/retargeting-reimagined-how-smart-sequencing-turns-attention-into-action/"
+        },
+        {
+          "@id": "https://infillion.com/blog/small-scale-big-returns-tapping-local-power-in-a-national-holiday-landscape/"
+        },
+        {
+          "@id": "https://infillion.com/blog/smarter-spending-savvier-campaigns-navigating-holiday-2025s-value-first-consumer-mindset/"
+        },
+        {
+          "@id": "https://infillion.com/blog/smarter-targeting-greater-value-advancing-efficiency-with-segment-optimization/"
+        },
+        {
+          "@id": "https://sharethis.com/data-topics/2022/12/how-to-drive-spring-break-success-with-advanced-tv-advertising/"
+        },
+        {
+          "@id": "https://www.retaildive.com/news/5-mistakes-from-black-fridays-past-and-how-retailers-can-avoid-them/430803/"
+        },
+        {
+          "@id": "https://www.retaildive.com/news/6-shopping-trends-that-will-dominate-black-friday-2016/430811/"
+        },
+        {
+          "@id": "https://www.websitemagazine.com/advertising/digital-ad-creative-checklist"
+        },
+        {
+          "@id": "https://www.slideshare.net/slideshow/social-marketing-playbook-360i/5907285"
+        },
+        {
+          "@id": "https://www.noetictherapy.com/about"
+        },
+        {
+          "@id": "https://fintechacrossthepond.substack.com/p/altan"
+        },
+        {
+          "@id": "https://www.iab.com/wp-content/uploads/2019/05/IAB_Advanced_TV_Matrix_Market_Snapshot_5-30-19.pdf"
+        },
+        {
+          "@id": "https://www.iab.com/wp-content/uploads/2019/06/IAB_Data_Driven_Video_Best_Practices_6-4-2019.pdf"
+        },
+        {
+          "@id": "https://www.iab.com/wp-content/uploads/2017/05/DynamicContentAdStandard_V1-0_FINAL.docx.pdf"
+        },
+        {
+          "@id": "https://www.retaildive.com/news/the-winners-and-losers-of-black-friday-2016/431111/"
+        },
+        {
+          "@id": "https://www.retaildive.com/news/j-crew-website-suffers-extended-holiday-outage/433072/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "name": "3 Best Practices for Planning a Data-Driven TV Ad Campaign",
+      "@id": "https://alliantinsight.com/insights/3-best-practices-for-planning-a-data-driven-tv-ad-campaign/",
+      "url": "https://alliantinsight.com/insights/3-best-practices-for-planning-a-data-driven-tv-ad-campaign/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Alliant"
+      },
+      "datePublished": "2022-03-14"
+    },
+    {
+      "@type": "Article",
+      "name": "Data-driven advanced TV strategies to elevate your media plan",
+      "@id": "https://www.data-axle.com/resources/blog/data-driven-advanced-tv-strategies-to-elevate-your-media-plan/",
+      "url": "https://www.data-axle.com/resources/blog/data-driven-advanced-tv-strategies-to-elevate-your-media-plan/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Data Axle"
+      },
+      "datePublished": "2021-12-08"
+    },
+    {
+      "@type": "Article",
+      "name": "Arrival, Infillion’s Cutting-Edge Foot Traffic Measurement, Comes To MediaMath",
+      "@id": "https://infillion.com/blog/arrival-infillions-cutting-edge-foot-traffic-measurement-comes-to-mediamath/",
+      "url": "https://infillion.com/blog/arrival-infillions-cutting-edge-foot-traffic-measurement-comes-to-mediamath/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-infillion"
+      },
+      "datePublished": "2025-03-12"
+    },
+    {
+      "@type": "Article",
+      "name": "From Automation to Autonomy: How Agentic AI Is Rewriting the Rules of Adtech",
+      "@id": "https://infillion.com/blog/from-automation-to-autonomy-how-agentic-ai-is-rewriting-the-rules-of-adtech/",
+      "url": "https://infillion.com/blog/from-automation-to-autonomy-how-agentic-ai-is-rewriting-the-rules-of-adtech/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-infillion"
+      },
+      "datePublished": "2025-04-23"
+    },
+    {
+      "@type": "Article",
+      "name": "From Automation to Magic: AI-Powered Strategies That Delight Holiday Shoppers",
+      "@id": "https://infillion.com/blog/from-automation-to-magic-ai-powered-strategies-that-delight-holiday-shoppers/",
+      "url": "https://infillion.com/blog/from-automation-to-magic-ai-powered-strategies-that-delight-holiday-shoppers/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-infillion"
+      },
+      "datePublished": "2025-08-04"
+    },
+    {
+      "@type": "Article",
+      "name": "How MediaMath Empowers Smarter Buying To Combat Programmatic Ad Waste",
+      "@id": "https://infillion.com/blog/how-mediamath-empowers-smarter-buying-to-combat-programmatic-ad-waste/",
+      "url": "https://infillion.com/blog/how-mediamath-empowers-smarter-buying-to-combat-programmatic-ad-waste/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-infillion"
+      },
+      "datePublished": "2025-04-08"
+    },
+    {
+      "@type": "Article",
+      "name": "Retargeting Reimagined: How Smart Sequencing Turns Attention Into Action",
+      "@id": "https://infillion.com/blog/retargeting-reimagined-how-smart-sequencing-turns-attention-into-action/",
+      "url": "https://infillion.com/blog/retargeting-reimagined-how-smart-sequencing-turns-attention-into-action/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-infillion"
+      },
+      "datePublished": "2025-07-16"
+    },
+    {
+      "@type": "Article",
+      "name": "Small Scale, Big Returns: Tapping Local Power in a National Holiday Landscape",
+      "@id": "https://infillion.com/blog/small-scale-big-returns-tapping-local-power-in-a-national-holiday-landscape/",
+      "url": "https://infillion.com/blog/small-scale-big-returns-tapping-local-power-in-a-national-holiday-landscape/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-infillion"
+      },
+      "datePublished": "2025-07-22"
+    },
+    {
+      "@type": "Article",
+      "name": "Smarter Spending, Savvier Campaigns: Navigating Holiday 2025’s Value-First Consumer Mindset",
+      "@id": "https://infillion.com/blog/smarter-spending-savvier-campaigns-navigating-holiday-2025s-value-first-consumer-mindset/",
+      "url": "https://infillion.com/blog/smarter-spending-savvier-campaigns-navigating-holiday-2025s-value-first-consumer-mindset/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-infillion"
+      },
+      "datePublished": "2025-07-16"
+    },
+    {
+      "@type": "Article",
+      "name": "Smarter Targeting, Greater Value: Advancing Efficiency with Segment Optimization",
+      "@id": "https://infillion.com/blog/smarter-targeting-greater-value-advancing-efficiency-with-segment-optimization/",
+      "url": "https://infillion.com/blog/smarter-targeting-greater-value-advancing-efficiency-with-segment-optimization/",
+      "author": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-infillion"
+      },
+      "datePublished": "2025-06-03"
+    },
+    {
+      "@type": "Article",
+      "name": "How to Drive Spring Break Success with Advanced TV Advertising",
+      "@id": "https://sharethis.com/data-topics/2022/12/how-to-drive-spring-break-success-with-advanced-tv-advertising/",
+      "url": "https://sharethis.com/data-topics/2022/12/how-to-drive-spring-break-success-with-advanced-tv-advertising/",
+      "author": [
+        {
+          "@id": "https://www.brettrsanderson.com/#person"
+        },
+        {
+          "@type": "Person",
+          "name": "Stanley Lin"
+        }
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "ShareThis"
+      },
+      "dateModified": "2023-05-17"
+    },
+    {
+      "@type": "Article",
+      "name": "5 mistakes from Black Fridays past — and how retailers can avoid them",
+      "@id": "https://www.retaildive.com/news/5-mistakes-from-black-fridays-past-and-how-retailers-can-avoid-them/430803/",
+      "url": "https://www.retaildive.com/news/5-mistakes-from-black-fridays-past-and-how-retailers-can-avoid-them/430803/",
+      "mentions": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-retail-dive"
+      },
+      "datePublished": "2016-11-21"
+    },
+    {
+      "@type": "Article",
+      "name": "6 shopping trends that will dominate Black Friday 2016",
+      "@id": "https://www.retaildive.com/news/6-shopping-trends-that-will-dominate-black-friday-2016/430811/",
+      "url": "https://www.retaildive.com/news/6-shopping-trends-that-will-dominate-black-friday-2016/430811/",
+      "mentions": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-retail-dive"
+      },
+      "datePublished": "2016-11-22"
+    },
+    {
+      "@type": "Article",
+      "name": "Digital Ad Creative Checklist",
+      "@id": "https://www.websitemagazine.com/advertising/digital-ad-creative-checklist",
+      "url": "https://www.websitemagazine.com/advertising/digital-ad-creative-checklist",
+      "mentions": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Website Magazine"
+      },
+      "datePublished": "2015-06-02"
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "360i Social Marketing Playbook",
+      "@id": "https://www.slideshare.net/slideshow/social-marketing-playbook-360i/5907285",
+      "url": "https://www.slideshare.net/slideshow/social-marketing-playbook-360i/5907285",
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-360i"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Noetic Therapy: About",
+      "@id": "https://www.noetictherapy.com/about",
+      "url": "https://www.noetictherapy.com/about",
+      "mentions": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "name": "Fintech Across the Pond: Altan Insights",
+      "@id": "https://fintechacrossthepond.substack.com/p/altan",
+      "url": "https://fintechacrossthepond.substack.com/p/altan",
+      "mentions": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Advanced TV Matrix: A Market Snapshot",
+      "@id": "https://www.iab.com/wp-content/uploads/2019/05/IAB_Advanced_TV_Matrix_Market_Snapshot_5-30-19.pdf",
+      "url": "https://www.iab.com/wp-content/uploads/2019/05/IAB_Advanced_TV_Matrix_Market_Snapshot_5-30-19.pdf",
+      "datePublished": "2019-06",
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+      },
+      "description": "Published IAB working group resource. Cadent is acknowledged as a participating company; Brett Sanderson participated in the associated working group."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Data-Driven Video Best Practices",
+      "@id": "https://www.iab.com/wp-content/uploads/2019/06/IAB_Data_Driven_Video_Best_Practices_6-4-2019.pdf",
+      "url": "https://www.iab.com/wp-content/uploads/2019/06/IAB_Data_Driven_Video_Best_Practices_6-4-2019.pdf",
+      "datePublished": "2019-06",
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+      },
+      "description": "Published IAB working group resource. Cadent is acknowledged as a participating company; Brett Sanderson participated in the associated working group."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Dynamic Content Ad Standard v1.0",
+      "@id": "https://www.iab.com/wp-content/uploads/2017/05/DynamicContentAdStandard_V1-0_FINAL.docx.pdf",
+      "url": "https://www.iab.com/wp-content/uploads/2017/05/DynamicContentAdStandard_V1-0_FINAL.docx.pdf",
+      "datePublished": "2017-05",
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau"
+      },
+      "description": "Published IAB working group resource. Bazaarvoice is acknowledged as a participating company; Brett Sanderson participated in the associated working group."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "A connected approach to product marketing",
+      "@id": "https://www.brettrsanderson.com/#approach",
+      "url": "https://www.brettrsanderson.com/#approach",
+      "creator": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "description": "A practical framework connecting market insight, differentiated positioning, go-to-market execution and measurable outcomes."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Building an AI-enabled GTM system",
+      "@id": "https://www.brettrsanderson.com/#ai-system",
+      "url": "https://www.brettrsanderson.com/#ai-system",
+      "creator": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "description": "A human-led operating model connecting strategic context to repeatable workflows across enablement, content and operations."
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Oreo Daily Twist (2012)",
+      "@id": "https://www.brettrsanderson.com/#oreo-daily-twist",
+      "url": "https://www.brettrsanderson.com/#oreo-daily-twist",
+      "description": "Contributed to campaign production at 360i. The following awards recognize the campaign and its creative teams.",
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist (2012)",
+          "url": "https://www.adsoftheworld.com/campaigns/daily-twist"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Cyber Grand Prix",
+          "url": "https://www.fastcompany.com/1683252/inteltoshiba-and-oreo-win-top-cyber-prizes-in-cannes"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Direct Silver Lion",
+          "url": "https://brandedcontent.adage.com/pdf/CannesJournal_2013.pdf#page=16"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Media Silver Lion",
+          "url": "https://brandedcontent.adage.com/pdf/CannesJournal_2013.pdf#page=27"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - PR Gold Lion",
+          "url": "https://www.globenewswire.com/news-release/2013/06/24/1643801/0/en/IPG-Agencies-Take-Top-Honors-at-Cannes.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Promo & Activation Bronze Lion",
+          "url": "https://brandedcontent.adage.com/pdf/CannesJournal_2013.pdf#page=38"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Content & Contact Silver",
+          "url": "https://clios.com/winners-gallery/details/45582"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Engagement Bronze",
+          "url": "https://clios.com/winners-gallery/details/45584"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Graphic Design Bronze",
+          "url": "https://clios.com/winners-gallery/details/45588"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Social Media Gold",
+          "url": "https://clios.com/winners-gallery/details/45590"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist: two D&AD Wood Pencils (Branding and Digital Experience Design)",
+          "url": "https://www.dandad.org/work/d-ad-awards-archive/oreo-daily-twist"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "2013 Effie award results: Oreo Daily Twist Gold, Silver and Bronze",
+          "url": "https://www.adlatina.com/publicidad/conill-advertising-la-%C3%BAnica-agencia-hispana-premiada-con-oro-en-los-effie-awards-estados?preview=si"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Blue Award - Best in Show",
+          "url": "https://dentsu-ho.com/en/articles/545"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Social Marketing Gold",
+          "url": "https://www.iab.com/news/2013-iab-mixx-award-winners-announced/"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Merit Award",
+          "url": "https://www.oneclub.org/AWARDS/THEONESHOW/-archive/awards/2013/1/all/Brand%2BTransformation/Games"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - #6 Smartest Campaign",
+          "url": "https://www.prnewswire.com/news-releases/warc-unveils-worlds-smartest-marketing-campaigns-266607521.html"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Oreo Daily Twist - Nominee",
+          "url": "https://winners.webbyawards.com/2013/websites-and-mobile-sites/general-websites-and-mobile-sites/food-drink/147438/oreo-daily-twist"
+        }
+      ],
+      "award": [
+        "Cannes Lions: Cyber Grand Prix",
+        "Cannes Lions: Direct Silver",
+        "Cannes Lions: Media Silver",
+        "Cannes Lions: PR Gold",
+        "Cannes Lions: Promo & Activation Bronze",
+        "Clio: Content & Contact Silver",
+        "Clio: Engagement Bronze",
+        "Clio: Graphic Design Bronze",
+        "Clio: Social Media Gold",
+        "2013 D&AD Wood Pencil: Branding",
+        "2013 D&AD Wood Pencil: Digital Experience Design",
+        "2013 Effie Bronze: Brand Experience",
+        "2013 Effie Silver: Small Budgets, Products",
+        "2013 Effie Gold: Snacks, Desserts & Confections",
+        "2013 Facebook Studio Blue Award: Best in Show",
+        "IAB MIXX: Social Marketing Gold",
+        "2013 One Show Merit: Brand Transformation",
+        "2014 WARC 100: #6 Smartest Campaign"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "American Express Small Business Saturday (2013)",
+      "@id": "https://www.brettrsanderson.com/#small-business-saturday",
+      "url": "https://www.brettrsanderson.com/#small-business-saturday",
+      "description": "Contributed to the 2013 integrated campaign at Digitas. The 2017 Gold Effie recognizes the broader multiyear campaign, including the 2013 execution.",
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Small Business Saturday 2013",
+          "url": "https://www.bloomberg.com/news/articles/2013-12-02/small-business-saturdays-5-dot-7-billion-shopping-spree"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Small Business Saturday - Gold, Sustained Success - Services",
+          "url": "https://effie.org/cases/small-business-saturday-9/"
+        }
+      ],
+      "isPartOf": {
+        "@type": "CreativeWork",
+        "@id": "https://www.brettrsanderson.com/#small-business-saturday-multiyear",
+        "name": "American Express Small Business Saturday (multiyear campaign)",
+        "award": [
+          "2017 Gold Effie – Sustained Success, Services (multiyear campaign)"
+        ],
+        "citation": {
+          "@type": "CreativeWork",
+          "name": "Small Business Saturday - Gold, Sustained Success - Services",
+          "url": "https://effie.org/cases/small-business-saturday-9/"
+        }
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Applegate data-driven CTV campaign",
+      "@id": "https://www.brettrsanderson.com/#applegate",
+      "url": "https://www.brettrsanderson.com/#applegate",
+      "description": "Contributed to the strategic partnership behind the award-winning 2022 Applegate data-driven CTV campaign.",
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Applegate data-driven CTV campaign",
+          "url": "https://www.catalina.com/success-stories/a-natural-way-to-reach-shoppers"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "2022 Best Data-Driven TV Campaign",
+          "url": "https://www.prnewswire.com/news-releases/cadent-catalina-partnership-wins-adexchanger-award-for-best-data-driven-tv-campaign-for-applegate-301662997.html"
+        }
+      ],
+      "award": [
+        "2022 AdExchanger Award – Best Data-Driven TV Campaign"
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "MiQ: Hospital & Doctor Influence",
+      "@id": "https://www.brettrsanderson.com/#miq-hdi",
+      "url": "https://www.brettrsanderson.com/#miq-hdi",
+      "description": "Contributed to the launch of MiQ’s Hospital & Doctor Influence measurement solution, announced October 22, 2024.",
+      "about": {
+        "@type": "Thing",
+        "name": "Hospital & Doctor Influence measurement solution"
+      },
+      "citation": [
+        {
+          "@type": "CreativeWork",
+          "name": "Hospital & Doctor Influence measurement solution",
+          "url": "https://www.businesswire.com/news/home/20241022162586/en/MiQ-Introduces-First-to-Market-Hospital-Doctor-Influence-Measurement-Solution"
+        },
+        {
+          "@type": "NewsArticle",
+          "name": "Infillion Appoints Brett Sanderson as VP of Product Marketing",
+          "url": "https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/"
+        }
+      ],
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Cadent: Aperture Platform",
+      "@id": "https://www.brettrsanderson.com/#cadent-aperture",
+      "url": "https://www.brettrsanderson.com/#cadent-aperture",
+      "description": "Contributed to product marketing for Cadent’s Aperture platform, including published educational content on advanced TV advertising.",
+      "about": {
+        "@type": "Thing",
+        "name": "Cadent Aperture Platform"
+      },
+      "citation": {
+        "@type": "CreativeWork",
+        "name": "Cadent Aperture Platform",
+        "url": "https://www.prnewswire.com/news-releases/cadent-launches-aperture-platform-powering-a-cross-screen-multi-seller-addressable-tv-marketplace-301332249.html"
+      },
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Cadent: Catalina strategic partnership",
+      "@id": "https://www.brettrsanderson.com/#cadent-catalina",
+      "url": "https://www.brettrsanderson.com/#cadent-catalina",
+      "description": "Contributed to Cadent’s strategic data-driven television partnership with Catalina.",
+      "about": {
+        "@type": "Thing",
+        "name": "Data-driven TV and CTV partnership"
+      },
+      "citation": {
+        "@type": "CreativeWork",
+        "name": "Data-driven TV and CTV partnership",
+        "url": "https://www.catalina.com/press-releases/data-driven-ctv-advertising-data-measurement"
+      },
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Sizmek: Dynamic Creative launch",
+      "@id": "https://www.brettrsanderson.com/#sizmek-dynamic-creative",
+      "url": "https://www.brettrsanderson.com/#sizmek-dynamic-creative",
+      "description": "Contributed to commercialization of omnichannel dynamic creative capabilities announced October 22, 2014.",
+      "about": {
+        "@type": "Thing",
+        "name": "Omnichannel Dynamic Creative capabilities"
+      },
+      "citation": {
+        "@type": "CreativeWork",
+        "name": "Omnichannel Dynamic Creative capabilities",
+        "url": "https://www.globenewswire.com/news-release/2014/10/22/675326/30702/en/sizmek-announces-industry-s-most-scalable-dynamic-creative-capabilities-for-mobile-video-social-and-display.html"
+      },
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Sizmek: Showcase / Creative Zone",
+      "@id": "https://www.brettrsanderson.com/#sizmek-showcase",
+      "url": "https://www.brettrsanderson.com/#sizmek-showcase",
+      "description": "Led the launch of Sizmek Showcase / Creative Zone.",
+      "about": {
+        "@type": "Thing",
+        "name": "Sizmek Showcase product launch"
+      },
+      "citation": {
+        "@type": "CreativeWork",
+        "name": "Sizmek Showcase product launch",
+        "url": "https://studylib.net/doc/8437899/html5---sizmek"
+      },
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Infillion: Arrival on MediaMath",
+      "@id": "https://www.brettrsanderson.com/#arrival-mediamath",
+      "url": "https://www.brettrsanderson.com/#arrival-mediamath",
+      "description": "Supported product marketing for the introduction of Arrival foot traffic measurement on MediaMath through published launch communications.",
+      "about": {
+        "@type": "Thing",
+        "name": "Arrival foot traffic measurement on MediaMath"
+      },
+      "citation": {
+        "@type": "CreativeWork",
+        "name": "Arrival foot traffic measurement on MediaMath",
+        "url": "https://infillion.com/blog/arrival-infillions-cutting-edge-foot-traffic-measurement-comes-to-mediamath/"
+      },
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Comcast XFINITY: hyperlocal dynamic creative",
+      "@id": "https://www.brettrsanderson.com/#comcast-xfinity",
+      "url": "https://www.brettrsanderson.com/#comcast-xfinity",
+      "description": "Led implementation and ongoing management of hyperlocal dynamic creative for Comcast XFINITY’s national media spend at Digitas, 2013–2014.",
+      "about": {
+        "@type": "Thing",
+        "name": "Hyperlocal dynamic creative implementation"
+      },
+      "citation": {
+        "@type": "CreativeWork",
+        "name": "Hyperlocal dynamic creative implementation",
+        "url": "https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/"
+      },
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Coca-Cola: digital and social campaigns",
+      "@id": "https://www.brettrsanderson.com/#coca-cola-360i",
+      "url": "https://www.brettrsanderson.com/#coca-cola-360i",
+      "description": "Contributed to digital and social campaign production for Coca-Cola at 360i.",
+      "about": {
+        "@type": "Thing",
+        "name": "Digital and social marketing campaigns"
+      },
+      "citation": {
+        "@type": "CreativeWork",
+        "name": "Digital and social marketing campaigns",
+        "url": "https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/"
+      },
+      "contributor": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      }
+    },
+    {
+      "@type": "Article",
+      "name": "The winners and losers of Black Friday 2016",
+      "@id": "https://www.retaildive.com/news/the-winners-and-losers-of-black-friday-2016/431111/",
+      "url": "https://www.retaildive.com/news/the-winners-and-losers-of-black-friday-2016/431111/",
+      "datePublished": "2016-11-28",
+      "mentions": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-retail-dive"
+      }
+    },
+    {
+      "@type": "Article",
+      "name": "J. Crew website suffers extended holiday outage",
+      "@id": "https://www.retaildive.com/news/j-crew-website-suffers-extended-holiday-outage/433072/",
+      "url": "https://www.retaildive.com/news/j-crew-website-suffers-extended-holiday-outage/433072/",
+      "datePublished": "2016-12-27",
+      "mentions": {
+        "@id": "https://www.brettrsanderson.com/#person"
+      },
+      "publisher": {
+        "@id": "https://www.brettrsanderson.com/#org-retail-dive"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Infillion",
+      "url": "https://infillion.com/",
+      "@id": "https://www.brettrsanderson.com/#org-infillion"
+    },
+    {
+      "@type": "Organization",
+      "name": "360i",
+      "@id": "https://www.brettrsanderson.com/#org-360i"
+    },
+    {
+      "@type": "Organization",
+      "name": "Google",
+      "@id": "https://www.brettrsanderson.com/#org-google"
+    },
+    {
+      "@type": "Organization",
+      "name": "Altan Insights",
+      "@id": "https://www.brettrsanderson.com/#org-altan-insights"
+    },
+    {
+      "@type": "Organization",
+      "name": "Product Marketing Alliance",
+      "url": "https://www.productmarketingalliance.com/",
+      "@id": "https://www.brettrsanderson.com/#org-product-marketing-alliance"
+    },
+    {
+      "@type": "Organization",
+      "name": "Demandbase",
+      "@id": "https://www.brettrsanderson.com/#org-demandbase"
+    },
+    {
+      "@type": "Organization",
+      "name": "The Trade Desk",
+      "@id": "https://www.brettrsanderson.com/#org-the-trade-desk"
+    },
+    {
+      "@type": "Organization",
+      "name": "Interactive Advertising Bureau",
+      "url": "https://www.iab.com/",
+      "@id": "https://www.brettrsanderson.com/#org-interactive-advertising-bureau",
+      "alternateName": "IAB"
+    },
+    {
+      "@type": "Organization",
+      "name": "Retail Dive",
+      "@id": "https://www.brettrsanderson.com/#org-retail-dive"
+    }
+  ]
+}
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -410,7 +1638,156 @@
       </section>
 
 
+<section class="section-wrap section-pad" id="professional-record">
+  <div class="section-intro"><h2>Experience &amp; contributions</h2></div>
+  <p>Selected career experience, published work, professional credentials, industry contributions and campaign recognition. Credentials are listed by year earned; campaign awards recognize the work of the teams involved.</p>
+  <details><summary>Professional profiles and coverage</summary>
+    <ul>
+      <li><a href="https://www.linkedin.com/in/brettrsanderson/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://infillion.com/blog/author/brett-sanderson/" target="_blank" rel="noopener noreferrer">Infillion author archive</a></li>
+      <li><a href="https://www.theofficialboard.com/biography/brett-sanderson-d38eg" target="_blank" rel="noopener noreferrer">The Official Board</a></li>
+      <li><a href="https://www.crunchbase.com/person/brett-sanderson-53a9" target="_blank" rel="noopener noreferrer">Crunchbase</a></li>
+      <li><a href="https://www.credly.com/users/brettrsanderson" target="_blank" rel="noopener noreferrer">Credly</a></li>
+      <li><a href="https://github.com/bsands51" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/" target="_blank" rel="noopener noreferrer">Infillion Appoints Brett Sanderson as VP of Product Marketing — infillion.com</a></li>
+      <li><a href="https://www.newswire.com/news/infillion-appoints-brett-sanderson-as-vp-of-product-marketing-22532254" target="_blank" rel="noopener noreferrer">Infillion Appoints Brett Sanderson as VP of Product Marketing — www.newswire.com</a></li>
+      <li><a href="https://finance.yahoo.com/news/infillion-appoints-brett-sanderson-vp-160000484.html" target="_blank" rel="noopener noreferrer">Infillion Appoints Brett Sanderson as VP of Product Marketing — finance.yahoo.com</a></li>
+      <li><a href="https://lbbonline.com/news/infillion-appoints-brett-sanderson-as-vice-president-of-product-marketing?edition=uk" target="_blank" rel="noopener noreferrer">Infillion Appoints Brett Sanderson as Vice President of Product Marketing — lbbonline.com</a></li>
+      <li><a href="https://www.cynopsis.com/cynopsis-03-10-25-cbs-cancels-s-w-a-t-again-and-shemar-moore-has-an-offer/" target="_blank" rel="noopener noreferrer">Cynopsis Executive Moves - March 10, 2025 — www.cynopsis.com</a></li>
+      <li><a href="https://www.noetictherapy.com/about" target="_blank" rel="noopener noreferrer">Noetic Therapy advisor biography</a></li>
+      <li><a href="https://fintechacrossthepond.substack.com/p/altan" target="_blank" rel="noopener noreferrer">Fintech Across the Pond: Altan Insights</a></li>
+    </ul>
+  </details>
+  <details><summary>Credentials and education</summary>
+    <ul>
+      <li>BBA in Marketing, Isenberg School of Management, UMass Amherst</li>
+      <li><a href="https://www.ana.net/content/show/id/camp-certification" target="_blank" rel="noopener noreferrer">Certified ANA Marketing Professional (CAMP)</a> — Association of National Advertisers, June 2019</li>
+      <li><a href="https://www.productmarketingalliance.com/" target="_blank" rel="noopener noreferrer">Product Marketing Certified: Leadership</a> — Product Marketing Alliance, January 2022</li>
+      <li>Pragmatic Marketing Certified Level Three (PMC-III): Foundations, Market &amp; Launch — Pragmatic Institute, September 2016</li>
+      <li><a href="https://www.scrumalliance.org/members/329182" target="_blank" rel="noopener noreferrer">Certified ScrumMaster (CSM)</a> — Scrum Alliance, May 2014 (historical; renewal status not asserted)</li>
+      <li>Account-Based Marketing Certified Strategist: Advanced — Demandbase, April 2020</li>
+      <li>Account-Based Marketing Certified Strategist: Foundations — Demandbase, April 2020</li>
+      <li>Conversational Marketing Certified — Drift, August 2020</li>
+      <li>Muck Rack Academy Certified: Fundamentals of Media Relations — Muck Rack, June 2020</li>
+      <li>VisualStory Presentation &amp; Storytelling Training — Duarte, July 2015</li>
+      <li>Certified AdWords Advertising Professional — Google, March 2010</li>
+      <li>Rich Media QA Certified — DoubleClick, October 2010</li>
+      <li>Agency Flight School Certified — Twitter, August 2014</li>
+      <li><a href="https://www.credly.com/badges/5338f0b9-67e5-47ec-abe1-d64418627042" target="_blank" rel="noopener noreferrer">Section – Business Strategy Certified</a> — Section, July 28, 2020</li>
+      <li><a href="https://www.credly.com/badges/1f52b9d7-bc3f-40ca-b1f0-e0eab4b7f75e" target="_blank" rel="noopener noreferrer">The Trade Desk – Edge Academy Certified: Data-Driven Media Planning</a> — The Trade Desk, May 19, 2020</li>
+      <li><a href="https://www.credly.com/badges/e19576d0-aa45-46d0-8640-82c8b8ed7f29" target="_blank" rel="noopener noreferrer">The Trade Desk – Edge Academy Certified: Executive Program</a> — The Trade Desk, December 9, 2021</li>
+      <li><a href="https://www.credly.com/badges/df46de5d-96ff-4ea7-9431-234eec78ea4e" target="_blank" rel="noopener noreferrer">The Trade Desk – Edge Academy: An Executive&#x27;s Guide to CTV</a> — The Trade Desk, December 9, 2021</li>
+      <li><a href="https://www.credly.com/badges/5cd6bebe-5d43-4987-a86f-0a55f4b9e0c2" target="_blank" rel="noopener noreferrer">IAB – Data 360 Training</a> — IAB, August 30, 2019</li>
+      <li><a href="https://www.credly.com/badges/a29c1751-d3cf-4cb4-92d6-95f1b9145ea7" target="_blank" rel="noopener noreferrer">The Trade Desk – Edge Academy Certified: Programmatic Marketing Foundations</a> — The Trade Desk, May 18, 2020</li>
+      <li><a href="https://www.credly.com/badges/b2258848-ecd4-4465-9cb0-49863bf15084" target="_blank" rel="noopener noreferrer">Roku Ads Ready Certified</a> — Roku, May 9, 2022</li>
+      <li><a href="https://www.credly.com/badges/169c325d-dd00-4d36-801f-6a7877eb75c4" target="_blank" rel="noopener noreferrer">The Trade Desk – Edge Academy: The Future of Digital Identity</a> — The Trade Desk, December 9, 2021</li>
+    </ul>
+  </details>
+  <details><summary>Professional history</summary>
+    <ul>
+      <li>Vice President, Product Marketing, Infillion (February 2025–present)</li>
+      <li>Senior Director, US Product Marketing, MiQ (June 2023–December 2024)</li>
+      <li>Senior Director, Product Marketing, Cadent (July 2018–June 2023)</li>
+      <li>Senior Manager, Product Marketing, Eyeview (June 2017–July 2018)</li>
+      <li>Senior Manager, Product Marketing – Advertising, Bazaarvoice (October 2015–May 2017)</li>
+      <li>Manager, Product Marketing – Rich Media Ad Formats &amp; Features, DCO, Sizmek (October 2014–October 2015)</li>
+      <li>Manager, Integrated Production, Digitas (May 2013–October 2014)</li>
+      <li>Project Manager, MXM (October 2012–May 2013)</li>
+      <li>Production Coordinator; Associate Producer; Producer, 360i (February 2009–October 2012)</li>
+      <li>Paid Search Account Strategy, Google (October 2008–February 2009)</li>
+      <li>Strategic Advisor, Marketing &amp; Partnerships, Noetic Therapy (May 2022–present)</li>
+      <li>Fractional CMO, Altan Insights (May 2020–September 2023); Strategic Advisor to the CEO (September 2023–December 2024)</li>
+      <li>Limited Partner &amp; Angel Investor, AngelList (February 2021–present)</li>
+    </ul>
+  </details>
+  <details><summary>Published articles and expert commentary</summary>
+    <ul>
+      <li><a href="https://alliantinsight.com/insights/3-best-practices-for-planning-a-data-driven-tv-ad-campaign/" target="_blank" rel="noopener noreferrer">3 Best Practices for Planning a Data-Driven TV Ad Campaign</a> — Alliant, Mar 2022</li>
+      <li><a href="https://www.data-axle.com/resources/blog/data-driven-advanced-tv-strategies-to-elevate-your-media-plan/" target="_blank" rel="noopener noreferrer">Data-driven advanced TV strategies to elevate your media plan</a> — Data Axle, Dec 2021</li>
+      <li><a href="https://infillion.com/blog/arrival-infillions-cutting-edge-foot-traffic-measurement-comes-to-mediamath/" target="_blank" rel="noopener noreferrer">Arrival, Infillion’s Cutting-Edge Foot Traffic Measurement, Comes To MediaMath</a> — Infillion, Mar 2025</li>
+      <li><a href="https://infillion.com/blog/from-automation-to-autonomy-how-agentic-ai-is-rewriting-the-rules-of-adtech/" target="_blank" rel="noopener noreferrer">From Automation to Autonomy: How Agentic AI Is Rewriting the Rules of Adtech</a> — Infillion, Apr 2025</li>
+      <li><a href="https://infillion.com/blog/from-automation-to-magic-ai-powered-strategies-that-delight-holiday-shoppers/" target="_blank" rel="noopener noreferrer">From Automation to Magic: AI-Powered Strategies That Delight Holiday Shoppers</a> — Infillion, Aug 2025</li>
+      <li><a href="https://infillion.com/blog/how-mediamath-empowers-smarter-buying-to-combat-programmatic-ad-waste/" target="_blank" rel="noopener noreferrer">How MediaMath Empowers Smarter Buying To Combat Programmatic Ad Waste</a> — Infillion, Apr 2025</li>
+      <li><a href="https://infillion.com/blog/retargeting-reimagined-how-smart-sequencing-turns-attention-into-action/" target="_blank" rel="noopener noreferrer">Retargeting Reimagined: How Smart Sequencing Turns Attention Into Action</a> — Infillion, Jul 2025</li>
+      <li><a href="https://infillion.com/blog/small-scale-big-returns-tapping-local-power-in-a-national-holiday-landscape/" target="_blank" rel="noopener noreferrer">Small Scale, Big Returns: Tapping Local Power in a National Holiday Landscape</a> — Infillion, Jul 2025</li>
+      <li><a href="https://infillion.com/blog/smarter-spending-savvier-campaigns-navigating-holiday-2025s-value-first-consumer-mindset/" target="_blank" rel="noopener noreferrer">Smarter Spending, Savvier Campaigns: Navigating Holiday 2025’s Value-First Consumer Mindset</a> — Infillion, Jul 2025</li>
+      <li><a href="https://infillion.com/blog/smarter-targeting-greater-value-advancing-efficiency-with-segment-optimization/" target="_blank" rel="noopener noreferrer">Smarter Targeting, Greater Value: Advancing Efficiency with Segment Optimization</a> — Infillion, Jun 2025</li>
+      <li><a href="https://sharethis.com/data-topics/2022/12/how-to-drive-spring-break-success-with-advanced-tv-advertising/" target="_blank" rel="noopener noreferrer">How to Drive Spring Break Success with Advanced TV Advertising</a> — ShareThis (co-authored with Stanley Lin; updated May 2023)</li>
+      <li><a href="https://www.retaildive.com/news/5-mistakes-from-black-fridays-past-and-how-retailers-can-avoid-them/430803/" target="_blank" rel="noopener noreferrer">5 mistakes from Black Fridays past — and how retailers can avoid them</a> — expert commentary, Nov 2016</li>
+      <li><a href="https://www.retaildive.com/news/6-shopping-trends-that-will-dominate-black-friday-2016/430811/" target="_blank" rel="noopener noreferrer">6 shopping trends that will dominate Black Friday 2016</a> — expert commentary, Nov 2016</li>
+      <li><a href="https://www.retaildive.com/news/the-winners-and-losers-of-black-friday-2016/431111/" target="_blank" rel="noopener noreferrer">The winners and losers of Black Friday 2016</a> — Retail Dive, expert commentary, Nov 2016</li>
+      <li><a href="https://www.retaildive.com/news/j-crew-website-suffers-extended-holiday-outage/433072/" target="_blank" rel="noopener noreferrer">J. Crew website suffers extended holiday outage</a> — Retail Dive, expert commentary, Dec 2016</li>
+      <li><a href="https://www.websitemagazine.com/advertising/digital-ad-creative-checklist" target="_blank" rel="noopener noreferrer">Digital Ad Creative Checklist</a> — expert commentary, Jun 2015</li>
+      <li><a href="https://www.slideshare.net/slideshow/social-marketing-playbook-360i/5907285" target="_blank" rel="noopener noreferrer">360i Social Marketing Playbook</a> — credited contributor</li>
+    </ul>
+  </details>
+  <details><summary>Industry participation and publications</summary>
+    <ul>
+      <li>Product Marketing Alliance: Founding 500 Member (March 2019–present) and mentor</li>
+      <li>212NYC: professional mentorship</li>
+      <li>IAB Advanced TV Committee (2018)</li>
+      <li>IAB Advanced TV Matrix Working Group (2019, through May)</li>
+      <li>IAB Data-Driven Video Working Group (2019, through June)</li>
+      <li>IAB Digital Video Committee (2019)</li>
+      <li>IAB Research Council (2019)</li>
+      <li>IAB Dynamic Content Ad Standards Working Group (2016 to 2017)</li>
+      <li>IAB Rearc Business Working Group (2020)</li>
+      <li><a href="https://www.iab.com/wp-content/uploads/2019/05/IAB_Advanced_TV_Matrix_Market_Snapshot_5-30-19.pdf" target="_blank" rel="noopener noreferrer">Advanced TV Matrix: A Market Snapshot</a> — Participated in the associated IAB working group representing Cadent, a company acknowledged in the publication.</li>
+      <li><a href="https://www.iab.com/wp-content/uploads/2019/06/IAB_Data_Driven_Video_Best_Practices_6-4-2019.pdf" target="_blank" rel="noopener noreferrer">Data-Driven Video Best Practices</a> — Participated in the associated IAB working group representing Cadent, a company acknowledged in the publication.</li>
+      <li><a href="https://www.iab.com/wp-content/uploads/2017/05/DynamicContentAdStandard_V1-0_FINAL.docx.pdf" target="_blank" rel="noopener noreferrer">Dynamic Content Ad Standard v1.0</a> — Participated in the associated IAB working group representing Bazaarvoice, a company acknowledged in the publication.</li>
+    </ul>
+  </details>
+  <details><summary>Selected campaigns and commercialization work</summary>
+    <article id="oreo-daily-twist"><h3>Oreo Daily Twist (2012)</h3><p>Contributed to campaign production at 360i. The following awards recognize the campaign and its creative teams. <a href="https://www.adsoftheworld.com/campaigns/daily-twist" target="_blank" rel="noopener noreferrer">Campaign case study</a>.</p>
+      <ul>
+        <li><a href="https://www.fastcompany.com/1683252/inteltoshiba-and-oreo-win-top-cyber-prizes-in-cannes" target="_blank" rel="noopener noreferrer">Cannes Lions: Cyber Grand Prix</a></li>
+        <li><a href="https://brandedcontent.adage.com/pdf/CannesJournal_2013.pdf#page=16" target="_blank" rel="noopener noreferrer">Cannes Lions: Direct Silver</a></li>
+        <li><a href="https://brandedcontent.adage.com/pdf/CannesJournal_2013.pdf#page=27" target="_blank" rel="noopener noreferrer">Cannes Lions: Media Silver</a></li>
+        <li><a href="https://www.globenewswire.com/news-release/2013/06/24/1643801/0/en/IPG-Agencies-Take-Top-Honors-at-Cannes.html" target="_blank" rel="noopener noreferrer">Cannes Lions: PR Gold</a></li>
+        <li><a href="https://brandedcontent.adage.com/pdf/CannesJournal_2013.pdf#page=38" target="_blank" rel="noopener noreferrer">Cannes Lions: Promo &amp; Activation Bronze</a></li>
+        <li><a href="https://clios.com/winners-gallery/details/45582" target="_blank" rel="noopener noreferrer">Clio: Content &amp; Contact Silver</a></li>
+        <li><a href="https://clios.com/winners-gallery/details/45584" target="_blank" rel="noopener noreferrer">Clio: Engagement Bronze</a></li>
+        <li><a href="https://clios.com/winners-gallery/details/45588" target="_blank" rel="noopener noreferrer">Clio: Graphic Design Bronze</a></li>
+        <li><a href="https://clios.com/winners-gallery/details/45590" target="_blank" rel="noopener noreferrer">Clio: Social Media Gold</a></li>
+        <li><a href="https://www.dandad.org/work/d-ad-awards-archive/oreo-daily-twist" target="_blank" rel="noopener noreferrer">2013 D&amp;AD Wood Pencil: Branding</a></li>
+        <li><a href="https://www.dandad.org/work/d-ad-awards-archive/oreo-daily-twist" target="_blank" rel="noopener noreferrer">2013 D&amp;AD Wood Pencil: Digital Experience Design</a></li>
+        <li><a href="https://www.adlatina.com/publicidad/conill-advertising-la-%C3%BAnica-agencia-hispana-premiada-con-oro-en-los-effie-awards-estados?preview=si" target="_blank" rel="noopener noreferrer">2013 Effie Bronze: Brand Experience</a></li>
+        <li><a href="https://www.adlatina.com/publicidad/conill-advertising-la-%C3%BAnica-agencia-hispana-premiada-con-oro-en-los-effie-awards-estados?preview=si" target="_blank" rel="noopener noreferrer">2013 Effie Silver: Small Budgets, Products</a></li>
+        <li><a href="https://www.adlatina.com/publicidad/conill-advertising-la-%C3%BAnica-agencia-hispana-premiada-con-oro-en-los-effie-awards-estados?preview=si" target="_blank" rel="noopener noreferrer">2013 Effie Gold: Snacks, Desserts &amp; Confections</a></li>
+        <li><a href="https://dentsu-ho.com/en/articles/545" target="_blank" rel="noopener noreferrer">2013 Facebook Studio Blue Award: Best in Show</a></li>
+        <li><a href="https://www.iab.com/news/2013-iab-mixx-award-winners-announced/" target="_blank" rel="noopener noreferrer">IAB MIXX: Social Marketing Gold</a></li>
+        <li><a href="https://www.oneclub.org/AWARDS/THEONESHOW/-archive/awards/2013/1/all/Brand%2BTransformation/Games" target="_blank" rel="noopener noreferrer">2013 One Show Merit: Brand Transformation</a></li>
+        <li><a href="https://www.prnewswire.com/news-releases/warc-unveils-worlds-smartest-marketing-campaigns-266607521.html" target="_blank" rel="noopener noreferrer">2014 WARC 100: #6 Smartest Campaign</a></li>
+        <li><a href="https://winners.webbyawards.com/2013/websites-and-mobile-sites/general-websites-and-mobile-sites/food-drink/147438/oreo-daily-twist" target="_blank" rel="noopener noreferrer">2013 Webby Award Nominee: Food &amp; Drink</a></li>
+      </ul>
+    </article>
+    <article id="small-business-saturday"><h3>American Express Small Business Saturday (2013)</h3><p>Contributed to the 2013 integrated campaign at Digitas. The 2017 Gold Effie recognizes the broader multiyear campaign, including the 2013 execution. <a href="https://www.bloomberg.com/news/articles/2013-12-02/small-business-saturdays-5-dot-7-billion-shopping-spree" target="_blank" rel="noopener noreferrer">Bloomberg coverage</a>.</p>
+      <p><a href="https://effie.org/cases/small-business-saturday-9/" target="_blank" rel="noopener noreferrer">2017 Gold Effie – Sustained Success, Services (multiyear campaign)</a></p>
+    </article>
+    <article id="applegate"><h3>Applegate data-driven CTV campaign</h3><p>Contributed to the strategic partnership behind the award-winning 2022 Applegate data-driven CTV campaign. <a href="https://www.catalina.com/success-stories/a-natural-way-to-reach-shoppers" target="_blank" rel="noopener noreferrer">Catalina case study</a>.</p>
+      <p><a href="https://www.prnewswire.com/news-releases/cadent-catalina-partnership-wins-adexchanger-award-for-best-data-driven-tv-campaign-for-applegate-301662997.html" target="_blank" rel="noopener noreferrer">2022 AdExchanger Award – Best Data-Driven TV Campaign</a></p>
+    </article>
+    <article id="miq-hdi"><h3>MiQ: Hospital &amp; Doctor Influence</h3><p>Contributed to the launch of MiQ’s Hospital &amp; Doctor Influence measurement solution, announced October 22, 2024. <a href="https://www.businesswire.com/news/home/20241022162586/en/MiQ-Introduces-First-to-Market-Hospital-Doctor-Influence-Measurement-Solution" target="_blank" rel="noopener noreferrer">Launch announcement</a>. <a href="https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/" target="_blank" rel="noopener noreferrer">Professional biography</a>.</p>
+    </article>
+    <article id="cadent-aperture"><h3>Cadent: Aperture Platform</h3><p>Contributed to product marketing for Cadent’s Aperture platform, including published educational content on advanced TV advertising. <a href="https://www.prnewswire.com/news-releases/cadent-launches-aperture-platform-powering-a-cross-screen-multi-seller-addressable-tv-marketplace-301332249.html" target="_blank" rel="noopener noreferrer">Launch announcement</a>.</p>
+    </article>
+    <article id="cadent-catalina"><h3>Cadent: Catalina strategic partnership</h3><p>Contributed to Cadent’s strategic data-driven television partnership with Catalina. <a href="https://www.catalina.com/press-releases/data-driven-ctv-advertising-data-measurement" target="_blank" rel="noopener noreferrer">Partnership announcement</a>.</p>
+    </article>
+    <article id="sizmek-dynamic-creative"><h3>Sizmek: Dynamic Creative launch</h3><p>Contributed to commercialization of omnichannel dynamic creative capabilities announced October 22, 2014. <a href="https://www.globenewswire.com/news-release/2014/10/22/675326/30702/en/sizmek-announces-industry-s-most-scalable-dynamic-creative-capabilities-for-mobile-video-social-and-display.html" target="_blank" rel="noopener noreferrer">Launch announcement</a>.</p>
+    </article>
+    <article id="sizmek-showcase"><h3>Sizmek: Showcase / Creative Zone</h3><p>Led the launch of Sizmek Showcase / Creative Zone. <a href="https://studylib.net/doc/8437899/html5---sizmek" target="_blank" rel="noopener noreferrer">Product documentation</a>.</p>
+    </article>
+    <article id="arrival-mediamath"><h3>Infillion: Arrival on MediaMath</h3><p>Supported product marketing for the introduction of Arrival foot traffic measurement on MediaMath through published launch communications. <a href="https://infillion.com/blog/arrival-infillions-cutting-edge-foot-traffic-measurement-comes-to-mediamath/" target="_blank" rel="noopener noreferrer">Launch article</a>.</p>
+    </article>
+    <article id="comcast-xfinity"><h3>Comcast XFINITY: hyperlocal dynamic creative</h3><p>Led implementation and ongoing management of hyperlocal dynamic creative for Comcast XFINITY’s national media spend at Digitas, 2013–2014. <a href="https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/" target="_blank" rel="noopener noreferrer">Professional biography</a>.</p>
+    </article>
+    <article id="coca-cola-360i"><h3>Coca-Cola: digital and social campaigns</h3><p>Contributed to digital and social campaign production for Coca-Cola at 360i. <a href="https://infillion.com/blog/infillion-appoints-brett-sanderson-as-vp-of-product-marketing/" target="_blank" rel="noopener noreferrer">Professional biography</a>.</p>
+    </article>
+  </details>
+</section>
+
 <section class="about-band">
+      
   <div class="section-wrap about-inner reveal">
     <div class="about-copy">
     
