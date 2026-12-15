@@ -62,3 +62,84 @@
   font-style: normal;
   color: var(--accent);
 }
+/* Homepage credibility strip */
+.about-facts.credibility-strip {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.credibility-strip > a {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 200ms ease;
+}
+
+.credibility-strip > a > strong {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.045em;
+}
+
+.credibility-strip > a > span {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.credibility-strip > a > small {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: .75;
+}
+
+.credibility-strip > a:hover {
+  opacity: .8;
+}
+
+.credibility-strip > a:hover > span {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.credibility-strip > a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+  border-radius: 2px;
+}
+
+#selected-work,
+#pma-founding-500,
+#section-business-strategy {
+  scroll-margin-top: 110px;
+}
+
+@media (max-width: 900px) {
+  .about-facts.credibility-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .credibility-strip > a > strong {
+    font-size: 22px;
+  }
+
+  .credibility-strip > a > span {
+    font-size: 14px;
+  }
+
+  .credibility-strip > a > small {
+    font-size: 12px;
+  }
+}
