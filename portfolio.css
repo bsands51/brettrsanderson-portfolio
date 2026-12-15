@@ -361,34 +361,19 @@
     padding: 5px 0;
   }
 }
-/* Campaign awards: inline treatment for single recognitions */
+/* Single campaign recognition */
 
-.campaign-award-inline {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px;
-  margin: 8px 0 0;
+.chapters .chapter-body article p.campaign-award-single {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 12px 0 0;
 }
 
-.campaign-award-inline h4 {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 700;
+.campaign-award-single strong {
   color: var(--ink);
+  margin-right: 4px;
 }
 
-.campaign-award-inline .award-separator {
-  color: var(--mid);
-}
-
-.campaign-award-inline a {
-  display: inline;
-}
-
-@media (max-width: 600px) {
-  .campaign-award-inline {
-    gap: 4px;
-  }
+.campaign-award-single a {
+  font-size: inherit;
 }
