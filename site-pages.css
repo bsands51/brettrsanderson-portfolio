@@ -165,3 +165,140 @@
     justify-self: end;
   }
 }
+/* Ruri: light editorial About section */
+.about-band {
+  background: linear-gradient(
+    110deg,
+    var(--surface) 0%,
+    #EDF2F8 52%,
+    #D4E1F2 100%
+  );
+  color: var(--ink);
+}
+
+.about-band .about-inner h2 em {
+  color: var(--accent);
+  background: var(--gradient-heading);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-band .about-copy p {
+  color: var(--muted);
+}
+
+.about-band .eyebrow {
+  color: var(--accent);
+}
+
+/* Portfolio button */
+.about-band .about-copy .portfolio-cta a {
+  background: var(--midnight);
+  color: var(--white);
+  text-decoration: none;
+}
+
+.about-band .about-copy .portfolio-cta a:hover {
+  background: var(--lapis);
+  opacity: 1;
+}
+
+/* Portrait orbital geometry */
+.about-band .about-portrait {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(135,174,222,.30),
+    transparent 72%
+  );
+}
+
+.about-band .about-portrait::before {
+  border-color: rgba(62,96,188,.28);
+}
+
+.about-band .about-portrait::after {
+  border-color: rgba(62,96,188,.20);
+}
+
+.about-band .portrait-orbit-node::before {
+  background: var(--lapis);
+  box-shadow:
+    0 0 0 4px rgba(62,96,188,.12),
+    0 0 14px rgba(62,96,188,.30);
+}
+
+.about-band .about-portrait-frame {
+  border-color: var(--line-strong);
+  box-shadow: 0 12px 36px rgba(25,33,61,.12);
+}
+
+/* Credibility strip */
+.about-band .about-facts {
+  border-top-color: var(--line-strong);
+}
+
+.about-band .credibility-strip strong {
+  color: var(--midnight);
+}
+
+.about-band .credibility-strip span,
+.about-band .credibility-strip small {
+  color: var(--muted);
+  opacity: 1;
+}
+
+/* Ruri: dark signature closing section */
+#contact.contact-band {
+  background: var(--gradient-about);
+  color: var(--white);
+}
+
+#contact.contact-band .contact-card {
+  background: transparent;
+  border-color: rgba(135,174,222,.28);
+  color: var(--white);
+}
+
+#contact .contact-card h2 em {
+  color: var(--accent-light);
+}
+
+#contact .contact-profile > div > p:last-child,
+#contact .resume-note {
+  color: var(--dark-muted);
+}
+
+#contact .contact-profile h2::before {
+  background: var(--accent-light);
+  box-shadow: 0 0 0 4px rgba(135,174,222,.15);
+}
+
+/* Closing CTA buttons */
+#contact .contact-actions .button-dark {
+  background: var(--accent-light);
+  color: var(--midnight);
+}
+
+#contact .contact-actions .linkedin-contact {
+  background: transparent;
+  border-color: var(--accent-light);
+  color: var(--white);
+}
+
+@media (hover:hover) {
+  #contact .contact-actions .button-dark:hover {
+    background: #D1DDF0;
+    border-color: #D1DDF0;
+  }
+
+  #contact .contact-actions .linkedin-contact:hover {
+    background: rgba(135,174,222,.15);
+    border-color: var(--white);
+  }
+}
+
+#contact.contact-band a:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 4px;
+}
