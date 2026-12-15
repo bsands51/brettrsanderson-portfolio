@@ -165,3 +165,72 @@
 #ai-system .gtm-system-motion-controls {
   display: none;
 }
+/* Workflow selection states */
+
+#ai-system .gtm-workflow {
+  transition:
+    background 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+/* Circular selection indicator */
+
+#ai-system .gtm-workflow span {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--glacier);
+  font-size: 0;
+}
+
+#ai-system .gtm-workflow span::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform 220ms ease;
+}
+
+/* Selected workflow */
+
+#ai-system .gtm-workflow[aria-pressed=true] {
+  background: #F4F6F7;
+  color: var(--midnight);
+  border-color: var(--glacier);
+  box-shadow: inset 3px 0 var(--glacier);
+}
+
+#ai-system .gtm-workflow[aria-pressed=true] span {
+  color: var(--lapis);
+}
+
+#ai-system .gtm-workflow[aria-pressed=true] span::after {
+  transform: scale(1);
+}
+
+/* Inactive workflow hover */
+
+@media (hover: hover) {
+  #ai-system .gtm-workflow[aria-pressed=false]:hover {
+    background: #40577F;
+    border-color: var(--glacier);
+  }
+
+  #ai-system .gtm-workflow[aria-pressed=false]:hover span::after {
+    transform: scale(.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ai-system .gtm-workflow,
+  #ai-system .gtm-workflow span::after {
+    transition: none;
+  }
+}
