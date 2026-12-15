@@ -183,7 +183,7 @@ if (copyEmailButton) {
     }
   });
 }
-// Approach: trigger icon animations on touch-device scroll
+// Approach: repeatable scroll-triggered icon animations
 
 if (
   'IntersectionObserver' in window &&
@@ -191,20 +191,17 @@ if (
   !matchMedia('(prefers-reduced-motion: reduce)').matches
 ) {
   const approachObserver = new IntersectionObserver(entries => {
-    entries.forEach((entry, index) => {
-      if (!entry.isIntersecting) return;
-
+    entries.forEach(entry => {
       const card = entry.target.closest('.approach-card');
 
-      setTimeout(() => {
+      if (entry.intersectionRatio >= 0.5) {
         card.classList.add('scroll-active');
-      }, index * 150);
-
-      approachObserver.unobserve(entry.target);
+      } else if (!entry.isIntersecting) {
+        card.classList.remove('scroll-active');
+      }
     });
   }, {
-    threshold: 0.5,
-    rootMargin: '0px 0px -15% 0px'
+    threshold: [0, 0.5]
   });
 
   document.querySelectorAll('#approach .card-icon').forEach(icon => {
