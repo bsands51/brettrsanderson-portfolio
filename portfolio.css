@@ -370,10 +370,20 @@
 }
 
 .campaign-award-single strong {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-right: 6px;
+}
+
+.campaign-award-single .award-organization {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
   color: var(--ink);
-  margin-right: 4px;
 }
 
 .campaign-award-single a {
-  font-size: inherit;
+  font-size: 14px;
+  font-weight: 400;
 }
