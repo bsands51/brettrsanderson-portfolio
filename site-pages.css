@@ -397,13 +397,10 @@
 
 #approach .approach-grid .approach-card::before{content:none}
 
-#approach .approach-grid .approach-card::after{content:"";position:absolute;left:24px;top:24px;width:calc(100% + 24px);height:1px;background:linear-gradient(90deg,var(--glacier),var(--line-strong));z-index:0;pointer-events:none}
-
+#approach .approach-grid .approach-card::after{content:"";position:absolute;left:32px;top:32px;width:calc(100% + 24px);height:1px;background:linear-gradient(90deg,var(--glacier),var(--line-strong));z-index:0;pointer-events:none}
 #approach .approach-grid .approach-card:last-child::after{content:none}
-
-#approach .approach-card .card-icon{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;background:var(--surface-tint);border:1px solid var(--line-strong);margin:0 0 20px;box-shadow:0 0 0 5px var(--paper);display:grid;place-items:center}
-
-#approach .approach-card .card-icon svg{width:29px;height:29px}
+#approach .approach-card .card-icon{position:relative;z-index:1;width:64px;height:64px;border-radius:50%;background:var(--surface-tint);border:1px solid var(--line-strong);margin:0 0 24px;box-shadow:0 0 0 6px var(--paper);display:grid;place-items:center}
+#approach .approach-card .card-icon svg{width:36px;height:36px}
 
 #approach .approach-card h3{font:600 23px/1.25 var(--display);letter-spacing:-.035em;margin:0 0 10px}
 
@@ -440,11 +437,12 @@
 .signal-track{width:100%;padding:8px 19px}
 #approach.section-pad{padding-block:64px}
 #approach .approach-grid{gap:22px}
-#approach .approach-grid .approach-card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:0;padding:0 0 6px;align-items:start;align-content:start}
-#approach .approach-card .card-icon{grid-column:1;grid-row:1/3;width:44px;height:44px;margin:0}
+#approach .approach-grid .approach-card{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:18px;row-gap:0;padding:0 0 8px;align-items:start;align-content:start}
+#approach .approach-card .card-icon{grid-column:1;grid-row:1/3;width:52px;height:52px;margin:0;box-shadow:0 0 0 5px var(--paper)}
+#approach .approach-card .card-icon svg{width:30px;height:30px}
 #approach .approach-card h3{grid-column:2;margin:0 0 7px;font-size:22px}
 #approach .approach-card p{grid-column:2;font-size:16px;line-height:1.65}
-#approach .approach-grid .approach-card:nth-child(n)::after{content:"";left:22px;top:22px;width:1px;height:calc(100% + 22px);background:linear-gradient(var(--glacier),var(--line-strong))}
+#approach .approach-grid .approach-card:nth-child(n)::after{content:"";left:26px;top:26px;width:1px;height:calc(100% + 22px);background:linear-gradient(var(--glacier),var(--line-strong))}
 #approach .approach-grid .approach-card:last-child::after{content:none}
 #approach .insight-callout{padding:17px 18px}
 #approach .insight-callout>p{font-size:16px}
