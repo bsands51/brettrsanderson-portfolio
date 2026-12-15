@@ -164,3 +164,22 @@ if (orbitalArt && motionToggle) {
   }
   document.addEventListener('visibilitychange', syncMotion);
 }
+// Copy email address to clipboard
+const copyEmailButton = document.querySelector('.copy-email');
+
+if (copyEmailButton) {
+  copyEmailButton.addEventListener('click', async () => {
+    const email = 'brettrsanderson@gmail.com';
+
+    try {
+      await navigator.clipboard.writeText(email);
+      copyEmailButton.textContent = 'Copied!';
+
+      setTimeout(() => {
+        copyEmailButton.textContent = 'Copy email address';
+      }, 2000);
+    } catch {
+      window.prompt('Copy my email address:', email);
+    }
+  });
+}
