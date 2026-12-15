@@ -1,4 +1,4 @@
-/* Shared navigation and experience page additions. */
+/* Shared navigation and portfolio page additions. */
 .site-header nav { gap: clamp(14px, 2vw, 28px); }
 .site-header nav a { white-space: nowrap; }
 .site-header nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
@@ -14,12 +14,12 @@
 @media (max-width: 680px) {
   #professional-record .section-intro h1 { font-size: clamp(34px, 9vw, 46px); }
 }
-/* Homepage experience CTA */
-.about-copy .experience-cta {
+/* Homepage portfolio CTA */
+.about-copy .portfolio-cta {
   margin-top: 30px;
 }
 
-.about-copy .experience-cta a {
+.about-copy .portfolio-cta a {
   display: inline-flex;
   align-items: center;
   gap: 24px;
@@ -33,20 +33,32 @@
   transition: background 200ms ease;
 }
 
-.about-copy .experience-cta a:hover {
+.about-copy .portfolio-cta a:hover {
   background: #D1DDF0;
   opacity: 1;
 }
 
-.experience-cta a span {
+.portfolio-cta a span {
   transition: transform 200ms ease;
 }
 
-.experience-cta a:hover span {
+.portfolio-cta a:hover span {
   transform: translateX(4px);
 }
 
-.experience-cta a:focus-visible {
+.portfolio-cta a:focus-visible {
   outline: 2px solid var(--accent-light);
   outline-offset: 4px;
+}
+
+/* Portfolio page introduction */
+#professional-record .portfolio-tagline {
+  font: 600 clamp(24px, 2.6vw, 36px)/1.2 var(--display);
+  letter-spacing: -.035em;
+  margin: 20px 0 24px;
+  color: var(--ink);
+}
+#professional-record .portfolio-tagline em {
+  font-style: normal;
+  color: var(--accent);
 }
