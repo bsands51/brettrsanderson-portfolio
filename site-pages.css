@@ -147,7 +147,7 @@
 /* About section: wider copy, portrait farther right */
 @media (min-width: 1101px) {
   .about-band .about-inner {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
     column-gap: 48px;
   }
 
@@ -156,8 +156,9 @@
     max-width: none;
   }
 
-  .about-band .about-copy p {
-    max-width: none;
+   .about-band .about-copy p {
+    max-width: 740px;
+    text-wrap: pretty;
   }
 
   .about-band .about-portrait {
