@@ -183,3 +183,31 @@ if (copyEmailButton) {
     }
   });
 }
+// Approach: trigger icon animations on touch-device scroll
+
+if (
+  'IntersectionObserver' in window &&
+  matchMedia('(hover: none)').matches &&
+  !matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+  const approachObserver = new IntersectionObserver(entries => {
+    entries.forEach((entry, index) => {
+      if (!entry.isIntersecting) return;
+
+      const card = entry.target.closest('.approach-card');
+
+      setTimeout(() => {
+        card.classList.add('scroll-active');
+      }, index * 150);
+
+      approachObserver.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.5,
+    rootMargin: '0px 0px -15% 0px'
+  });
+
+  document.querySelectorAll('#approach .card-icon').forEach(icon => {
+    approachObserver.observe(icon);
+  });
+}
