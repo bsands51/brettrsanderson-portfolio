@@ -515,3 +515,90 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+/* Contact: three-button action stack */
+
+#contact .contact-actions {
+  width: 240px;
+  max-width: 100%;
+  gap: 12px;
+  margin-top: 0;
+}
+
+#contact .contact-actions .meeting-contact {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  margin: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--midnight);
+  font: 600 15px/1 var(--sans);
+  text-decoration: none;
+  transition: background 250ms ease,
+              border-color 250ms ease,
+              box-shadow 250ms ease;
+}
+
+#contact .contact-calendar-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (hover: hover) {
+  #contact .contact-actions .meeting-contact:hover {
+    background: var(--surface-tint);
+    border-color: var(--lapis);
+    box-shadow: 0 4px 12px rgba(25,33,61,.10);
+  }
+}
+
+/* Contact: responsive layout and touch targets */
+
+@media (max-width: 1000px) {
+  #contact .contact-actions {
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  #contact .contact-card {
+    gap: 28px;
+  }
+
+  #contact .contact-actions {
+    gap: 12px;
+  }
+
+  #contact .contact-actions .button-dark,
+  #contact .contact-actions .meeting-contact,
+  #contact .contact-actions .linkedin-contact {
+    height: auto;
+    min-height: 52px;
+    padding: 14px 16px;
+  }
+
+  #contact .copy-email {
+    min-height: 44px;
+    padding: 0 16px;
+    margin-top: -8px;
+    margin-bottom: -8px;
+  }
+
+  #contact .resume-note {
+    white-space: normal;
+  }
+}
