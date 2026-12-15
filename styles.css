@@ -2431,3 +2431,86 @@ font: 700 18px/1.4 var(--sans);
 .about-copy a:hover {
   opacity: 0.7;
 }
+/* Contact section: light card on dark band */
+.contact-band {
+  background: linear-gradient(135deg, #1b2d57 0%, #34508d 100%);
+}
+
+.contact-band .contact-card {
+  background: linear-gradient(180deg, #f7f9fd 0%, #edf3fb 100%);
+  border: 1px solid rgba(76, 110, 168, 0.28);
+  box-shadow: 0 20px 50px rgba(8, 20, 48, 0.18);
+}
+
+.contact-band .contact-card h2,
+.contact-band .contact-card h2 em {
+  color: #223a6b;
+}
+
+.contact-band .contact-card p {
+  color: #4c5d7b;
+}
+
+.contact-band .contact-profile::before {
+  background: rgba(59, 92, 148, 0.18);
+}
+
+.contact-band .contact-profile::after {
+  background: rgba(88, 122, 182, 0.75);
+}
+
+.contact-band .contact-actions::before,
+.contact-band .contact-actions::after {
+  border-color: rgba(76, 110, 168, 0.18);
+}
+
+/* Primary email button */
+.contact-band .button.button-dark {
+  background: #223a6b;
+  color: #ffffff;
+  border: 1px solid #223a6b;
+}
+
+.contact-band .button.button-dark:hover {
+  background: #1a2f57;
+  border-color: #1a2f57;
+}
+
+.contact-band .button.button-dark .contact-mail-icon,
+.contact-band .button.button-dark .contact-arrow {
+  stroke: currentColor;
+}
+
+/* LinkedIn secondary button */
+.contact-band .linkedin-contact {
+  background: #ffffff;
+  color: #223a6b;
+  border: 1px solid rgba(76, 110, 168, 0.45);
+}
+
+.contact-band .linkedin-contact:hover {
+  background: #f3f7fc;
+  border-color: rgba(76, 110, 168, 0.65);
+}
+
+.contact-band .linkedin-contact .linkedin-mini {
+  background: #0a66c2;
+  color: #ffffff;
+}
+
+.contact-band .linkedin-contact .contact-arrow {
+  stroke: currentColor;
+}
+
+/* Copy email + note */
+.contact-band .copy-email {
+  color: #5c6d8e;
+}
+
+.contact-band .copy-email:hover {
+  color: #223a6b;
+}
+
+.contact-band .resume-note {
+  color: #6d7d99;
+}
