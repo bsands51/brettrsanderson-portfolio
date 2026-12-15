@@ -665,3 +665,83 @@
     animation: none;
   }
 }
+/* Approach: touch-device scroll microinteractions */
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+
+  #approach .scroll-active .card-icon {
+    animation: approach-icon-activate 1.2s ease both;
+  }
+
+  /* Understand the market */
+  #approach .scroll-active .search-lens {
+    animation: search-zoom 950ms cubic-bezier(.2,.75,.25,1) both;
+  }
+
+  #approach .scroll-active .search-plus {
+    animation: search-plus 950ms ease both;
+  }
+
+  #approach .scroll-active .search-detail {
+    animation: search-reveal 950ms ease both;
+  }
+
+  #approach .scroll-active .search-focus {
+    animation: search-focus 950ms ease-out both;
+  }
+
+  /* Define differentiation */
+  #approach .scroll-active .diff-center {
+    animation: diff-vanish 900ms ease both;
+  }
+
+  #approach .scroll-active .diff-diamond {
+    animation: diff-distinct 900ms ease both;
+  }
+
+  #approach .scroll-active .diff-peers {
+    animation: diff-recede 900ms ease both;
+  }
+
+  #approach .scroll-active .diff-halo {
+    animation: diff-pulse 900ms ease-out both;
+  }
+
+  /* Enable revenue teams */
+  #approach .scroll-active .power-symbol {
+    animation: power-press 650ms ease both;
+  }
+
+  #approach .scroll-active .power-pulse {
+    animation: power-pulse 650ms ease-out both;
+  }
+
+  /* Measure and optimize */
+  #approach .scroll-active .measure-original {
+    animation: measure-original 850ms ease both;
+  }
+
+  #approach .scroll-active .measure-growth {
+    animation: measure-draw 850ms ease both;
+  }
+
+  #approach .scroll-active .measure-arrow {
+    animation: measure-arrow 850ms ease both;
+  }
+
+  #approach .scroll-active .measure-endpoint {
+    animation: measure-pulse 850ms ease-out both;
+  }
+}
+
+@keyframes approach-icon-activate {
+  0%, 100% {
+    background: var(--surface-tint);
+    border-color: var(--line-strong);
+  }
+
+  35%, 65% {
+    background: #D1DFF2;
+    border-color: var(--lapis);
+  }
+}
