@@ -361,3 +361,34 @@
     padding: 5px 0;
   }
 }
+/* Campaign awards: inline treatment for single recognitions */
+
+.campaign-award-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 0;
+}
+
+.campaign-award-inline h4 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.campaign-award-inline .award-separator {
+  color: var(--mid);
+}
+
+.campaign-award-inline a {
+  display: inline;
+}
+
+@media (max-width: 600px) {
+  .campaign-award-inline {
+    gap: 4px;
+  }
+}
