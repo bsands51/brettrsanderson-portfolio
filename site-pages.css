@@ -14,3 +14,39 @@
 @media (max-width: 680px) {
   #professional-record .section-intro h1 { font-size: clamp(34px, 9vw, 46px); }
 }
+/* Homepage experience CTA */
+.about-copy .experience-cta {
+  margin-top: 30px;
+}
+
+.about-copy .experience-cta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 22px;
+  background: var(--accent-light);
+  color: var(--midnight);
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 200ms ease;
+}
+
+.about-copy .experience-cta a:hover {
+  background: #D1DDF0;
+  opacity: 1;
+}
+
+.experience-cta a span {
+  transition: transform 200ms ease;
+}
+
+.experience-cta a:hover span {
+  transform: translateX(4px);
+}
+
+.experience-cta a:focus-visible {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 4px;
+}
