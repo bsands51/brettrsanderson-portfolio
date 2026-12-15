@@ -21,12 +21,6 @@ Designed, built and deployed using AI-assisted development, combining human-led 
 
 The project reflects my broader interest in applying emerging technologies to practical problems, building efficient systems and translating ideas into tangible outcomes.
 
-## Connect
-
-- [Professional website](https://www.brettrsanderson.com)
-- [Portfolio](https://www.brettrsanderson.com/portfolio/)
-- [LinkedIn](https://www.linkedin.com/in/brettrsanderson/)
-
 ## Copyright
 
 © Brett Sanderson. All rights reserved. Third-party trademarks, publications and referenced materials remain the property of their respective owners.
