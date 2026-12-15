@@ -221,3 +221,43 @@
     padding-inline: 12px;
   }
 }
+
+
+/* Approved visual cohesion refinements. Existing interaction rules retained. */
+.chapters .concept-hero h1{font-size:var(--cohesion-h1);line-height:1.08;letter-spacing:-.05em;max-width:1000px}
+
+.chapters .concept-nav{background:var(--cohesion-band)}
+
+.chapters .concept-nav a{min-height:72px;padding-inline:10px}
+
+.chapters .chapter-details h2{font-size:clamp(27px,3.1vw,40px);line-height:1.15;letter-spacing:-.04em}
+
+.chapters .chapter-details .peek{font-size:14px}
+
+.chapters .chapter-details > summary{padding-block:30px}
+
+.chapters .chapter-body{border-radius:var(--cohesion-radius);border-left:3px solid var(--glacier)}
+
+.chapters .chapter-details > summary:focus-visible h2{color:var(--accent)}
+
+.chapters .concept-more > summary::after{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-tint);color:var(--accent);flex:none;transition:background 220ms ease,color 220ms ease}
+
+.chapters .concept-more[open]>summary::after{background:var(--accent);color:var(--white)}
+
+@media(hover:hover){
+.chapters .concept-more>summary:hover::after{background:var(--accent);color:var(--white)}
+}
+
+@media(max-width:760px){
+.chapters .chapter-details > summary{padding-block:24px}
+}
+
+@media(max-width:680px){
+.chapters .concept-nav{background:linear-gradient(135deg,#F0F3F8,#E0E8F4 45%,#CDDCEF)}
+.chapters .concept-nav a{min-height:60px}
+.chapters .chapter-details .peek{font-size:13px}
+}
+
+@media(prefers-reduced-motion:reduce){
+.chapters *{transition:none!important}
+}
