@@ -32,7 +32,7 @@
 
 .chapters .concept-nav .section-wrap {
   display: grid;
-  grid-template-columns: repeat(8, auto);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0;
   padding-block: 0;
 }
@@ -110,12 +110,12 @@
 
 /* Tablet navigation */
 
-@media (max-width: 1100px) {
+@media (min-width: 601px) and (max-width: 1100px) {
   .chapters .concept-nav .section-wrap {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .chapters .concept-nav a:nth-child(4n+1)::before {
+  .chapters .concept-nav a:nth-child(3n+1)::before {
     display: none;
   }
 }
