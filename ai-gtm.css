@@ -273,3 +273,19 @@
  #ai-system .gtm-feedback-part + .gtm-feedback-part{padding-top:9px}
 }
 @media(max-width:350px){#ai-system .gtm-workflow{font-size:11px;padding:8px 6px}#ai-system .gtm-workflow span{width:14px;height:14px}}
+
+/* Mobile data-flow connections between stages 1–2 and 2–3. */
+#ai-system .gtm-mobile-link { display: none; }
+@media (max-width: 760px) {
+  #ai-system .gtm-mobile-arrow {
+    visibility: hidden;
+    height: 40px;
+    margin: 4px 0;
+    animation: none !important;
+  }
+  #ai-system .gtm-mobile-link { display: block; }
+  #ai-system .gtm-mobile-link.gtm-circuit-base {
+    stroke-width: 1.5;
+    opacity: .9;
+  }
+}

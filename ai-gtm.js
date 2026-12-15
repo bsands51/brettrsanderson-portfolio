@@ -11,6 +11,36 @@ const feedbackExamples=[
 ['Readiness gaps, stakeholder feedback and early market response.','Reassess launch priorities, dependencies and the shared positioning for the next iteration.']
 ];
 const cycle=document.querySelector('.gtm-cycle'), circuit=document.querySelector('.gtm-circuit'), system=document.querySelector('.gtm-system');
+// Use real SVG signal paths in the vertical mobile layout, not text arrows.
+const mobileLinks = [
+  ['.gtm-direction', '.gtm-context'],
+  ['.gtm-context', '.gtm-workflows']
+].map(([from, to]) => {
+  const base = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  const motion = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  base.setAttribute('class', 'gtm-circuit-base gtm-mobile-link');
+  base.setAttribute('marker-end', 'url(#return-arrow)');
+  motion.setAttribute('class', 'gtm-path-motion gtm-mobile-link');
+  circuit.append(base, motion);
+  return { from, to, base, motion };
+});
+function drawMobileLinks(r) {
+  const mobile = matchMedia('(max-width: 760px)').matches;
+  mobileLinks.forEach(({from, to, base, motion}) => {
+    let path = '';
+    if (mobile) {
+      const a = cycle.querySelector(from).getBoundingClientRect();
+      const b = cycle.querySelector(to).getBoundingClientRect();
+      const x = b.left + b.width / 2 - r.left;
+      const startY = a.bottom - r.top + 2;
+      const endY = b.top - r.top - 3;
+      path = `M${x} ${startY}V${endY}`;
+    }
+    base.setAttribute('d', path);
+    motion.setAttribute('d', path);
+  });
+}
+
 function drawReturn(){
  const r=cycle.getBoundingClientRect(), d=document.querySelector('.gtm-direction').getBoundingClientRect(), f=document.querySelector('.gtm-feedback').getBoundingClientRect(), a=document.querySelector('.gtm-deliverable').getBoundingClientRect();
  const dx=d.left-r.left, fy=f.top+f.height/2-r.top, dy=d.top+d.height/2-r.top, gutter=Math.max(5,dx*.32), fx=f.left-r.left;
@@ -25,6 +55,7 @@ function drawReturn(){
    return `M${ax} ${ay}V${mid-bend}Q${ax} ${mid} ${ax+dir*bend} ${mid}H${target-dir*bend}Q${target} ${mid} ${target} ${mid+bend}V${end}`;
  })();
  circuit.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
+ drawMobileLinks(r);
  for(const id of ['return-base','return-motion'])document.getElementById(id).setAttribute('d',ret);
  for(const id of ['signal-base','signal-motion'])document.getElementById(id).setAttribute('d',sig);
  // The workflow exits converge on a shared execution route, with the selected branch emphasized.
