@@ -613,3 +613,55 @@
     transform: translateY(12px);
   }
 }
+/* Contact: signature forward-motion animation */
+
+#contact .contact-profile h2::after {
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--lapis),
+      transparent
+    ) no-repeat,
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--glacier)
+    );
+
+  background-size: 22px 100%, 100% 100%;
+  animation: contact-trail 6s ease-in-out infinite;
+}
+
+#contact .contact-profile h2::before {
+  animation: contact-node 6s ease-in-out infinite;
+}
+
+@keyframes contact-trail {
+  0%, 5% {
+    background-position: -24px center, center;
+  }
+  28%, 100% {
+    background-position: 55px center, center;
+  }
+}
+
+@keyframes contact-node {
+  0%, 24%, 48%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 4px rgba(62,96,188,.12);
+  }
+  32% {
+    transform: scale(1.18);
+    box-shadow:
+      0 0 0 6px rgba(62,96,188,.09),
+      0 0 12px rgba(62,96,188,.30);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #contact .contact-profile h2::before,
+  #contact .contact-profile h2::after {
+    animation: none;
+  }
+}
