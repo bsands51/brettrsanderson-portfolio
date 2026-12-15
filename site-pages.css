@@ -143,51 +143,24 @@
     font-size: 12px;
   }
 }
-/* About section: give copy more room and nudge portrait right */
-.about-grid {
-  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
-  column-gap: clamp(48px, 7vw, 110px);
-  align-items: start;
-}
 
-.about-copy {
-  max-width: 820px;
-}
-
-.about-visual {
-  justify-self: end;
-  margin-right: -28px;
-}
-
-.about-visual img,
-.about-visual picture,
-.about-visual .portrait-wrap {
-  max-width: 100%;
-}
-
-@media (max-width: 1100px) {
-  .about-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+/* About section: wider copy, portrait farther right */
+@media (min-width: 1101px) {
+  .about-band .about-inner {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     column-gap: 48px;
   }
 
-  .about-visual {
-    margin-right: -12px;
-  }
-}
-
-@media (max-width: 900px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    row-gap: 36px;
-  }
-
-  .about-copy {
+  .about-band .about-copy {
+    width: 100%;
     max-width: none;
   }
 
-  .about-visual {
-    justify-self: center;
-    margin-right: 0;
+  .about-band .about-copy p {
+    max-width: none;
+  }
+
+  .about-band .about-portrait {
+    justify-self: end;
   }
 }
