@@ -177,6 +177,7 @@
 /* Circular selection indicator */
 
 #ai-system .gtm-workflow span {
+  position: relative;
   display: grid;
   place-items: center;
   width: 18px;
@@ -190,6 +191,9 @@
 
 #ai-system .gtm-workflow span::after {
   content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
   width: 8px;
   height: 8px;
   border-radius: 50%;
