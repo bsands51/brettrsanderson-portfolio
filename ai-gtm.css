@@ -160,3 +160,8 @@
 #ai-system *,#ai-system *::before,#ai-system *::after {box-sizing:border-box;}
 #ai-system button{font-family:inherit;}
 @media(prefers-reduced-motion:reduce){#ai-system *{transition:none!important;}}
+/* Hide ambient animation controls */
+.hero-art .motion-toggle,
+#ai-system .gtm-system-motion-controls {
+  display: none;
+}
