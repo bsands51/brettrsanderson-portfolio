@@ -32,7 +32,7 @@
 
 .chapters .concept-nav .section-wrap {
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(8, auto);
   gap: 0;
   padding-block: 0;
 }
@@ -72,9 +72,11 @@
 
 .chapters .concept-nav a::after {
   content: '';
-  width: 50%;
+  position: absolute;
+  bottom: 14px;
+  left: 25%;
+  right: 25%;
   height: 2px;
-  flex-shrink: 0;
   background: var(--accent);
   transform: scaleX(0);
   transition: transform 220ms ease;
