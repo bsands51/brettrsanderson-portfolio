@@ -261,3 +261,56 @@
 @media(prefers-reduced-motion:reduce){
 .chapters *{transition:none!important}
 }
+/* Career: professional recognition callouts */
+
+.career-award {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: linear-gradient(
+    110deg,
+    rgba(135,174,222,.18),
+    rgba(135,174,222,.06)
+  );
+  border-left: 2px solid var(--lapis);
+  border-radius: 0 6px 6px 0;
+}
+
+.career-award-icon {
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  fill: none;
+  stroke: var(--lapis);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.concept-main .career-award-title {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--lapis);
+  text-decoration: none;
+}
+
+.concept-main .career-award-title:hover {
+  text-decoration: underline;
+}
+
+.career-award-description {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 680px) {
+  .career-award {
+    padding: 14px 12px;
+    gap: 10px;
+  }
+}
