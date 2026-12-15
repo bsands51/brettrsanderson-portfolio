@@ -451,3 +451,34 @@
 @media(prefers-reduced-motion:reduce){
 #approach *{transition:none!important}
 }
+
+/* Final Approach shared methodology */
+
+#approach.approach{display:block;}
+#approach > .section-intro{max-width:1060px;width:100%;margin:0 0 42px;}
+#approach > .section-intro h2{max-width:none;}
+#approach .approach-method{position:relative;padding:30px 26px 23px;background:linear-gradient(180deg,rgba(227,234,243,.12) 0%,rgba(227,234,243,.65) 100%);border-radius:10px;}
+#approach .approach-method .approach-grid{margin:0;}
+#approach .approach-method .card-icon{box-shadow:0 0 0 5px #F3F5F7;}
+#approach .method-principle{display:grid;justify-items:start;gap:7px;position:relative;border:0;padding-top:20px;margin-top:28px;}
+#approach .method-principle .status-dot{position:absolute;left:4px;top:.75em;transform:translateY(-50%);margin:0;}
+
+#approach .method-principle p{position:relative;padding-left:23px;margin:0;font:500 20px/1.5 var(--sans);color:var(--ink);}
+#approach .method-principle strong{color:var(--lapis);font-weight:600;}
+@media(max-width:680px){#approach > .section-intro{margin-bottom:28px}#approach .approach-method{padding:22px 12px 19px}#approach .method-principle{display:grid;gap:7px;margin-top:20px;padding-top:16px}#approach .method-principle p{font-size:17px}}
+
+/* Soft divider between the methodology and its shared principle. */
+#approach .method-principle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75%;
+  height: 1px;
+  background: linear-gradient(90deg,
+    rgba(135,174,222,.55) 0%,
+    rgba(135,174,222,.28) 45%,
+    rgba(135,174,222,.08) 70%,
+    transparent 100%);
+  pointer-events: none;
+}
