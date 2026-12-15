@@ -248,60 +248,79 @@
   opacity: 1;
 }
 
-/* Ruri: dark signature closing section */
+/* Ruri: light closing card on dark section */
 #contact.contact-band {
   background: var(--gradient-about);
   color: var(--white);
 }
 
 #contact.contact-band .contact-card {
-  background: transparent;
-  border-color: rgba(135,174,222,.28);
-  color: var(--white);
+  background: linear-gradient(
+    110deg,
+    var(--surface) 0%,
+    #EDF2F8 52%,
+    #D4E1F2 100%
+  );
+  border-color: var(--line-strong);
+  color: var(--ink);
+  box-shadow: 0 20px 50px rgba(10,18,40,.18);
+}
+
+#contact .contact-card h2 {
+  color: var(--midnight);
 }
 
 #contact .contact-card h2 em {
-  color: var(--accent-light);
+  color: var(--lapis);
 }
 
 #contact .contact-profile > div > p:last-child,
 #contact .resume-note {
-  color: var(--dark-muted);
+  color: var(--muted);
 }
 
 #contact .contact-profile h2::before {
-  background: var(--accent-light);
-  box-shadow: 0 0 0 4px rgba(135,174,222,.15);
+  background: var(--lapis);
+  box-shadow: 0 0 0 4px rgba(62,96,188,.12);
+}
+
+#contact .contact-card::before {
+  border-color: rgba(62,96,188,.22);
+}
+
+#contact .contact-card::after {
+  border-color: rgba(62,96,188,.16);
 }
 
 /* Closing CTA buttons */
 #contact .contact-actions .button-dark {
-  background: var(--accent-light);
-  color: var(--midnight);
+  background: var(--midnight);
+  color: var(--white);
 }
 
 #contact .contact-actions .linkedin-contact {
-  background: transparent;
-  border-color: var(--accent-light);
-  color: var(--white);
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--midnight);
 }
 
 @media (hover:hover) {
   #contact .contact-actions .button-dark:hover {
-    background: #D1DDF0;
-    border-color: #D1DDF0;
+    background: var(--lapis);
+    border-color: var(--lapis);
   }
 
   #contact .contact-actions .linkedin-contact:hover {
-    background: rgba(135,174,222,.15);
-    border-color: var(--white);
+    background: var(--surface-tint);
+    border-color: var(--lapis);
   }
 }
 
 #contact.contact-band a:focus-visible {
-  outline: 2px solid var(--accent-light);
+  outline: 2px solid var(--lapis);
   outline-offset: 4px;
 }
+
 /* Subtle email clipboard fallback */
 #contact .copy-email {
   align-self: center;
@@ -310,18 +329,18 @@
   padding: 4px 0;
   margin-top: -8px;
   font: 400 11px/1.5 var(--sans);
-  color: var(--dark-muted);
+  color: var(--muted);
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 #contact .copy-email:hover {
-  color: var(--white);
+  color: var(--lapis);
 }
 
 #contact .copy-email:focus-visible {
-  outline: 2px solid var(--accent-light);
+  outline: 2px solid var(--lapis);
   outline-offset: 3px;
 }
 /* Credibility strip: consistent directional link arrows */
