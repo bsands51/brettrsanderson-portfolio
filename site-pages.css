@@ -482,3 +482,36 @@
     transparent 100%);
   pointer-events: none;
 }
+/* Unified signature headline gradients */
+
+:root {
+  --gradient-heading-dark: linear-gradient(
+    110deg,
+    #C7DAF4 0%,
+    var(--glacier) 100%
+  );
+}
+
+/* Headlines on light surfaces */
+.hero h1 em,
+#approach .section-intro h2 em,
+.about-band .about-inner h2 em,
+#contact .contact-card h2 em {
+  font-style: normal;
+  color: var(--lapis);
+  background: var(--gradient-heading);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Headlines on dark surfaces */
+#ai-system #gtm-heading em,
+#professional-record.concept-hero h1 em {
+  font-style: normal;
+  color: var(--glacier);
+  background: var(--gradient-heading-dark);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
