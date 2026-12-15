@@ -602,3 +602,14 @@
     white-space: normal;
   }
 }
+/* Contact: optical vertical alignment */
+
+@media (min-width: 1001px) {
+  #contact .contact-profile {
+    transform: translateY(-12px);
+  }
+
+  #contact .contact-actions {
+    transform: translateY(12px);
+  }
+}
