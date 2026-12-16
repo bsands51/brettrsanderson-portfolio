@@ -166,6 +166,79 @@
       .consulting-main #contact { padding-block:44px; }
     }
     @media(prefers-reduced-motion:reduce) { .consulting-main *, .consulting-main *::before, .consulting-main *::after { scroll-behavior:auto; } }
+    /* Consulting service card interactions */
+
+.consulting-service {
+  transition:
+    border-color 280ms ease,
+    background-color 280ms ease;
+}
+
+.consulting-service-icon {
+  transition: background-color 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .consulting-service:hover {
+    border-color: var(--accent);
+    background-color: rgba(135, 174, 222, .09);
+  }
+
+  .consulting-service:hover .consulting-service-icon {
+    background-color: #D3E0F2;
+  }
+}
+
+/* Purposeful icon microinteractions */
+
+@media (hover: hover) and (pointer: fine) and
+       (prefers-reduced-motion: no-preference) {
+
+  .consulting-service:first-child:hover
+  .consulting-service-icon svg path {
+    transform-origin: 12px 12px;
+    animation: consulting-compass 800ms ease-in-out;
+  }
+
+  .consulting-service:hover .consulting-growth-line {
+    animation: consulting-draw 750ms ease-out both;
+  }
+
+  .consulting-service:hover .consulting-pitch-line {
+    animation: consulting-draw 650ms ease-out both;
+  }
+
+  .consulting-service:hover .consulting-content-line {
+    animation: consulting-draw 400ms ease-out both;
+  }
+
+  .consulting-service:hover
+  .consulting-content-line:nth-of-type(3) {
+    animation-delay: 100ms;
+  }
+
+  .consulting-service:hover
+  .consulting-content-line:nth-of-type(4) {
+    animation-delay: 200ms;
+  }
+}
+
+@keyframes consulting-compass {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(-28deg); }
+  65% { transform: rotate(12deg); }
+}
+
+@keyframes consulting-draw {
+  from {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 0;
+  }
+}
   </style>
 </head>
 <body>
@@ -213,20 +286,25 @@
 <li>Market &amp; competitive intelligence</li></ul>
       </article>
       <article class="consulting-service">
-        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M7 15l4-5 4 3 5-7M15 6h5v5"/></svg></div>
+        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16"/>
+<path class="consulting-growth-line" pathLength="100" d="M7 15l4-5 4 3 5-7M15 6h5v5"/></svg></div>
         <h3>Marketing strategy &amp; growth</h3>
         <p>Translate business goals into a practical plan for reaching the right audiences and driving growth.</p>
         <ul><li>Strategic marketing plan development &amp; execution</li><li>Paid media campaigns</li><li>Promotional strategy</li>
 <li>Audience &amp; customer acquisition strategy</li></ul>
       </article>
       <article class="consulting-service">
-        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10M7 13l3-3 3 2 4-4"/></svg></div>
+        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/>
+<path class="consulting-pitch-line" pathLength="100" d="M7 13l3-3 3 2 4-4"/></svg></div>
        <h3>Sales enablement &amp; pitch development</h3>
 <p>Develop compelling narratives and materials that help sales teams engage buyers and founders communicate their business value to investors.</p>
         <ul><li>Sales enablement strategy</li><li>Sales pitch deck development</li><li>Sell sheets &amp; solution sheets</li><li>Fundraising pitch decks &amp; investor presentations</li></ul>
       </article>
       <article class="consulting-service">
-        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5h16v14H4Zm4-10h8m-8 4h8m-8 3h5"/></svg></div>
+        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5h16v14H4Z"/>
+<path class="consulting-content-line" pathLength="100" d="M8 9h8"/>
+<path class="consulting-content-line" pathLength="100" d="M8 13h8"/>
+<path class="consulting-content-line" pathLength="100" d="M8 16h5"/></svg></div>
         <h3>Brand &amp; content</h3>
         <p>Develop a cohesive brand and the right marketing materials to communicate it with confidence.</p>
         <ul><li>Brand &amp; logo development</li><li>Content marketing</li><li>Media kits</li>
