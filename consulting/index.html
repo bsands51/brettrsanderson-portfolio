@@ -35,7 +35,7 @@
     .consulting-label { color:var(--accent-light); font-size:13px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; margin:0 0 16px; }
     .consulting-hero h1 { font-size:clamp(40px,5vw,68px); font-weight:600; line-height:1.08; letter-spacing:-.05em; margin:0; max-width:800px; text-wrap:balance; }
     .consulting-hero h1 em { color:var(--accent-light); font-style:normal; }
-    .consulting-lead { font-size:clamp(17px,1.65vw,20px); color:var(--dark-muted); line-height:1.65; max-width:610px; margin:24px 0 29px; }
+    .consulting-lead { font-size:clamp(17px,1.65vw,20px); color:var(--dark-muted); line-height:1.65; max-width:610px; margin:24px 0 0; }
     .consulting-hero-actions { display:flex; flex-wrap:wrap; gap:16px 26px; align-items:center; }
     .consulting-hero-actions .button { border-radius:5px; background:var(--glacier); color:var(--midnight); gap:22px; }
     .consulting-hero-actions .button:hover { background:#D1DDF0; transform:none; }
@@ -107,7 +107,7 @@
     @media(max-width:680px) {
       .consulting-hero-inner { grid-template-columns:1fr; gap:25px; padding-block:46px 36px; }
       .consulting-hero h1 { font-size:clamp(36px,9.4vw,48px); letter-spacing:-.045em; text-wrap:initial; }
-      .consulting-lead { margin:18px 0 24px; }
+      .consulting-lead { margin:18px 0 0; }
       .consulting-portrait { max-width:240px; }
       .consulting-portrait .about-portrait { max-width:240px; }
       .consulting-portrait figcaption { margin:0; }
@@ -140,10 +140,7 @@
         <p class="consulting-label">Marketing consulting &amp; strategic advisory</p>
         <h1 id="consulting-heading">Turn business priorities into <em>clear marketing action</em></h1>
         <p class="consulting-lead">I help founders and teams define their market strategy, articulate their value and build the marketing programs and materials needed to put that strategy to work.</p>
-        <div class="consulting-hero-actions">
-          <a class="button button-dark" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
-          <a class="consulting-secondary" href="#services">Explore consulting services</a>
-        </div>
+     
       </div>
       <figure class="consulting-portrait">
         <div class="about-portrait">
