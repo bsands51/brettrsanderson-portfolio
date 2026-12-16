@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F6F7">
+  <meta name="robots" content="noindex, follow">
+  <meta name="author" content="Brett Sanderson">
+  <title>Marketing Consulting | Brett Sanderson</title>
+  <meta name="description" content="Marketing consulting and strategic advisory for founders and teams, spanning product marketing, go-to-market strategy, sales enablement, brand and marketing execution.">
+  <link rel="canonical" href="https://www.brettrsanderson.com/consulting/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Brett Sanderson">
+  <meta property="og:title" content="Marketing Consulting | Brett Sanderson">
+  <meta property="og:description" content="Senior marketing expertise to turn business priorities into clear strategy and practical execution.">
+  <meta property="og:url" content="https://www.brettrsanderson.com/consulting/">
+  <meta property="og:image" content="https://www.brettrsanderson.com/og-image.png">
+  <meta property="og:image:alt" content="Brett Sanderson | Product Marketing, GTM Strategy and Leadership">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Marketing Consulting | Brett Sanderson">
+  <meta name="twitter:description" content="Senior marketing expertise to turn business priorities into clear strategy and practical execution.">
+  <meta name="twitter:image" content="https://www.brettrsanderson.com/og-image.png">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="/styles.css?v=17" rel="stylesheet">
+  <link href="/site-pages.css?v=7" rel="stylesheet">
+  <style>
+    /* Consulting-only layout. All shared brand, nav, footer and contact rules stay in the existing stylesheets. */
+    .consulting-main { font-family: var(--sans); }
+    .consulting-main h1, .consulting-main h2, .consulting-main h3 { font-family:var(--display); }
+    .consulting-main a:focus-visible { outline:2px solid var(--focus); outline-offset:5px; }
+    .consulting-hero { background:var(--gradient-about); color:var(--white); overflow:hidden; }
+    .consulting-hero-inner { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr); gap:52px; align-items:center; padding-block:76px 80px; }
+    .consulting-label { color:var(--accent-light); font-size:13px; font-weight:600; letter-spacing:.07em; text-transform:uppercase; margin:0 0 16px; }
+    .consulting-hero h1 { font-size:clamp(40px,5vw,68px); font-weight:600; line-height:1.08; letter-spacing:-.05em; margin:0; max-width:800px; text-wrap:balance; }
+    .consulting-hero h1 em { color:var(--accent-light); font-style:normal; }
+    .consulting-lead { font-size:clamp(17px,1.65vw,20px); color:var(--dark-muted); line-height:1.65; max-width:610px; margin:24px 0 29px; }
+    .consulting-hero-actions { display:flex; flex-wrap:wrap; gap:16px 26px; align-items:center; }
+    .consulting-hero-actions .button { border-radius:5px; background:var(--glacier); color:var(--midnight); gap:22px; }
+    .consulting-hero-actions .button:hover { background:#D1DDF0; transform:none; }
+    .consulting-hero-actions a:focus-visible, .consulting-hero a:focus-visible { outline-color:var(--focus-dark); }
+    .consulting-hero-actions .consulting-secondary { font-weight:600; color:var(--white); font-size:15px; text-underline-offset:5px; }
+    .consulting-portrait { justify-self:center; width:100%; max-width:350px; margin:0; }
+    .consulting-portrait .about-portrait { max-width:350px; width:100%; justify-self:auto; }
+    .consulting-portrait .about-portrait-frame { width:68%; max-width:258px; }
+    .consulting-portrait figcaption { text-align:center; color:var(--dark-muted); font-size:14px; margin:-10px 0 0; }
+    .consulting-portrait figcaption strong { color:var(--white); font-size:17px; display:block; margin-bottom:4px; }
+    .consulting-services { padding-block:82px; }
+    .consulting-intro { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); align-items:end; gap:40px; margin-bottom:34px; }
+    .consulting-main .consulting-heading { font-size:clamp(32px,3.5vw,48px); font-weight:600; letter-spacing:-.045em; line-height:1.15; margin:0; }
+    .consulting-heading em { color:var(--lapis); font-style:normal; }
+    .consulting-intro p, .consulting-about-copy p { color:var(--muted); font-size:17px; line-height:1.7; margin:0; }
+    .consulting-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    .consulting-service { padding:30px; border:1px solid var(--line); border-radius:8px; background:var(--surface); display:grid; grid-template-columns:1fr; align-content:start; }
+    .consulting-service h3 { font-size:clamp(22px,2vw,27px); font-weight:700; line-height:1.25; letter-spacing:-.035em; margin:0 0 10px; }
+    .consulting-service p { color:var(--muted); font-size:16px; line-height:1.6; margin:0 0 18px; max-width:550px; }
+    .consulting-service ul { margin:0; padding:16px 0 0; border-top:1px solid var(--line); list-style:none; display:grid; gap:10px; }
+    .consulting-service li { display:flex; align-items:baseline; gap:10px; color:var(--ink); line-height:1.5; font-size:15px; }
+    .consulting-service li::before { content:""; flex:0 0 6px; height:6px; border-radius:50%; background:var(--lapis); align-self:flex-start; margin-top:9px; }
+    .consulting-service-icon { width:38px; height:38px; border-radius:5px; background:var(--surface-tint); color:var(--lapis); display:grid; place-items:center; margin-bottom:18px; }
+    .consulting-service-icon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .consulting-about { background:linear-gradient(110deg,var(--surface) 0%,#EDF2F8 52%,#D4E1F2 100%); border-block:1px solid var(--line); }
+    .consulting-about-inner { padding-block:75px; display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,1fr); gap:48px; align-items:start; }
+    .consulting-about-copy { display:grid; gap:17px; }
+    .consulting-about-copy a { color:var(--lapis); font-weight:600; text-underline-offset:4px; }
+    .consulting-about-copy .consulting-portfolio { width:fit-content; }
+    .consulting-credentials { display:grid; gap:0; margin:0; }
+    .consulting-credentials a { display:block; text-decoration:none; padding:19px 0; border-top:1px solid var(--line-strong); }
+    .consulting-credentials a:first-child { border-top:0; padding-top:0; }
+    .consulting-credentials a:last-child { padding-bottom:0; }
+    .consulting-credentials strong { color:var(--midnight); display:block; font:600 clamp(24px,2.85vw,34px)/1.2 var(--display); letter-spacing:-.04em; margin-bottom:6px; }
+    .consulting-credentials span { display:block; font-size:15px; line-height:1.5; color:var(--muted); }
+    .consulting-credentials a:hover strong { color:var(--lapis); }
+    .consulting-credentials a:hover span { text-decoration:underline; text-underline-offset:4px; }
+    .consulting-main #contact { padding-block:75px; }
+    @media(max-width:900px) {
+      .consulting-hero-inner { grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); gap:28px; padding-block:58px; }
+      .consulting-services { padding-block:60px; }
+      .consulting-about-inner { padding-block:60px; gap:32px; }
+      .consulting-intro { align-items:start; grid-template-columns:1fr; gap:16px; }
+      .consulting-service { padding:24px; }
+    }
+    @media(max-width:680px) {
+      .consulting-hero-inner { grid-template-columns:1fr; gap:25px; padding-block:46px 36px; }
+      .consulting-hero h1 { font-size:clamp(36px,9.4vw,48px); letter-spacing:-.045em; text-wrap:initial; }
+      .consulting-lead { margin:18px 0 24px; }
+      .consulting-portrait { max-width:240px; }
+      .consulting-portrait .about-portrait { max-width:240px; }
+      .consulting-portrait figcaption { margin:0; }
+      .consulting-grid, .consulting-about-inner { grid-template-columns:1fr; }
+      .consulting-services { padding-block:44px; }
+      .consulting-service { padding:22px; }
+      .consulting-about-inner { padding-block:44px; gap:28px; }
+      .consulting-main #contact { padding-block:44px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .consulting-main *, .consulting-main *::before, .consulting-main *::after { scroll-behavior:auto; } }
+  </style>
+</head>
+<body>
+<div class="site-shell">
+<header class="site-header">
+      <a class="wordmark brand-lockup" href="/" aria-label="Brett Sanderson home">   <span>Brett Sanderson</span>   <span class="brand-descriptor">     <span class="brand-star" aria-hidden="true"></span>     Product marketing leader, advisor &amp; investor   </span> </a>
+      <nav id="main-navigation" aria-label="Main navigation">
+        <a href="/#approach">Approach</a>
+        <a href="/#ai-system">AI GTM System</a>
+<a href="/#about">About</a>
+        <a href="/portfolio/">Portfolio</a>
+        <a class="nav-contact" href="#contact">Let's chat</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
+    </header>
+<main class="consulting-main" id="top">
+  <section class="consulting-hero" aria-labelledby="consulting-heading">
+    <div class="section-wrap consulting-hero-inner">
+      <div>
+        <p class="consulting-label">Marketing consulting &amp; strategic advisory</p>
+        <h1 id="consulting-heading">Turn business priorities into <em>clear marketing action</em></h1>
+        <p class="consulting-lead">I help founders and teams define their market strategy, articulate their value and build the marketing programs and materials needed to put that strategy to work.</p>
+        <div class="consulting-hero-actions">
+          <a class="button button-dark" href="#contact">Discuss a project <span aria-hidden="true">↗</span></a>
+          <a class="consulting-secondary" href="#services">Explore consulting services</a>
+        </div>
+      </div>
+      <figure class="consulting-portrait">
+        <div class="about-portrait">
+          <span class="portrait-orbit-node" aria-hidden="true"></span>
+          <div class="about-portrait-frame"><img src="/headshot.png" alt="Brett Sanderson" width="1024" height="1024" decoding="async"></div>
+        </div>
+        <figcaption><strong>Brett Sanderson</strong>Marketing leader &amp; strategic advisor</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="section-wrap consulting-services" id="services" aria-labelledby="services-heading">
+    <div class="consulting-intro">
+      <h2 class="consulting-heading" id="services-heading">Where I can <em>help</em></h2>
+      <p>From shaping a go-to-market strategy to creating a specific deliverable, I bring strategic perspective and hands-on execution to the work.</p>
+    </div>
+    <div class="consulting-grid">
+      <article class="consulting-service">
+        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-3 5-5 3 3-5 5-3Z"/></svg></div>
+        <h3>Product marketing &amp; go-to-market</h3>
+        <p>Give complex products a clear commercial story and a focused path to market.</p>
+        <ul><li>Product marketing strategy</li><li>Positioning, messaging &amp; value proposition development</li><li>Go-to-market strategy &amp; launch planning</li></ul>
+      </article>
+      <article class="consulting-service">
+        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V6M4 18h16M7 15l4-5 4 3 5-7M15 6h5v5"/></svg></div>
+        <h3>Marketing strategy &amp; growth</h3>
+        <p>Translate business goals into a practical plan for reaching the right audiences and driving growth.</p>
+        <ul><li>Strategic marketing plan development &amp; execution</li><li>Paid media campaigns</li><li>Promotional strategy</li></ul>
+      </article>
+      <article class="consulting-service">
+        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-5 0h10M7 13l3-3 3 2 4-4"/></svg></div>
+        <h3>Sales &amp; investor enablement</h3>
+        <p>Equip commercial teams and founders with materials that make the value of what they are building easier to understand.</p>
+        <ul><li>Sales enablement strategy</li><li>Sales pitch deck development</li><li>Sell sheets &amp; solution sheets</li><li>Fundraising pitch decks &amp; investor presentations</li></ul>
+      </article>
+      <article class="consulting-service">
+        <div class="consulting-service-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5h16v14H4Zm4-10h8m-8 4h8m-8 3h5"/></svg></div>
+        <h3>Brand &amp; content</h3>
+        <p>Develop a cohesive brand and the right marketing materials to communicate it with confidence.</p>
+        <ul><li>Brand &amp; logo development</li><li>Content marketing</li><li>Media kits</li></ul>
+      </article>
+    </div>
+  </section>
+  <section class="consulting-about" aria-labelledby="consulting-about-heading">
+    <div class="section-wrap consulting-about-inner">
+      <div class="consulting-about-copy">
+        <h2 class="consulting-heading" id="consulting-about-heading">Strategic thinking.<br><em>Hands-on execution.</em></h2>
+        <p>My background spans more than 15 years across marketing, technology and media, including senior product marketing leadership roles and experience as a fractional CMO and strategic advisor.</p>
+        <p>I bring an operator's perspective to consulting: understanding the business, clarifying the opportunity and carrying work through to a usable result. I can own a project independently or collaborate with existing cross-functional teams, with the scope shaped around what the business actually needs.</p>
+        <a class="consulting-portfolio" href="/portfolio/">Explore my professional portfolio <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="consulting-credentials" aria-label="Relevant professional experience">
+        <a href="/portfolio/#career"><strong>15+ years</strong><span>Across technology, marketing, media and commercial strategy ↗</span></a>
+        <a href="/portfolio/#advisory"><strong>Fractional CMO</strong><span>Helped launch Altan Insights alongside a $4 million seed round ↗</span></a>
+        <a href="https://www.linkedin.com/in/brettrsanderson/details/recommendations/" target="_blank" rel="noopener noreferrer"><strong>40+ recommendations</strong><span>From managers and professional colleagues ↗</span></a>
+      </div>
+    </div>
+  </section>
+<section class="contact-section contact-band section-pad" id="contact"><div class="contact-card section-wrap reveal"><div class="contact-profile"><div><h2>Let's discuss <em>what you're building</em></h2><p>Tell me a little about your business, what you're trying to accomplish and where you could use support. We can explore whether there's a good fit.</p></div></div><div class="contact-actions">
+    <a class="button button-dark" href="mailto:brettrsanderson@gmail.com?subject=Consulting%20inquiry">   <svg class="contact-mail-icon" viewBox="0 0 24 24" aria-hidden="true">     <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>     <path d="m3 6 9 7 9-7"/>   </svg>   <span class="contact-button-label">Email</span>   <svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg> </a>
+        <button type="button" class="copy-email" aria-live="polite">Copy email address</button>
+<a class="meeting-contact" href="https://calendly.com/brettrsanderson/30min" target="_blank" rel="noopener noreferrer">
+  <svg class="contact-calendar-icon" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="3" y="5" width="18" height="16" rx="2"/>
+    <path d="M16 3v4M8 3v4M3 10h18"/>
+  </svg>
+  <span class="contact-button-label">Book a meeting</span>
+  <svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M6 18L18 6M8 6h10v10"/>
+  </svg>
+</a>
+        
+        <a class="linkedin-contact" href="https://www.linkedin.com/in/brettrsanderson/" target="_blank" rel="noopener noreferrer"><span class="linkedin-mini" aria-hidden="true">in</span> <span class="contact-button-label">LinkedIn</span> <svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a></div></div></section>
+</main>
+<footer class="site-footer section-wrap"><a class="wordmark" href="#top" aria-label="Back to top">Brett Sanderson</a><div class="footer-credit"><span>Designed, built, and deployed by Brett Sanderson using Claude, GitHub, and Vercel.</span><span>© <span id="year"></span> Brett Sanderson. All rights reserved.</span></div><a class="footer-top" href="#top">Back to top</a></footer>
+</div>
+<script src="/script.js?v=3"></script>
+</body>
+</html>
