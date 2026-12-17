@@ -667,7 +667,7 @@
 }
 /* Approach: touch-device scroll microinteractions */
 
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
 
   #approach .scroll-active .card-icon {
     animation: approach-icon-activate 1.2s ease both;
@@ -735,11 +735,6 @@
 }
 
 @keyframes approach-icon-activate {
-  0%, 100% {
-    background: var(--surface-tint);
-    border-color: var(--line-strong);
-  }
-
   35%, 65% {
     background: #D1DFF2;
     border-color: var(--lapis);
