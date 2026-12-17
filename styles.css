@@ -1558,50 +1558,6 @@ body { font-size: 18px; line-height: 1.65; }
   #approach .approach-grid .approach-card:hover { border-color:var(--accent); background:rgba(135,174,222,.09); }
   #approach .approach-card:hover .card-icon { background:#d3e0f2; }
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  #approach .approach-card:hover .search-lens {
-  animation: search-zoom 950ms cubic-bezier(.2,.75,.25,1) both;
-}
-#approach .approach-card:hover .search-plus {
-  animation: search-plus 950ms ease both;
-}
-#approach .approach-card:hover .search-detail {
-  animation: search-reveal 950ms ease both;
-}
-#approach .approach-card:hover .search-focus {
-  animation: search-focus 950ms ease-out both;
-}
-  #approach .approach-card:hover .diff-center {
-  animation: diff-vanish 900ms ease both;
-}
-#approach .approach-card:hover .diff-diamond {
-  animation: diff-distinct 900ms ease both;
-}
-#approach .approach-card:hover .diff-peers {
-  animation: diff-recede 900ms ease both;
-}
-#approach .approach-card:hover .diff-halo {
-  animation: diff-pulse 900ms ease-out both;
-}
-      #approach .approach-card:nth-child(3):hover .power-symbol {
-    animation: power-press 650ms ease both;
-  }
-  #approach .approach-card:nth-child(3):hover .power-pulse {
-    animation: power-pulse 650ms ease-out both;
-  }
-  #approach .approach-card:hover .measure-original {
-  animation: measure-original 850ms ease both;
-}
-#approach .approach-card:hover .measure-growth {
-  animation: measure-draw 850ms ease both;
-}
-#approach .approach-card:hover .measure-arrow {
-  animation: measure-arrow 850ms ease both;
-}
-#approach .approach-card:hover .measure-endpoint {
-  animation: measure-pulse 850ms ease-out both;
-}
-}
 @media(max-width:680px) {
   #approach .approach-grid { gap:12px; }
   #approach .approach-grid .approach-card { padding:20px 16px; }
