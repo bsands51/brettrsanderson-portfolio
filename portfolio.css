@@ -623,17 +623,17 @@
 .featured-card--oreo { --art-width: 160.0000%; --art-left: -36.0000%; --art-top: -182.2831%; }
 
 /* Career experience: historical timeline and recognition (scoped to #career). */
-.chapters #career.career-chapter > summary {
+.chapters #career.career-chapter[open] > summary {
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "career-heading career-action" "career-intro career-action";
   gap: 10px 24px;
   align-items: start;
 }
-.chapters #career.career-chapter > summary h2 { grid-area: career-heading; }
-.chapters #career.career-chapter > summary .chapter-text { grid-area: career-intro; max-width: 900px; }
-.chapters #career.career-chapter > summary .chapter-action { grid-area: career-action; align-self: center; }
-.chapters #career.career-chapter > summary .blurb { margin: 0; }
-.chapters #career.career-chapter > summary .peek { margin-top: 8px; }
+.chapters #career.career-chapter[open] > summary h2 { grid-area: career-heading; }
+.chapters #career.career-chapter[open] > summary .chapter-text { grid-area: career-intro; max-width: 900px; }
+.chapters #career.career-chapter[open] > summary .chapter-action { grid-area: career-action; align-self: center; }
+.chapters #career.career-chapter[open] > summary .blurb { margin: 0; }
+.chapters #career.career-chapter[open] > summary .peek { margin-top: 8px; }
 .chapters #career.career-chapter[open] > summary .peek { display: none; }
 
 .chapters #career .career-body {
@@ -886,8 +886,8 @@
   #career .career-recognition-action { grid-column: 2; margin-top: 4px; }
 }
 @media (max-width: 750px) {
-  .chapters #career.career-chapter > summary { gap: 10px 12px; }
-  .chapters #career.career-chapter > summary .chapter-action { align-self: start; }
+  .chapters #career.career-chapter[open] > summary { gap: 10px 12px; }
+  .chapters #career.career-chapter[open] > summary .chapter-action { align-self: start; }
   .chapters #career .career-body {
     --career-marker-size: 56px;
     --career-column-gap: 13px;
