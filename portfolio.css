@@ -399,3 +399,225 @@
   font-size: 14px;
   font-weight: 400;
 }
+
+
+/* Featured work & outcomes — portfolio only */
+.chapters .featured-work {
+  padding-block: 46px 42px;
+}
+.chapters .featured-work > h2 {
+  margin: 0 0 24px;
+  font-size: clamp(27px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -.04em;
+}
+.chapters .concept-nav + .chapters-wrap {
+  padding-top: 42px;
+}
+.featured-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  gap: 16px;
+  align-items: stretch;
+}
+.chapters a.featured-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: #fff;
+  text-decoration: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+.chapters a.featured-card--infillion {
+  grid-row: 1 / span 2;
+  color: var(--white);
+  background: var(--gradient-about);
+  border-color: transparent;
+}
+.featured-art {
+  position: relative;
+  overflow: hidden;
+  flex: 0 0 auto;
+  aspect-ratio: 415 / 142;
+  width: 100%;
+  background: var(--surface-tint);
+}
+.featured-art img {
+  display: block;
+  position: absolute;
+  width: var(--art-width);
+  height: auto;
+  max-width: none;
+  left: var(--art-left);
+  top: var(--art-top);
+  transition: filter 200ms ease;
+}
+.featured-card--infillion .featured-art {
+  aspect-ratio: 482 / 310;
+  background: var(--dark-panel);
+}
+.featured-card--infillion .featured-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22%;
+  background: linear-gradient(transparent, rgba(25,33,61,.45));
+  pointer-events: none;
+}
+.featured-card--miq .featured-art { background: #eeeaf0; }
+.featured-card--applegate .featured-art { background: #ff9d00; }
+.featured-copy {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 14px 16px 12px;
+  min-width: 0;
+}
+.featured-company {
+  color: var(--lapis);
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .085em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.featured-card--oreo .featured-company { text-transform: none; }
+.chapters .featured-card h3 {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: clamp(18px, 1.55vw, 20px);
+  font-weight: 800;
+  line-height: 1.21;
+  letter-spacing: -.03em;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.chapters .featured-card p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.featured-proof {
+  display: block;
+}
+.featured-arrow {
+  display: block;
+  width: 19px;
+  height: 19px;
+  align-self: flex-end;
+  margin-top: auto;
+  color: var(--lapis);
+  flex: 0 0 auto;
+  transition: transform 200ms ease;
+}
+.featured-copy > p { padding-bottom: 8px; }
+.featured-card--infillion .featured-copy {
+  padding: 23px 23px 20px;
+}
+.featured-card--infillion .featured-company {
+  color: var(--accent-light);
+  font-size: 12px;
+  margin-bottom: 11px;
+}
+.chapters .featured-card--infillion h3 {
+  font-size: clamp(25px, 2.25vw, 31px);
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 18px;
+}
+.chapters .featured-card--infillion p {
+  color: var(--dark-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.featured-card--infillion .featured-arrow { color: var(--accent-light); }
+@media (hover: hover) {
+  .chapters a.featured-card:hover {
+    border-color: var(--glacier);
+    box-shadow: 0 10px 26px rgba(25,33,61,.10);
+    transform: translateY(-2px);
+  }
+  .featured-card:hover .featured-arrow { transform: translateY(3px); }
+}
+.chapters a.featured-card:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+/* Two equal supporting columns; the current role becomes a horizontal lead card. */
+@media (max-width: 1180px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+  }
+  .chapters a.featured-card--infillion {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .featured-card--infillion .featured-art {
+    align-self: center;
+  }
+  .featured-card--infillion .featured-copy {
+    justify-content: center;
+  }
+  .featured-card--infillion .featured-arrow { margin-top: 8px; }
+  .chapters .featured-card h3 { font-size: 20px; }
+  .chapters .featured-card--infillion h3 { font-size: 28px; }
+}
+@media (min-width: 681px) and (max-width: 1180px) {
+  .featured-card--infillion .featured-art {
+    height: 100%;
+    min-height: 240px;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+  .featured-card--infillion .featured-art img {
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    object-fit: cover;
+    object-position: 74% 50%;
+  }
+}
+@media (max-width: 680px) {
+  .chapters .featured-work { padding-block: 30px; }
+  .chapters .featured-work > h2 { margin-bottom: 18px; }
+  .chapters .concept-nav + .chapters-wrap { padding-top: 30px; }
+  .featured-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .chapters a.featured-card--infillion {
+    display: flex;
+    flex-direction: column;
+  }
+  .featured-card--infillion .featured-copy { padding: 20px; }
+  .chapters .featured-card--infillion h3 { font-size: 26px; }
+  .featured-copy { padding: 15px 16px 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapters a.featured-card,
+  .featured-arrow,
+  .featured-art img { transition: none !important; transform: none !important; }
+}
+
+/* Approved artwork framing; source pixels remain intact. */
+.featured-card--infillion { --art-width: 141.6321%; --art-left: -41.5629%; --art-top: -3.0108%; }
+.featured-card--miq { --art-width: 141.9766%; --art-left: -41.9766%; --art-top: -56.6834%; }
+.featured-card--aperture { --art-width: 100.0000%; --art-left: 0.0000%; --art-top: -64.5700%; }
+.featured-card--applegate { --art-width: 204.5455%; --art-left: -104.5455%; --art-top: -39.5026%; }
+.featured-card--oreo { --art-width: 160.0000%; --art-left: -36.0000%; --art-top: -182.2831%; }
