@@ -183,28 +183,86 @@ if (copyEmailButton) {
     }
   });
 }
-// Approach: repeatable scroll-triggered icon animations
+// Approach: shared scroll and hover icon animations
+(() => {
+  const cards = [...document.querySelectorAll('#approach .approach-card')];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const playedInView = new WeakSet();
 
-if (
-  'IntersectionObserver' in window &&
-  matchMedia('(hover: none)').matches &&
-  !matchMedia('(prefers-reduced-motion: reduce)').matches
-) {
-  const approachObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const card = entry.target.closest('.approach-card');
+  if (!cards.length) return;
 
-      if (entry.intersectionRatio >= 0.5) {
-        card.classList.add('scroll-active');
-      } else if (!entry.isIntersecting) {
-        card.classList.remove('scroll-active');
+  const play = card => {
+    if (
+      reducedMotion.matches ||
+      card.classList.contains('scroll-active')
+    ) return;
+
+    card.classList.add('scroll-active');
+
+    setTimeout(() => {
+      card.classList.remove('scroll-active');
+    }, 1250);
+  };
+
+  // Desktop rollover
+  cards.forEach(card => {
+    card.addEventListener('pointerenter', event => {
+      if (
+        event.pointerType !== 'touch' &&
+        matchMedia('(any-hover: hover)').matches
+      ) {
+        play(card);
       }
     });
-  }, {
-    threshold: [0, 0.5]
   });
 
-  document.querySelectorAll('#approach .card-icon').forEach(icon => {
-    approachObserver.observe(icon);
-  });
-}
+  // Scroll-triggered animation on all devices
+  let scheduled = false;
+
+  const checkVisibility = () => {
+    scheduled = false;
+
+    if (reducedMotion.matches) return;
+
+    const viewport = window.visualViewport;
+    const top = viewport?.offsetTop ?? 0;
+    const height = viewport?.height ?? window.innerHeight;
+
+    const visibleTop = top + height * 0.18;
+    const visibleBottom = top + height * 0.70;
+
+    const positions = cards.map(card => ({
+      card,
+      rect: card.querySelector('.card-icon').getBoundingClientRect()
+    }));
+
+    positions.forEach(({ card, rect }) => {
+      if (rect.bottom <= top || rect.top >= top + height) {
+        playedInView.delete(card);
+        return;
+      }
+
+      if (
+        rect.top >= visibleTop &&
+        rect.bottom <= visibleBottom &&
+        !playedInView.has(card)
+      ) {
+        playedInView.add(card);
+        play(card);
+      }
+    });
+  };
+
+  const scheduleCheck = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(checkVisibility);
+  };
+
+  window.addEventListener('scroll', scheduleCheck, { passive: true });
+  window.addEventListener('resize', scheduleCheck);
+  window.visualViewport?.addEventListener('resize', scheduleCheck);
+  window.visualViewport?.addEventListener('scroll', scheduleCheck);
+
+  scheduleCheck();
+})();
