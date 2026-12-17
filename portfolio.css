@@ -980,14 +980,10 @@
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v15m-6-6 6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4v15m-6-6 6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-img[src*="umass"] {
-  width: 46px;
-  height: 46px;
-  object-fit: contain;
+img[src*="umass" i] {
+  transform: scale(0.90);
 }
 
-img[src*="queensland"] {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
+img[src*="queensland" i] {
+  transform: scale(1.20);
 }
