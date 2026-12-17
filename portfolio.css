@@ -663,9 +663,11 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 24px;
-  margin: 0 0 8px;
-  padding: 0 0 16px;
-  border-bottom: 1px solid var(--line);
+  margin: 0 0 12px;
+  padding: 14px 18px;
+  background: linear-gradient(110deg, #E4EBF5, #EDF2F8);
+  border: 1px solid var(--line);
+  border-radius: 6px;
 }
 #career .career-recommendations > div {
   position: relative;
@@ -685,7 +687,7 @@
 }
 
 #career .career-recommendations .career-rec-link {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -912,9 +914,9 @@
     padding: 16px 14px 20px;
   }
   #career .career-recommendations {
-    margin: 0 0 4px;
-    padding: 0 0 13px;
-    gap: 6px;
+    margin: 0 0 8px;
+    padding: 12px;
+    gap: 8px;
   }
   #career .career-gratitude { max-width: none; }
   .chapters #career .career-timeline > .career-entry {
