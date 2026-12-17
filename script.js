@@ -188,20 +188,23 @@ if (copyEmailButton) {
   const cards = [...document.querySelectorAll('#approach .approach-card')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const playedInView = new WeakSet();
+  const animationTimers = new WeakMap();
 
   if (!cards.length) return;
 
   const play = card => {
-    if (
-      reducedMotion.matches ||
-      card.classList.contains('scroll-active')
-    ) return;
+    if (reducedMotion.matches) return;
 
+    clearTimeout(animationTimers.get(card));
+
+    card.classList.remove('scroll-active');
+    void card.offsetWidth;
     card.classList.add('scroll-active');
 
-    setTimeout(() => {
+    animationTimers.set(card, setTimeout(() => {
       card.classList.remove('scroll-active');
-    }, 1250);
+      animationTimers.delete(card);
+    }, 1250));
   };
 
   // Desktop rollover
@@ -237,7 +240,7 @@ if (copyEmailButton) {
     }));
 
     positions.forEach(({ card, rect }) => {
-      if (rect.bottom <= top || rect.top >= top + height) {
+       if (rect.top < visibleTop || rect.bottom > visibleBottom) {
         playedInView.delete(card);
         return;
       }
