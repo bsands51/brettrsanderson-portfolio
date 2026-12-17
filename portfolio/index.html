@@ -2353,8 +2353,26 @@
 #credentials .cred-photo-info { position:absolute; z-index:3; right:12px; bottom:12px; left:max(10px,20%); padding:10px 12px; color:var(--white); background:rgba(20,30,58,.94); border:1px solid var(--dark-line); border-radius:6px; font-size:11px; line-height:1.5; }
 #credentials .cred-photo-info a { color:inherit; }
 #credentials .cred-edu-with-logo { display:flex; gap:16px; align-items:center; min-width:0; }
-#credentials .cred-edu-mark { flex:0 0 70px; width:70px; height:70px; display:grid; place-items:center; }
-#credentials .cred-edu-mark img { display:block; width:100%; height:100%; object-fit:contain; }
+#credentials .cred-edu-mark {
+  flex:0 0 70px;
+  width:70px;
+  height:70px;
+  display:grid;
+  place-items:center;
+  background:#fff;
+  border:1px solid #c6d5e7;
+  border-radius:50%;
+}
+#credentials .cred-edu-mark img {
+  display:block;
+  width:76%;
+  height:72%;
+  object-fit:contain;
+}
+#credentials .cred-edu-secondary .cred-edu-mark img {
+  width:59%;
+  height:59%;
+}
 #credentials .cred-edu-copy { min-width:0; }
 @media(max-width:750px) {
  #credentials .cred-edu-with-logo { gap:14px; align-items:center; }
