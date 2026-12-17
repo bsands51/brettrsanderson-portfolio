@@ -937,8 +937,12 @@ body { font-size: 18px; line-height: 1.65; }
   min-width: 0;
 }
 
-.site-header .brand-lockup .wordmark {
-  line-height: 1.15;
+.site-header .brand-lockup > span:first-child {
+  color: var(--lapis);
+  background: var(--gradient-heading);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .brand-descriptor {
@@ -1718,8 +1722,8 @@ font: 700 18px/1.4 var(--sans);
   height: 11px;
   flex-shrink: 0;
   margin-right: 1px;
+  border-radius: 50%;
   background: rgba(62, 96, 188, .12);
-  transform: rotate(45deg);
 }
 
 .brand-star::before {
@@ -1727,6 +1731,7 @@ font: 700 18px/1.4 var(--sans);
   display: block;
   width: 5px;
   height: 5px;
+  border-radius: 50%;
   background: var(--accent);
 }
 
