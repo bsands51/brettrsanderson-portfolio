@@ -665,8 +665,9 @@
   gap: 8px 24px;
   margin: 0 0 12px;
   padding: 14px 18px;
-  background: linear-gradient(110deg, #E4EBF5, #EDF2F8);
-  border: 1px solid var(--line);
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--lapis);
   border-radius: 6px;
 }
 #career .career-recommendations > div {
@@ -687,7 +688,7 @@
 }
 
 #career .career-recommendations .career-rec-link {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   text-decoration: none;
 }
