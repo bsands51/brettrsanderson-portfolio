@@ -2282,7 +2282,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="/styles.css?v=17" rel="stylesheet">
 <link href="/site-pages.css?v=7" rel="stylesheet">
-<link href="/portfolio.css?v=8" rel="stylesheet"/>
+<link href="/portfolio.css?v=9" rel="stylesheet"/>
 <link href="/publications.css?v=1" rel="stylesheet"/>
 <style id="credentials-layout-styles">
 /* Scoped concept: credential section only */
@@ -2468,7 +2468,7 @@
 </style>
 </head>
 <body>
-<div class="site-shell">
+<div class="site-shell portfolio-shell">
 <header class="site-header">
 <a aria-label="Brett Sanderson home" class="wordmark brand-lockup" href="/"> <span>Brett Sanderson</span> <span class="brand-descriptor"> <span aria-hidden="true" class="brand-star"></span>     Product marketing leader, advisor &amp; investor   </span> </a>
 <nav aria-label="Main navigation" id="main-navigation">
@@ -2481,6 +2481,17 @@
 <button aria-controls="main-navigation" aria-expanded="false" aria-label="Open navigation" class="menu-toggle" type="button">☰</button>
 </header>
 <main id="top"><div class="concept-main chapters"><section class="concept-hero" id="professional-record"><div aria-hidden="true" class="orbit"></div><div aria-hidden="true" class="orbit two"></div><div class="section-wrap"><div><p class="section-label">Portfolio</p><h1>Strategy is the start,<br/><em>the proof is in the outcomes</em></h1></div><p class="intro">Explore highlights from my career, from bringing innovative products to market and building strategic partnerships, to delivering award-winning campaigns and shaping industry conversations.</p></div></section>
+<nav aria-label="Portfolio sections" class="concept-nav" id="portfolio-sections">
+  <div class="section-wrap">
+    <a href="#featured-work" aria-current="location">Featured work &amp; outcomes</a>
+    <a href="#career">Career experience</a>
+    <a href="#projects">Product launches, campaigns &amp; awards</a>
+    <a href="#publications">Thought leadership &amp; press coverage</a>
+    <a href="#industry">Industry leadership &amp; mentorship</a>
+    <a href="#credentials">Certifications &amp; education</a>
+    <a href="#advisory">Advisory &amp; investing</a>
+  </div>
+</nav>
 <section class="section-wrap featured-work" id="featured-work" aria-labelledby="featured-work-title">
   <h2 id="featured-work-title">Featured work &amp; outcomes</h2>
   <div class="featured-grid">
@@ -2543,16 +2554,9 @@
     </a>
   </div>
 </section>
-<nav aria-label="Portfolio sections" class="concept-nav">
-  <div class="section-wrap">
-    <a href="#career"><span class="concept-nav-label"><span>Career experience</span></span></a>
-    <a href="#projects"><span class="concept-nav-label"><span>Product launches, campaigns &amp; awards</span></span></a>
-    <a href="#publications"><span class="concept-nav-label"><span>Thought leadership &amp;<br/>press coverage</span></span></a>
-    <a href="#industry"><span class="concept-nav-label"><span>Industry leadership &amp; mentorship</span></span></a>
-    <a href="#credentials"><span class="concept-nav-label"><span>Certifications &amp; education</span></span></a>
-    <a href="#advisory"><span class="concept-nav-label"><span>Advisory &amp; investing</span></span></a>
-  </div>
-</nav><div class="section-wrap chapters-wrap"><details class="chapter-details career-chapter" id="career">
+<div class="section-wrap chapters-wrap">
+  <h2 class="portfolio-detail-title" id="full-portfolio-title">Explore the full portfolio</h2>
+  <details class="chapter-details career-chapter" id="career">
   <summary>
     <h2>Career experience</h2>
     <div class="chapter-text">
@@ -3377,6 +3381,40 @@
 <script src="/publications.js?v=1" defer></script>
 <script>
     (() => {
+      const portfolio = document.querySelector('.concept-main.chapters');
+      const index = document.getElementById('portfolio-sections');
+      const entries = index ? Array.from(index.querySelectorAll('a[href^="#"]')).map(link => ({
+        link,
+        target: document.getElementById(link.getAttribute('href').slice(1))
+      })).filter(entry => entry.target) : [];
+
+      let framePending = false;
+      const syncCurrentSection = () => {
+        framePending = false;
+        if (!entries.length) return;
+        const sticky = getComputedStyle(index).position === 'sticky';
+        const threshold = Math.max(110, sticky ? index.getBoundingClientRect().bottom + 18 : 110);
+        let current = entries[0];
+        for (const entry of entries) {
+          if (entry.target.getBoundingClientRect().top <= threshold) current = entry;
+        }
+        for (const entry of entries) {
+          if (entry === current) entry.link.setAttribute('aria-current', 'location');
+          else entry.link.removeAttribute('aria-current');
+        }
+      };
+      const queueSync = () => {
+        if (!framePending) {
+          framePending = true;
+          requestAnimationFrame(syncCurrentSection);
+        }
+      };
+      const measureIndex = () => {
+        if (portfolio && index) portfolio.style.setProperty('--portfolio-nav-height', index.offsetHeight + 'px');
+        queueSync();
+      };
+
+      // Keep the existing expandable chapter and direct-link behavior.
       const showAnchor = () => {
         let id;
         try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
@@ -3387,8 +3425,24 @@
           parent.open = true;
           parent = parent.parentElement.closest('details');
         }
-        requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ block: 'start', behavior: 'instant' });
+          queueSync();
+        });
       };
+      if (index) {
+        index.addEventListener('click', event => {
+          const link = event.target.closest('a[href^="#"]');
+          // Clicking the current hash must also reopen a manually closed chapter.
+          if (link && link.hash === location.hash && !event.defaultPrevented &&
+              !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) showAnchor();
+        });
+        window.addEventListener('scroll', queueSync, { passive: true });
+        window.addEventListener('resize', measureIndex, { passive: true });
+        portfolio.addEventListener('toggle', queueSync, true);
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureIndex).observe(index);
+      }
+      measureIndex();
       if (location.hash) showAnchor();
       window.addEventListener('hashchange', showAnchor);
     })();
