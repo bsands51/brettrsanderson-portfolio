@@ -2282,7 +2282,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="/styles.css?v=17" rel="stylesheet">
 <link href="/site-pages.css?v=7" rel="stylesheet">
-<link href="/portfolio.css?v=10" rel="stylesheet"/>
+<link href="/portfolio.css?v=11" rel="stylesheet"/>
 <link href="/publications.css?v=1" rel="stylesheet"/>
 <style id="credentials-layout-styles">
 /* Scoped concept: credential section only */
@@ -2728,7 +2728,28 @@
       </li>
     </ol>
   </div>
-</details><details class="chapter-details" id="projects"><summary><h2>Product launches, campaigns &amp; awards</h2><div class="chapter-text"><p class="blurb">Product launches, strategic partnerships and campaigns across advertising and technology</p><span class="peek">Agent Connector · Hospital &amp; Doctor Influence · Applegate · Oreo Daily Twist</span></div><div class="chapter-action"><span class="when-closed">Explore</span><span class="when-open">Close</span></div></summary><div class="chapter-body concept-content"><p id="selected-work">Selected work spanning product innovation, go-to-market strategy, strategic partnerships and integrated advertising campaigns.</p><article id="infillion-agent-connector">
+</details><details class="chapter-details" id="projects"><summary><h2>Product launches, campaigns &amp; awards</h2><div class="chapter-text"><p class="blurb">Product launches, strategic partnerships and campaigns across advertising and technology</p><span class="peek">Agent Connector · Hospital &amp; Doctor Influence · Applegate · Oreo Daily Twist</span></div><div class="chapter-action"><span class="when-closed">Explore</span><span class="when-open">Close</span></div></summary><div class="chapter-body concept-content project-library"><p id="selected-work">Selected work spanning product innovation, go-to-market strategy, strategic partnerships and integrated advertising campaigns.</p>
+  <div class="filters" hidden>
+   <div class="fields">
+    <label class="field search-field">Search projects <span class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" id="bs-work-search" placeholder="Project, topic or award"></span></label>
+    <label class="field">Company <select id="bs-work-company"><option value="">All companies</option></select></label>
+    <label class="field">Sort by <select id="bs-work-sort"><option value="career">Career order</option><option value="alpha">Company A–Z</option><option value="title">Project title A–Z</option></select></label>
+   </div>
+   <div class="typebar" role="group" aria-label="Filter by work type">
+    <button type="button" class="facet cursor-interaction" data-type="" aria-pressed="true">All work</button>
+    <button type="button" class="facet cursor-interaction" data-type="Product launches" aria-pressed="false">Product launches</button>
+    <button type="button" class="facet cursor-interaction" data-type="GTM strategy" aria-pressed="false">GTM strategy</button>
+    <button type="button" class="facet cursor-interaction" data-type="Partnerships" aria-pressed="false">Partnerships</button>
+    <button type="button" class="facet cursor-interaction" data-type="Campaigns" aria-pressed="false">Campaigns</button>
+    <button type="button" class="facet cursor-interaction" data-type="Research" aria-pressed="false">Research</button>
+    <button type="button" class="facet cursor-interaction" data-type="Awards &amp; recognition" aria-pressed="false">Awards &amp; recognition</button>
+   </div>
+  </div>
+  <div class="results" hidden><span id="bs-work-count" role="status" aria-live="polite"></span><button class="reset cursor-interaction" type="button" hidden>Clear filters</button></div>
+  <div class="project-grid" id="bs-work-grid"></div>
+  <div class="more" id="bs-work-more" hidden><button type="button" class="cursor-interaction">Show more projects &#8595;</button></div>
+
+<div class="project-library-source"><article id="infillion-agent-connector">
 <h3>Infillion Agent Connector | Agentic media buying</h3>
 <p>Led go-to-market strategy, product positioning and sales enablement for the launch of Infillion Agent Connector. Developed the commercial narrative for agent-native media execution, enabling external AI systems to connect directly to programmatic advertising infrastructure through Model Context Protocol (MCP) and orchestrate workflows across planning, bidding, creative, reporting and optimization. <a href="https://infillion.com/blog/infillion-launches-infillion-agent-connector-a-new-way-of-managing-ai-controlled-buying-that-runs-on-the-first-agent-native-composable-platform-in-adtech/" rel="noopener noreferrer" target="_blank">Launch announcement</a>.</p>
 <p>Developed product positioning, messaging and competitive differentiation for the MediaMath relaunch and led product marketing positioning and GTM within the broader corporate repositioning around marketer control, composable infrastructure and agent-native execution. <a href="https://www.iab.com/events/newfronts-2025/" rel="noopener noreferrer" target="_blank">MediaMath relaunch at IAB NewFronts</a>. <a href="https://www.newswire.com/newsroom/en/publishing-and-media/infillion-relaunches-industrys-first-agent-native-composable-platform-to-end-adverti-1123784" rel="noopener noreferrer" target="_blank">Corporate platform relaunch</a>.</p>
@@ -2955,7 +2976,7 @@
   <div class="award-group"><h4>Communicator Awards</h4><ul><li><a href="https://top100agencies.com/en/agency/360i" rel="noopener noreferrer" target="_blank">Award of Excellence: Online Advertising &amp; Marketing – Game or Application</a></li></ul></div>
 </div>
   
-</article></div></details><details class="chapter-details" id="publications"><summary><h2>Thought leadership &amp;<br/>press coverage</h2><div class="chapter-text"><p class="blurb">Published articles, industry perspectives and commentary featured in trade publications</p><span class="peek">Infillion · Cadent · Retail Dive · Marketing Dive · 360i</span></div><div class="chapter-action"><span class="when-closed">Explore</span><span class="when-open">Close</span></div></summary>
+</article></div></div></details><details class="chapter-details" id="publications"><summary><h2>Thought leadership &amp;<br/>press coverage</h2><div class="chapter-text"><p class="blurb">Published articles, industry perspectives and commentary featured in trade publications</p><span class="peek">Infillion · Cadent · Retail Dive · Marketing Dive · 360i</span></div><div class="chapter-action"><span class="when-closed">Explore</span><span class="when-open">Close</span></div></summary>
 <div class="chapter-body concept-content" id="bs-pub-carousel">
 <section class="blog" data-carousel>
         <div class="section-heading">
@@ -3394,6 +3415,7 @@
 </div>
 <script src="/script.js?v=3"></script>
 <script src="/publications.js?v=1" defer></script>
+  <script src="/projects.js?v=1"></script>
 <script>
     (() => {
       const portfolio = document.querySelector('.concept-main.chapters');
@@ -3433,6 +3455,7 @@
       const showAnchor = () => {
         let id;
         try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+        window.portfolioProjects?.revealAnchor(id);
         const target = document.getElementById(id);
         if (!target) return;
         let parent = target.closest('details');
@@ -3457,13 +3480,16 @@
         portfolio.addEventListener('toggle', queueSync, true);
         if (typeof ResizeObserver !== 'undefined') new ResizeObserver(measureIndex).observe(index);
       }
-      const advisoryProjectLink = document.querySelector('#advisory .advisory-project-link');
-      if (advisoryProjectLink) {
-        advisoryProjectLink.addEventListener('click', event => {
-          if (advisoryProjectLink.hash === location.hash && !event.defaultPrevented &&
-              !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) showAnchor();
-        });
-      }
+      // Reopen project deep links even if the URL hash has not changed.
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || link.hash !== location.hash || event.defaultPrevented ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        let id;
+        try { id = decodeURIComponent(link.hash.slice(1)); } catch { return; }
+        if (window.portfolioProjects?.isProjectAnchor(id) ||
+            link.matches('#advisory .advisory-project-link')) showAnchor();
+      });
       measureIndex();
       if (location.hash) showAnchor();
       window.addEventListener('hashchange', showAnchor);
