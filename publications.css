@@ -468,73 +468,82 @@
   #bs-pub-carousel .rail { scroll-behavior: auto; }
 }
 
-/* Featured industry speaking engagement. Keep it outside the article rail so
-   conference appearances have their own visual hierarchy. */
+/* Editorial speaking feature: composed like the Section recognition card. */
 #bs-pub-carousel .speaking > .section-title { margin-bottom: 10px; }
 #bs-pub-carousel .speaking-feature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1.8fr) minmax(175px, 1fr);
-  align-items: center;
-  gap: clamp(18px, 3vw, 36px);
-  padding: clamp(20px, 3.2vw, 34px);
-  border: 1px solid var(--midnight);
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--midnight) 0%, var(--dark-card) 100%);
+  grid-template-columns: minmax(0, 58.3fr) minmax(0, 41.7fr);
+  align-items: stretch;
+  min-height: 290px;
+  border-radius: var(--cohesion-radius,12px);
+  background: var(--gradient-about, linear-gradient(110deg,#1b2340,#293b65));
   color: var(--white);
 }
-#bs-pub-carousel .speaking-feature .speaking-copy,
-#bs-pub-carousel .speaking-feature .speaking-details { min-width: 0; }
-#bs-pub-carousel .speaking-event {
-  margin-bottom: 8px;
-  color: var(--glacier);
-  font: 700 13px/1.4 var(--sans);
-  letter-spacing: .025em;
+#bs-pub-carousel .speaking-copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  align-self: center;
+  padding: 31px 0 29px clamp(24px,4cqw,47px);
+}
+#bs-pub-carousel .speaking-partners {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+#bs-pub-carousel .speaking-partners img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc((100% - 42px) / 2);
+  object-fit: contain;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+#bs-pub-carousel .speaking-partners .speaking-bazaarvoice { width: 125px; }
+#bs-pub-carousel .speaking-partners .speaking-finish-line { width: 125px; }
+#bs-pub-carousel .speaking-partner-separator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--dark-muted);
+  font: 700 17px/1 var(--sans);
 }
 #bs-pub-carousel .speaking-feature h4 {
   margin: 0 0 12px;
   color: var(--white);
-  font-family: var(--display);
-  font-size: clamp(22px, 3.1cqw, 33px);
-  font-weight: 750;
-  line-height: 1.15;
-  letter-spacing: -.04em;
-  text-wrap: balance;
+  font: 750 clamp(27px,3.17cqw,37px)/1.19 var(--display);
+  letter-spacing: -.035em;
+  overflow-wrap: break-word;
 }
-#bs-pub-carousel .speaking-description {
-  max-width: 64ch;
+#bs-pub-carousel .speaking-feature .speaking-event {
+  margin: 0 0 10px;
   color: var(--dark-muted);
-  font: 400 15px/1.6 var(--sans);
-}
-#bs-pub-carousel .speaking-details {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding-left: clamp(18px, 2.5vw, 30px);
-  border-left: 1px solid var(--dark-line);
-}
-#bs-pub-carousel .speaking-partners {
-  color: var(--white);
   font: 700 15px/1.4 var(--sans);
 }
-#bs-pub-carousel .speaking-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  color: var(--dark-muted);
-  font: 400 13px/1.45 var(--sans);
+#bs-pub-carousel .speaking-description {
+  max-width: 75ch;
+  color: var(--white);
+  font: 400 15px/1.55 var(--sans);
 }
 #bs-pub-carousel .speaking-evidence {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: 17px;
 }
 #bs-pub-carousel .speaking-evidence a {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  color: var(--glacier);
-  font: 600 13px/1.4 var(--sans);
+  gap: 5px;
+  color: var(--white);
+  font: 600 14px/1.4 var(--sans);
   text-decoration: none;
 }
 #bs-pub-carousel .speaking-evidence a::after {
@@ -548,48 +557,106 @@
   outline-offset: 4px;
   border-radius: 2px;
 }
+#bs-pub-carousel .speaking-artwork {
+  position: relative;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  align-self: stretch;
+  aspect-ratio: 376 / 250;
+}
+/* A subdued extended backdrop fills any extra vertical space at intermediate
+   screen widths. The foreground poster remains intact and legible. */
+#bs-pub-carousel .speaking-artwork::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/portfolio/publication-assets/imedia-brand-summit-2016-feature.webp") center / cover no-repeat;
+  filter: blur(15px);
+  opacity: .38;
+  mask-image: linear-gradient(to right,transparent,#000 20%);
+}
+#bs-pub-carousel .speaking-artwork-frame { position: absolute; inset: 0; display: block; }
+#bs-pub-carousel .speaking-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right center;
+}
 #bs-pub-carousel .speaking + .blog {
   margin-top: 22px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
-
-#bs-pub-carousel .publisher-name {
-  color: var(--ink);
-  font: 700 13px/1.2 var(--sans);
-  white-space: nowrap;
+@container (max-width: 980px) {
+  #bs-pub-carousel .speaking-title-break { display: none; }
 }
-#bs-pub-carousel .brand-bazaarvoice img,
-#bs-pub-carousel .publishers .brand-bazaarvoice img,
-#bs-pub-carousel .publication-header .brand-bazaarvoice img {
-  width: 19px;
-  height: 18px;
-  flex: 0 0 19px;
-  max-width: 19px;
-  object-fit: contain;
-}
-@container (max-width: 680px) {
-  #bs-pub-carousel .speaking-feature {
-    grid-template-columns: minmax(0, 1fr);
-    padding: 20px;
-    gap: 18px;
+@container (max-width: 880px) {
+  #bs-pub-carousel .speaking-feature { grid-template-columns: minmax(0,1fr); }
+  #bs-pub-carousel .speaking-copy { padding: 25px 24px 20px; }
+  #bs-pub-carousel .speaking-artwork {
+    aspect-ratio: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
-  #bs-pub-carousel .speaking-details {
-    padding: 15px 0 0;
-    border-left: 0;
-    border-top: 1px solid var(--dark-line);
-    gap: 9px;
-  }
-  #bs-pub-carousel .speaking-evidence {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 10px 17px;
-  }
+  #bs-pub-carousel .speaking-artwork::before { display: none; }
+  #bs-pub-carousel .speaking-artwork-frame { position: relative; inset: auto; width: min(100%, 480px); overflow: hidden; }
+  /* On the stacked layout, trim only the synthetic 38px fade extension. */
+  #bs-pub-carousel .speaking-artwork img { width: 111.243%; max-width: none; margin-left: -11.243%; height: auto; }
 }
 @container (max-width: 460px) {
-  #bs-pub-carousel .speaking-feature { padding: 17px; }
-  #bs-pub-carousel .speaking-feature h4 { font-size: 25px; }
+  #bs-pub-carousel .speaking-copy { padding: 22px 19px 18px; }
+  #bs-pub-carousel .speaking-feature h4 { font-size: 26px; }
   #bs-pub-carousel .speaking-description { font-size: 14px; }
-  #bs-pub-carousel .blog .publisher-tab[data-publisher="Bazaarvoice"] { flex-basis: 111px; }
-  #bs-pub-carousel .brand-bazaarvoice .publisher-name { font-size: 11px; }
+  #bs-pub-carousel .speaking-partners { gap: 11px; }
+  #bs-pub-carousel .speaking-partners img { max-width: calc((100% - 34px) / 2); }
+}
+
+/* Scale publishers optically rather than using one width or height for every
+   logo. Width and height are independently limited to retain each aspect ratio. */
+#bs-pub-carousel .logo {
+  --tab-logo-width: 112px;
+  --tab-logo-height: 25px;
+  --card-logo-width: 108px;
+  --card-logo-height: 21px;
+}
+#bs-pub-carousel .brand-infillion { --tab-logo-width:112px; --tab-logo-height:28px; --card-logo-width:100px; --card-logo-height:25px; }
+#bs-pub-carousel .brand-cadent { --tab-logo-width:95px; --tab-logo-height:21px; --card-logo-width:94px; --card-logo-height:20px; }
+#bs-pub-carousel .brand-eyeview { --tab-logo-width:91px; --tab-logo-height:22px; --card-logo-width:90px; --card-logo-height:20px; }
+#bs-pub-carousel .brand-bazaarvoice { --tab-logo-width:116px; --tab-logo-height:25px; --card-logo-width:108px; --card-logo-height:22px; }
+#bs-pub-carousel .brand-sizmek { --tab-logo-width:77px; --tab-logo-height:21px; --card-logo-width:77px; --card-logo-height:21px; }
+#bs-pub-carousel .brand-retail { --tab-logo-width:113px; --tab-logo-height:23px; --card-logo-width:108px; --card-logo-height:21px; }
+#bs-pub-carousel .brand-marketing { --tab-logo-width:130px; --tab-logo-height:23px; --card-logo-width:118px; --card-logo-height:21px; }
+#bs-pub-carousel .brand-sharethis { --card-logo-width:95px; --card-logo-height:24px; }
+#bs-pub-carousel .brand-alliant { --card-logo-width:91px; --card-logo-height:24px; }
+#bs-pub-carousel .brand-data-axle { --card-logo-width:113px; --card-logo-height:21px; }
+#bs-pub-carousel .brand-ncsolutions { --card-logo-width:112px; --card-logo-height:21px; }
+#bs-pub-carousel .publishers .logo:not(.brand-website) img {
+  width: var(--tab-logo-width);
+  height: var(--tab-logo-height);
+  max-width: 100%;
+  object-fit: contain;
+}
+#bs-pub-carousel .publication-header .logo:not(.brand-website) img {
+  width: var(--card-logo-width);
+  height: var(--card-logo-height);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+#bs-pub-carousel .publication-header .logo { min-height: 21px; }
+#bs-pub-carousel .publication-header .logo.brand-website { min-height: 25px; }
+#bs-pub-carousel .publication-header:has(.employer-note) { gap: 3px; }
+/* A logo-only header needs additional space before the headline, without an
+   artificial empty attribution row or additional space on attributed cards. */
+#bs-pub-carousel .publication-header:not(:has(.employer-note)) { margin-bottom: 5px; }
+@container (max-width: 730px) {
+  #bs-pub-carousel .blog .publisher-tab { flex: 1 0 123px; }
+  #bs-pub-carousel .press .publisher-tab { flex: 1 0 153px; }
+}
+@container (max-width: 460px) {
+  #bs-pub-carousel .blog .publisher-tab { flex: 1 0 120px; }
+  #bs-pub-carousel .press .publisher-tab { flex: 1 0 137px; }
 }
