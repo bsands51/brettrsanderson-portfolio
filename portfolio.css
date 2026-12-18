@@ -1177,9 +1177,8 @@
 }
 #advisory .advisory-roles {
   display: flex;
-  flex-wrap: wrap;
-  column-gap: 18px;
-  row-gap: 2px;
+  flex-direction: column;
+  gap: 4px;
 }
 #advisory .advisory-description {
   margin: 0;
