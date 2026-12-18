@@ -551,8 +551,9 @@
       esc(x.id === 'sizmek-showcase' ? x.label : descriptor || x.label);
     return '<button type="button" class="work-card cursor-interaction" id="project-card-' + esc(x.id) + '" data-id="' + esc(x.id) + '" aria-controls="' + esc(x.id) + '" aria-expanded="' + (selected === x.id) + '" aria-label="' + esc('View ' + x.original + (isAward ? ', with recognition' : '')) + '">' +
       '<span class="evidence-visual"><span class="thumb art ' + esc(x.art) + '"><img src="' + esc(x.image) + '" alt="' + esc(x.artDescription) + '" data-art-source="' + esc(x.artSource) + '" loading="lazy" decoding="async"></span></span>' +
-      '<span class="work-content"><span class="work-title">' + esc(x.title) + '</span><span class="work-meta"><span class="company">' + esc(x.company) + '</span><span class="meta-separator" aria-hidden="true">·</span><span>' + esc(mainType) + '</span>' +
-      (isAward && mainType !== 'Recognition' ? '<span class="meta-separator" aria-hidden="true">·</span><span class="recognition">' + trophyIcon + ' Recognition</span>' : '') +
+     '<span class="work-content"><span class="work-title">' + esc(x.title) + '</span><span class="work-meta"><span class="company">' + esc(x.company) + '</span>' +
+(mainType !== 'Recognition' ? '<span class="meta-separator" aria-hidden="true">·</span><span>' + esc(mainType) + '</span>' : '') +
+(isAward ? '<span class="meta-separator" aria-hidden="true">·</span><span class="recognition">' + trophyIcon + ' Recognition</span>' : '') +
       '</span><span class="outcome">' + outcome + '</span><span class="arrow" aria-hidden="true">' + (selected === x.id ? collapseIcon : expandIcon) + '</span></span></button>';
   }
   function prepareDetail(x) {
