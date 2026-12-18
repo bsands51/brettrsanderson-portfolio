@@ -2225,11 +2225,33 @@ font: 700 18px/1.4 var(--sans);
 #ai-system .ai-heading > p {
   margin-block: 0;
 }
-/* Header and hero: optical alignment of signature nodes */
-.site-header .brand-star,
+/* Header and hero: signature node alignment */
+.site-header .brand-star {
+  position: relative;
+  top: 0;
+}
+
 .hero-art .art-label i {
   position: relative;
   top: -1px;
+}
+
+/* Header: subtle signature dot pulse */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .brand-star {
+    animation: brand-node-pulse 6s ease-in-out infinite;
+  }
+}
+
+@keyframes brand-node-pulse {
+  0%, 24%, 48%, 100% {
+    box-shadow: 0 0 0 0 rgba(62, 96, 188, 0);
+  }
+  32% {
+    box-shadow:
+      0 0 0 2px rgba(62, 96, 188, .09),
+      0 0 8px rgba(62, 96, 188, .20);
+  }
 }
 /* Portfolio: mobile layout */
 @media (max-width: 680px) {
