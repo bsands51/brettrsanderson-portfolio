@@ -560,29 +560,44 @@
 #bs-pub-carousel .speaking-artwork {
   position: relative;
   margin: 0;
+  width: 100%;
   min-width: 0;
   overflow: hidden;
   align-self: stretch;
   aspect-ratio: 376 / 250;
 }
-/* A subdued extended backdrop fills any extra vertical space at intermediate
-   screen widths. The foreground poster remains intact and legible. */
-#bs-pub-carousel .speaking-artwork::before {
-  content: "";
+#bs-pub-carousel .speaking-artwork-frame {
   position: absolute;
   inset: 0;
-  background: url("/portfolio/publication-assets/imedia-brand-summit-2016-feature.webp") center / cover no-repeat;
-  filter: blur(15px);
-  opacity: .38;
-  mask-image: linear-gradient(to right,transparent,#000 20%);
+  display: block;
 }
-#bs-pub-carousel .speaking-artwork-frame { position: absolute; inset: 0; display: block; }
 #bs-pub-carousel .speaking-artwork img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: right center;
+}
+@container (width > 1040px) {
+  #bs-pub-carousel .speaking-feature { min-height: 0; }
+  #bs-pub-carousel .speaking-copy {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  #bs-pub-carousel .speaking-partners { margin-bottom: 10px; }
+  #bs-pub-carousel .speaking-feature h4 {
+    font-size: clamp(27px, 3cqw, 35px);
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+  #bs-pub-carousel .speaking-feature .speaking-event {
+    margin-bottom: 6px;
+  }
+  #bs-pub-carousel .speaking-description {
+    font-size: clamp(13.5px, 1.25cqw, 14.5px);
+    line-height: 1.5;
+  }
+  #bs-pub-carousel .speaking-evidence { margin-top: 12px; }
 }
 #bs-pub-carousel .speaking + .blog {
   margin-top: 22px;
@@ -592,7 +607,7 @@
 @container (max-width: 980px) {
   #bs-pub-carousel .speaking-title-break { display: none; }
 }
-@container (max-width: 880px) {
+@container (max-width: 1040px) {
   #bs-pub-carousel .speaking-feature { grid-template-columns: minmax(0,1fr); }
   #bs-pub-carousel .speaking-copy { padding: 25px 24px 20px; }
   #bs-pub-carousel .speaking-artwork {
