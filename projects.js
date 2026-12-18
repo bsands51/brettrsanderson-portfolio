@@ -631,12 +631,44 @@
     resetResult();
     search.focus({preventScroll:true});
   });
-  more.querySelector('button').addEventListener('click', () => {
-    const previous = limit;
-    limit += batch;
-    render();
-    // A final batch hides Show More. Move focus to the newly revealed results.
-    if (more.hidden) grid.querySelectorAll('.work-card')[previous]?.focus({preventScroll:true});
+   more.querySelector('button').addEventListener('click', () => {
+    const list = filtered();
+    const previous = grid.querySelectorAll('.work-card').length;
+    const next = list.slice(previous, previous + batch);
+    if (!next.length) return;
+
+    const scrollY = window.scrollY;
+    const scrollX = window.scrollX;
+
+    grid.insertAdjacentHTML('beforeend', next.map(card).join(''));
+    limit = previous + next.length;
+    count.textContent = 'Showing ' + limit + ' of ' + list.length + ' projects';
+
+    const firstNew = grid.querySelectorAll('.work-card')[previous];
+    firstNew.focus({preventScroll:true});
+    more.hidden = limit >= list.length;
+
+    firstNew.getBoundingClientRect();
+
+    if (window.scrollY !== scrollY || window.scrollX !== scrollX) {
+      window.scrollTo({
+        top: scrollY,
+        left: scrollX,
+        behavior: 'instant'
+      });
+    }
+
+    requestAnimationFrame(() => {
+      if (!firstNew.isConnected) return;
+
+      firstNew.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth'
+      });
+    });
   });
   grid.addEventListener('click', e => {
     if (e.target.closest('.detail-close')) {closeDetail(); return;}
