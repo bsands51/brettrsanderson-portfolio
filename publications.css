@@ -476,8 +476,9 @@
   overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 58.3fr) minmax(0, 41.7fr);
-  align-items: stretch;
+    align-items: stretch;
   min-height: 290px;
+  padding: 0;
   border-radius: var(--cohesion-radius,12px);
   background: var(--gradient-about, linear-gradient(110deg,#1b2340,#293b65));
   color: var(--white);
