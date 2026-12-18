@@ -554,15 +554,6 @@
   border-top: 1px solid var(--line);
 }
 
-/* Recovered articles have original text and verified bylines but not
-   necessarily original artwork. Use a compact, text-first variant instead
-   of repeating logo-based thumbnail placeholders. */
-#bs-pub-carousel .publication--archived .publication-lead { display: block; }
-#bs-pub-carousel .publication--archived .publication-copy {
-  gap: 11px;
-  padding: 15px 16px;
-}
-#bs-pub-carousel .publication--archived .lead-copy { gap: 9px; }
 #bs-pub-carousel .publisher-name {
   color: var(--ink);
   font: 700 13px/1.2 var(--sans);
@@ -599,7 +590,6 @@
   #bs-pub-carousel .speaking-feature { padding: 17px; }
   #bs-pub-carousel .speaking-feature h4 { font-size: 25px; }
   #bs-pub-carousel .speaking-description { font-size: 14px; }
-  #bs-pub-carousel .publication--archived .publication-copy { padding: 12px; }
   #bs-pub-carousel .blog .publisher-tab[data-publisher="Bazaarvoice"] { flex-basis: 111px; }
   #bs-pub-carousel .brand-bazaarvoice .publisher-name { font-size: 11px; }
 }
