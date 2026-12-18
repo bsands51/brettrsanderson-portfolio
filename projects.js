@@ -606,10 +606,36 @@
       grid.querySelectorAll('.work-card')[last].after(activeArticle);
     }
   }
-  function scrollDetail() {
+  function scrollDetail(cardTop) {
     if (!activeArticle) return;
-    activeArticle.querySelector('.detail-close').focus({preventScroll:true});
-    activeArticle.scrollIntoView({block:'nearest',behavior:'auto'});
+
+    const detail = activeArticle;
+    const card = document.getElementById('project-card-' + selected);
+
+    detail.querySelector('.detail-close').focus({preventScroll:true});
+
+    if (card) {
+      const offset = card.getBoundingClientRect().top - cardTop;
+
+      if (Math.abs(offset) > 1) {
+        window.scrollBy({
+          top: offset,
+          behavior: 'instant'
+        });
+      }
+    }
+
+    requestAnimationFrame(() => {
+      if (activeArticle !== detail || !chapter.open) return;
+
+      detail.scrollIntoView({
+        block: 'start',
+        inline: 'nearest',
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'instant'
+          : 'smooth'
+      });
+    });
   }
   function closeDetail() {
     const last = selected;
@@ -675,9 +701,10 @@
     const button = e.target.closest('.work-card');
     if (!button) return;
     if (selected === button.dataset.id) {closeDetail(); return;}
+     const cardTop = button.getBoundingClientRect().top;
     selected = button.dataset.id;
     render();
-    scrollDetail();
+    scrollDetail(cardTop);
   });
   grid.addEventListener('keydown', e => {
     if (e.key === 'Escape' && selected) {e.preventDefault(); closeDetail();}
