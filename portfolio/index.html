@@ -2501,7 +2501,7 @@
 <link href="/styles.css?v=17" rel="stylesheet">
 <link href="/site-pages.css?v=7" rel="stylesheet">
 <link href="/portfolio.css?v=11" rel="stylesheet"/>
-<link href="/publications.css?v=2" rel="stylesheet"/>
+<link href="/publications.css?v=3" rel="stylesheet"/>
 <style id="credentials-layout-styles">
 /* Scoped concept: credential section only */
 .chapters #credentials .cred-body { padding:clamp(22px,3.6vw,48px); }
@@ -2548,6 +2548,8 @@
 #credentials .cred-feature-stat { font:700 clamp(42px,5.8vw,74px)/1.06 var(--display); letter-spacing:-.06em; color:#fff; margin:13px 0 7px; }
 #credentials .cred-feature .cred-feature-title { font-size:clamp(21px,2.4vw,28px); line-height:1.2; margin:8px 0 12px; }
 #credentials .cred-feature-copy p { max-width:53ch; }
+#credentials .cred-feature-brand { display:flex; align-items:center; gap:9px; }
+#credentials .cred-feature-brand img { display:block; width:auto; height:26px; max-width:100%; object-fit:contain; flex:none; }
 #credentials .cred-feature-link { display:inline-block; margin-top:20px; color:var(--white); font-size:14px; font-weight:600; text-decoration:none; }
 #credentials .cred-feature-link:hover { text-decoration:underline; }
 #credentials .cred-feature-photo { margin:0; min-width:0; min-height:290px; position:relative; overflow:hidden; align-self:stretch; }
@@ -3207,18 +3209,24 @@
   <h3 class="section-title" id="industry-speaking-title">Industry speaking</h3>
   <article class="speaking-feature" id="imedia-speaking" aria-labelledby="imedia-speaking-title">
     <div class="speaking-copy">
+      <div class="speaking-partners" aria-label="Bazaarvoice and Finish Line">
+        <img class="speaking-bazaarvoice" src="/portfolio/publication-assets/logo-bazaarvoice-horizontal-white.png" alt="Bazaarvoice" width="965" height="200" decoding="async" loading="lazy">
+        <span class="speaking-partner-separator" aria-hidden="true">×</span>
+        <img class="speaking-finish-line" src="/portfolio/publication-assets/logo-finish-line-white.png" alt="Finish Line" width="994" height="144" decoding="async" loading="lazy">
+      </div>
+      <h4 id="imedia-speaking-title">Shopping Data for the Win:<br class="speaking-title-break"> Creative Ads That Actually Convert</h4>
       <p class="speaking-event">iMedia Brand Summit</p>
-      <h4 id="imedia-speaking-title">Shopping Data for the Win: Creative Ads That Actually Convert</h4>
       <p class="speaking-description">Co-presented a 30-minute spotlight session with Paul Diehl, Director of Digital Brand at Finish Line, exploring how first-party shopper intelligence, consumer-generated content and audience segmentation can improve advertising relevance and drive ecommerce conversion.</p>
-    </div>
-    <div class="speaking-details">
-      <p class="speaking-partners">Bazaarvoice × Finish Line</p>
-      <p class="speaking-meta"><time datetime="2016-02-22">February 22, 2016</time><span>Amelia Island, Florida</span></p>
       <div class="speaking-evidence">
         <a href="https://web.archive.org/web/20160220171127/http://www.imediaconnection.com/summits/38243.asp" rel="noopener noreferrer" target="_blank">Conference agenda</a>
         <a href="https://web.archive.org/web/20160308173157/http://www.imediaconnection.com/article/227744/160229-imedia-editors-shopping-data-for-the-win" rel="noopener noreferrer" target="_blank">Event coverage</a>
       </div>
     </div>
+    <figure class="speaking-artwork">
+      <div class="speaking-artwork-frame">
+        <img src="/portfolio/publication-assets/imedia-brand-summit-2016-feature.webp" alt="2016 iMedia Brand Summit: Growing Your ROI in a Fractured Marketing Landscape, February 21–24, 2016, Amelia Island, Florida" width="376" height="250" decoding="async" loading="lazy">
+      </div>
+    </figure>
   </article>
 </section>
 <section class="blog" data-carousel>
@@ -3229,9 +3237,9 @@
 </div>
         </div>
         <nav class="publishers" aria-label="Browse authored articles by employer"><button type="button" class="publisher-tab" data-publisher="infillion" aria-label="Browse work at Infillion" aria-pressed="true" aria-controls="publications-authored-rail"><div class="logo publication-wordmark brand-infillion"><img alt="Infillion" src="/portfolio/publication-assets/logo-infillion.webp" decoding="async" loading="lazy" width="480" height="120"></div></button>
-<button type="button" class="publisher-tab" data-publisher="Cadent" aria-label="Browse work at Cadent" aria-pressed="false" aria-controls="publications-authored-rail"><div class="logo publication-wordmark brand-cadent"><img alt="Cadent" src="/portfolio/publication-assets/logo-cadent.webp" decoding="async" loading="lazy" width="480" height="88"></div></button><button type="button" class="publisher-tab" data-publisher="Eyeview" aria-label="Browse work at Eyeview" aria-pressed="false" aria-controls="publications-authored-rail"><div class="logo"><img src="/portfolio/publication-assets/logo-eyeview.webp" alt="Eyeview" loading="lazy" decoding="async" width="256" height="58"></div></button>
-<button type="button" class="publisher-tab" data-publisher="Bazaarvoice" aria-label="Browse work at Bazaarvoice" aria-pressed="false" aria-controls="publications-authored-rail"><div class="logo publication-wordmark brand-bazaarvoice"><img src="/portfolio/career-logos/bazaarvoice.png" alt="" decoding="async" loading="lazy" width="320" height="286"><span class="publisher-name">Bazaarvoice</span></div></button>
-<button type="button" class="publisher-tab" data-publisher="Sizmek" aria-label="Browse work at Sizmek" aria-pressed="false" aria-controls="publications-authored-rail"><div class="logo"><img src="/portfolio/publication-assets/logo-sizmek.webp" alt="Sizmek" loading="lazy" decoding="async" width="256" height="68"></div></button></nav>
+<button type="button" class="publisher-tab" data-publisher="Cadent" aria-label="Browse work at Cadent" aria-pressed="false" aria-controls="publications-authored-rail"><div class="logo publication-wordmark brand-cadent"><img alt="Cadent" src="/portfolio/publication-assets/logo-cadent.webp" decoding="async" loading="lazy" width="480" height="88"></div></button><button type="button" class="publisher-tab" data-publisher="Eyeview" aria-label="Browse work at Eyeview" aria-pressed="false" aria-controls="publications-authored-rail"><div class="logo publication-wordmark brand-eyeview"><img src="/portfolio/publication-assets/logo-eyeview.webp" alt="Eyeview" loading="lazy" decoding="async" width="256" height="58"></div></button>
+<button type="button" class="publisher-tab" data-publisher="Bazaarvoice" aria-label="Browse work at Bazaarvoice" aria-pressed="false" aria-controls="publications-authored-rail"><div class="logo publication-wordmark brand-bazaarvoice"><img src="/portfolio/publication-assets/logo-bazaarvoice-horizontal.png" alt="Bazaarvoice" decoding="async" loading="lazy" width="965" height="200"></div></button>
+<button type="button" class="publisher-tab" data-publisher="Sizmek" aria-label="Browse work at Sizmek" aria-pressed="false" aria-controls="publications-authored-rail"><div class="logo publication-wordmark brand-sizmek"><img src="/portfolio/publication-assets/logo-sizmek.webp" alt="Sizmek" loading="lazy" decoding="async" width="256" height="68"></div></button></nav>
         <div class="carousel"><div class="rail" role="region" aria-label="Published articles" aria-live="off" id="publications-authored-rail">
 <article class="publication" data-group="infillion"><div class="publication-copy">
 <div class="publication-lead">
@@ -3377,7 +3385,7 @@
 <div class="publication-lead">
 <div class="article-thumb"><div class="article-image"><img src="/portfolio/publication-assets/article-getting-ahead-of-fraud.webp" alt="" decoding="async" loading="lazy" width="420" height="236"></div>
 </div><div class="lead-copy">
-<div class="publication-header"><div class="logo"><img src="/portfolio/publication-assets/logo-eyeview.webp" alt="Eyeview" loading="lazy" decoding="async" width="256" height="58"></div></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-eyeview"><img src="/portfolio/publication-assets/logo-eyeview.webp" alt="Eyeview" loading="lazy" decoding="async" width="256" height="58"></div></div>
 <h4><a href="https://web.archive.org/web/20190722010711/https://www.eyeviewdigital.com/blog/getting-ahead-of-fraud/" target="_blank" rel="noopener noreferrer">Getting Ahead of Fraud </a></h4>
 </div>
 </div>
@@ -3385,21 +3393,21 @@
 </div><span class="thumb-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></article>
 <article class="publication publication--archived" data-group="Bazaarvoice"><div class="publication-copy">
 <div class="publication-lead"><div class="article-thumb"><div class="article-image"><img src="/portfolio/publication-assets/article-bazaarvoice-data-provider.webp" alt="" decoding="async" loading="lazy" width="480" height="300"></div></div><div class="lead-copy">
-<div class="publication-header"><div class="logo publication-wordmark brand-bazaarvoice"><img src="/portfolio/career-logos/bazaarvoice.png" alt="" decoding="async" loading="lazy" width="320" height="286"><span class="publisher-name">Bazaarvoice</span></div><span class="employer-note">Co-authored with Michael Jacobson</span></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-bazaarvoice"><img src="/portfolio/publication-assets/logo-bazaarvoice-horizontal.png" alt="Bazaarvoice" decoding="async" loading="lazy" width="965" height="200"></div></div>
 <h4><a href="https://web.archive.org/web/20170207015937/http://blog.bazaarvoice.com:80/2017/02/02/10-questions-for-data-provider/" rel="noopener noreferrer" target="_blank">Tap into truth: 10 questions to ask your advertising data provider</a></h4>
 </div></div>
 <p>Offers a practical framework for evaluating data provenance, audience signals, targetable reach, segment quality and measurement before campaign investment.</p>
 </div><span class="thumb-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></article>
 <article class="publication publication--archived" data-group="Bazaarvoice"><div class="publication-copy">
 <div class="publication-lead"><div class="article-thumb"><div class="article-image"><img src="/portfolio/publication-assets/article-bazaarvoice-dynamic-creative.webp" alt="" decoding="async" loading="lazy" width="480" height="300"></div></div><div class="lead-copy">
-<div class="publication-header"><div class="logo publication-wordmark brand-bazaarvoice"><img src="/portfolio/career-logos/bazaarvoice.png" alt="" decoding="async" loading="lazy" width="320" height="286"><span class="publisher-name">Bazaarvoice</span></div></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-bazaarvoice"><img src="/portfolio/publication-assets/logo-bazaarvoice-horizontal.png" alt="Bazaarvoice" decoding="async" loading="lazy" width="965" height="200"></div></div>
 <h4><a href="https://web.archive.org/web/20160906225222/http://blog.bazaarvoice.com/2016/09/06/dynamic-creative-will-revolutionize-online-shopping/" rel="noopener noreferrer" target="_blank">How dynamic creative will revolutionize online shopping</a></h4>
 </div></div>
 <p>Examines how dynamic creative optimization combines real-time signals with modular ad templates to personalize shopping ads at scale.</p>
 </div><span class="thumb-arrow" aria-hidden="true">&#x2197;&#xFE0E;</span></article>
 <article class="publication publication--archived" data-group="Bazaarvoice"><div class="publication-copy">
 <div class="publication-lead"><div class="article-thumb"><div class="article-image"><img src="/portfolio/publication-assets/article-bazaarvoice-shopper-advertising.webp" alt="" decoding="async" loading="lazy" width="640" height="360"></div></div><div class="lead-copy">
-<div class="publication-header"><div class="logo publication-wordmark brand-bazaarvoice"><img src="/portfolio/career-logos/bazaarvoice.png" alt="" decoding="async" loading="lazy" width="320" height="286"><span class="publisher-name">Bazaarvoice</span></div></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-bazaarvoice"><img src="/portfolio/publication-assets/logo-bazaarvoice-horizontal.png" alt="Bazaarvoice" decoding="async" loading="lazy" width="965" height="200"></div></div>
 <h4><a href="https://web.archive.org/web/20160519022616/http://blog.bazaarvoice.com/2016/05/17/demystifying-shopper-advertising-bazaarvoice/" rel="noopener noreferrer" target="_blank">Demystifying shopper advertising: why Bazaarvoice?</a></h4>
 </div></div>
 <p>Explains Bazaarvoice’s shopper advertising strategy and the value of first-party shopping behavior and consumer-generated content as advertising signals.</p>
@@ -3408,7 +3416,7 @@
 <div class="publication-lead">
 <div class="article-thumb"><div class="article-image fallback-art" aria-hidden="true"><img src="/portfolio/publication-assets/logo-sizmek.webp" alt="" loading="lazy" decoding="async" width="256" height="68"></div>
 </div><div class="lead-copy">
-<div class="publication-header"><div class="logo"><img src="/portfolio/publication-assets/logo-sizmek.webp" alt="Sizmek" loading="lazy" decoding="async" width="256" height="68"></div></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-sizmek"><img src="/portfolio/publication-assets/logo-sizmek.webp" alt="Sizmek" loading="lazy" decoding="async" width="256" height="68"></div></div>
 <h4><a href="https://web.archive.org/web/20160622075225/http://www.sizmek.com:80/blog/the-hidden-cost-of-free-site-serving/" target="_blank" rel="noopener noreferrer">The Hidden Cost of "Free" Site-Serving </a></h4>
 </div>
 </div>
@@ -3438,7 +3446,7 @@
 <div class="publication-lead">
 <div class="article-thumb"><div class="article-image"><img src="/portfolio/publication-assets/article-j-crew-website-suffers-extended-holiday-outage.webp" alt="" decoding="async" loading="lazy" width="420" height="315"></div>
 </div><div class="lead-copy">
-<div class="publication-header"><div class="logo publication-wordmark brand-retail"><img alt="Retail Dive" src="/portfolio/publication-assets/logo-retail-dive.webp" decoding="async" loading="lazy" width="480" height="95"></div></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-retail"><img alt="Retail Dive" src="/portfolio/publication-assets/logo-retail-dive.webp" decoding="async" loading="lazy" width="480" height="95"></div><span class="employer-note">Contributed while at Bazaarvoice</span></div>
 <h4><a href="https://www.retaildive.com/news/j-crew-website-suffers-extended-holiday-outage/433072/" target="_blank" rel="noopener noreferrer">J. Crew website suffers extended holiday outage </a></h4>
 </div>
 </div>
@@ -3448,7 +3456,7 @@
 <div class="publication-lead">
 <div class="article-thumb"><div class="article-image"><img src="/portfolio/publication-assets/article-the-winners-and-losers-of-black-friday-2016.webp" alt="" decoding="async" loading="lazy" width="420" height="280"></div>
 </div><div class="lead-copy">
-<div class="publication-header"><div class="logo publication-wordmark brand-retail"><img alt="Retail Dive" src="/portfolio/publication-assets/logo-retail-dive.webp" decoding="async" loading="lazy" width="480" height="95"></div></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-retail"><img alt="Retail Dive" src="/portfolio/publication-assets/logo-retail-dive.webp" decoding="async" loading="lazy" width="480" height="95"></div><span class="employer-note">Contributed while at Bazaarvoice</span></div>
 <h4><a href="https://www.retaildive.com/news/the-winners-and-losers-of-black-friday-2016/431111/" target="_blank" rel="noopener noreferrer">The winners and losers of Black Friday 2016 </a></h4>
 </div>
 </div>
@@ -3458,7 +3466,7 @@
 <div class="publication-lead">
 <div class="article-thumb"><div class="article-image"><img src="/portfolio/publication-assets/article-6-shopping-trends-that-will-dominate-black-friday-2016.webp" alt="" decoding="async" loading="lazy" width="420" height="218"></div>
 </div><div class="lead-copy">
-<div class="publication-header"><div class="logo publication-wordmark brand-retail"><img alt="Retail Dive" src="/portfolio/publication-assets/logo-retail-dive.webp" decoding="async" loading="lazy" width="480" height="95"></div></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-retail"><img alt="Retail Dive" src="/portfolio/publication-assets/logo-retail-dive.webp" decoding="async" loading="lazy" width="480" height="95"></div><span class="employer-note">Contributed while at Bazaarvoice</span></div>
 <h4><a href="https://www.retaildive.com/news/6-shopping-trends-that-will-dominate-black-friday-2016/430811/" target="_blank" rel="noopener noreferrer">6 shopping trends that will dominate Black Friday 2016 </a></h4>
 </div>
 </div>
@@ -3468,7 +3476,7 @@
 <div class="publication-lead">
 <div class="article-thumb"><div class="article-image"><img src="/portfolio/publication-assets/article-5-mistakes-from-black-fridays-past-and-how-retailers-can-avoid.webp" alt="" decoding="async" loading="lazy" width="420" height="279"></div>
 </div><div class="lead-copy">
-<div class="publication-header"><div class="logo publication-wordmark brand-retail"><img alt="Retail Dive" src="/portfolio/publication-assets/logo-retail-dive.webp" decoding="async" loading="lazy" width="480" height="95"></div></div>
+<div class="publication-header"><div class="logo publication-wordmark brand-retail"><img alt="Retail Dive" src="/portfolio/publication-assets/logo-retail-dive.webp" decoding="async" loading="lazy" width="480" height="95"></div><span class="employer-note">Contributed while at Bazaarvoice</span></div>
 <h4><a href="https://www.retaildive.com/news/5-mistakes-from-black-fridays-past-and-how-retailers-can-avoid-them/430803/" target="_blank" rel="noopener noreferrer">5 mistakes from Black Fridays past — and how retailers can avoid them </a></h4>
 </div>
 </div>
@@ -3480,7 +3488,7 @@
 </div><div class="lead-copy">
 <div class="publication-header"><div class="logo publication-wordmark brand-website">
 <img alt="" src="/portfolio/publication-assets/logo-website-magazine.webp" decoding="async" loading="lazy" width="400" height="400"><span class="wm-label">Website Magazine</span>
-</div></div>
+</div><span class="employer-note">Contributed while at Sizmek</span></div>
 <h4><a href="https://web.archive.org/web/20260513002703/https://www.websitemagazine.com/advertising/digital-ad-creative-checklist" target="_blank" rel="noopener noreferrer">Digital Ad Creative Checklist </a></h4>
 </div>
 </div>
@@ -3586,7 +3594,7 @@
   <h3 class="cred-major">Certifications earned and professional development</h3>
   <div class="cred-highlight cred-feature" id="section-business-strategy">
     <div class="cred-highlight-text cred-feature-copy">
-      <span class="cred-highlight-issuer">Section · Business Strategy Certified</span>
+      <span class="cred-highlight-issuer cred-feature-brand"><img src="/portfolio/publication-assets/logo-section-white.png" alt="Section" width="727" height="215" decoding="async" loading="lazy"><span><span aria-hidden="true">· </span>Business Strategy Certified</span></span>
       <div class="cred-feature-stat">Top 0.6%</div>
       <h4 class="cred-feature-title">Recognized by Scott Galloway</h4>
       <p>My final project was one of just six highlighted from a cohort of 1,040 participants by the NYU Stern marketing professor, bestselling author and business strategist.</p>
