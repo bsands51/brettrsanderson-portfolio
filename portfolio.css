@@ -1102,3 +1102,147 @@
     margin-bottom: 16px;
   }
 }
+
+/* Advisory & investing: compact, logo-led rows. */
+#advisory .advisory-body {
+  padding: 16px clamp(12px, 2.3vw, 23px) 18px;
+}
+#advisory .advisory-organizations {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+#advisory .advisory-row {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 22px;
+  padding: 16px 19px;
+  align-items: center;
+  border: 0;
+}
+#advisory .advisory-row + .advisory-row {
+  border-top: 1px solid var(--line);
+}
+#advisory .advisory-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 70px;
+  min-width: 0;
+  border: 1px solid #e4e9f0;
+  border-radius: 8px;
+  background: #fff;
+  text-decoration: none;
+  transition: border-color .17s, background .17s;
+}
+#advisory .advisory-brand:hover {
+  border-color: var(--glacier);
+  background: #f9fbfe;
+}
+#advisory .advisory-brand img {
+  display: block;
+  object-fit: contain;
+  width: auto;
+  height: auto;
+  max-width: calc(100% - 22px);
+  max-height: 44px;
+}
+#advisory .advisory-brand--noetic img { width: 116px; }
+#advisory .advisory-brand--altan { transform: translateY(-9px); }
+#advisory .advisory-brand--altan img {
+  width: 148px;
+  max-width: calc(100% - 12px);
+}
+#advisory .advisory-brand--angel img { width: 112px; }
+#advisory .advisory-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#advisory .advisory-role {
+  margin: 0;
+  font: 700 15px/1.4 var(--sans);
+  letter-spacing: normal;
+  color: var(--ink);
+}
+#advisory .advisory-tenure {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 7px;
+  white-space: nowrap;
+}
+#advisory .advisory-roles {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: 2px;
+}
+#advisory .advisory-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+#advisory .advisory-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 17px;
+  row-gap: 4px;
+}
+#advisory .advisory-links a {
+  color: var(--lapis);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+#advisory .advisory-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#advisory .advisory-row--investing { padding-block: 10px; }
+#advisory .advisory-row--investing .advisory-brand { height: 54px; }
+#advisory .advisory-brand:focus-visible,
+#advisory .advisory-links a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+@media (max-width: 750px) {
+  #advisory .advisory-body { padding: 13px 12px 15px; }
+  #advisory .advisory-row {
+    grid-template-columns: 126px minmax(0, 1fr);
+    gap: 15px;
+    padding: 13px 14px;
+  }
+  #advisory .advisory-roles { flex-direction: column; gap: 3px; }
+}
+@media (max-width: 520px) {
+  #advisory .advisory-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 13px 14px 15px;
+  }
+  #advisory .advisory-brand {
+    height: 50px;
+    width: 152px;
+    max-width: 100%;
+    justify-self: start;
+  }
+  #advisory .advisory-brand--noetic img { width: 105px; }
+  #advisory .advisory-brand--altan { transform: none; }
+  #advisory .advisory-brand--altan img { width: 140px; }
+  #advisory .advisory-row--investing {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 12px;
+  }
+  #advisory .advisory-row--investing .advisory-brand {
+    width: 116px;
+    height: 48px;
+  }
+}
