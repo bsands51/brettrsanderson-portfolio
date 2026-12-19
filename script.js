@@ -192,126 +192,104 @@ if (copyEmailButton) {
 // Approach: coordinated scroll and hover icon animations
 (() => {
   const items = [...document.querySelectorAll('#approach .approach-card')]
-    .map(card => ({ card, icon: card.querySelector('.card-icon') }))
+    .map(card => ({
+      card,
+      icon: card.querySelector('.card-icon'),
+      played: false,
+      pending: null,
+      finish: null
+    }))
     .filter(item => item.icon);
 
   if (!items.length) return;
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const stagger = 240;
-  const duration = 1250;
-  let rows = [];
-  let columns = 0;
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  const stagger = 160;
+  const duration = 1150;
   let scheduled = false;
-  let lastScrollY = window.scrollY;
+  let columns = 0;
 
   const viewport = () => ({
     top: window.visualViewport?.offsetTop ?? 0,
     height: window.visualViewport?.height ?? window.innerHeight
   });
 
-  const play = ({ card }) => {
-    if (reducedMotion.matches ||
-        card.classList.contains('scroll-active')) return;
+  const geometry = item => {
+    const { top, height } = viewport();
+    const rect = item.icon.getBoundingClientRect();
+    return {
+      outside: rect.bottom <= top || rect.top >= top + height,
+      visible: rect.top >= top && rect.bottom <= top + height,
+      position: (rect.top + rect.height / 2 - top) / height
+    };
+  };
 
-    card.classList.add('scroll-active');
+  const eligible = item => {
+    const { visible, position } = geometry(item);
+    return visible && position >= 0.12 &&
+      position <= (columns === 1 ? 0.60 : 0.68);
+  };
 
-    setTimeout(() => {
-      card.classList.remove('scroll-active');
+  const cancelPending = item => {
+    clearTimeout(item.pending);
+    item.pending = null;
+  };
+
+  const stop = item => {
+    clearTimeout(item.finish);
+    item.finish = null;
+    item.card.classList.remove('scroll-active');
+  };
+
+  const play = item => {
+    if (reducedMotion.matches || item.finish !== null) return false;
+
+    item.card.classList.add('scroll-active');
+    item.finish = setTimeout(() => {
+      stop(item);
+      scheduleCheck();
     }, duration);
-  };
-
-  const reset = row => {
-    row.timers.forEach(clearTimeout);
-    row.timers = [];
-    row.played = false;
-    row.lockUntil = 0;
-  };
-
-  const syncRows = () => {
-    const count = matchMedia('(max-width: 680px)').matches ? 1
-      : matchMedia('(max-width: 1000px)').matches ? 2 : 4;
-
-    if (count === columns) return;
-
-    rows.forEach(reset);
-    columns = count;
-    rows = [];
-
-    for (let i = 0; i < items.length; i += columns) {
-      rows.push({
-        items: items.slice(i, i + columns),
-        played: false,
-        timers: [],
-        lockUntil: 0,
-        lastPosition: null
-      });
-    }
+    return true;
   };
 
   const checkVisibility = () => {
     scheduled = false;
-    if (reducedMotion.matches) return;
+    if (reducedMotion.matches || document.hidden) return;
 
-    syncRows();
+    const count = getComputedStyle(items[0].card.parentElement)
+      .gridTemplateColumns.trim().split(/\s+/).length;
 
-    const { top, height } = viewport();
-    const ready = [];
-    const scrollingUp = window.scrollY < lastScrollY;
-    lastScrollY = window.scrollY;
+    if (count !== columns) {
+      items.forEach(cancelPending);
+      columns = count;
+    }
 
-    rows.forEach(row => {
-      const rects = row.items.map(item => item.icon.getBoundingClientRect());
-      const rowTop = Math.min(...rects.map(rect => rect.top));
-      const rowBottom = Math.max(...rects.map(rect => rect.bottom));
-      const position = ((rowTop + rowBottom) / 2 - top) / height;
-      const previous = row.lastPosition;
-      row.lastPosition = position;
-
-      if (position < 0.08 || position > 0.84) {
-        reset(row);
+    items.forEach((item, index) => {
+      if (geometry(item).outside) {
+        cancelPending(item);
+        stop(item);
+        item.played = false;
         return;
       }
 
-      const inReadingArea = position >= 0.18 && position <= 0.70;
-      const crossedReadingArea = previous !== null && (
-        (previous > 0.70 && position <= 0.70) ||
-        (previous < 0.18 && position >= 0.18)
-      );
-
-      if (!row.played &&
-          rowTop >= top && rowBottom <= top + height &&
-          (inReadingArea || crossedReadingArea)) {
-        row.played = true;
-        ready.push(row);
+      if (!eligible(item)) {
+        cancelPending(item);
+        return;
       }
-    });
 
-    if (scrollingUp) ready.reverse();
+      if (item.played || item.pending !== null || item.finish !== null) return;
 
-    let delay = 0;
-    ready.forEach(row => {
-      row.lockUntil = performance.now() + delay +
-        (row.items.length - 1) * stagger + duration;
+      const fire = () => {
+        item.pending = null;
+        if (!eligible(item) || document.hidden) return;
+        if (play(item)) item.played = true;
+      };
 
-      row.items.forEach(item => {
-        const fire = () => {
-          if (!row.played) return;
-
-          const view = viewport();
-          const rect = item.icon.getBoundingClientRect();
-
-          if (rect.top >= view.top &&
-              rect.bottom <= view.top + view.height) {
-            play(item);
-          }
-        };
-
-        if (delay === 0) fire();
-        else row.timers.push(setTimeout(fire, delay));
-
-        delay += stagger;
-      });
+      // Stagger only within the current visual row.
+      const delay = (index % columns) * stagger;
+      if (delay) item.pending = setTimeout(fire, delay);
+      else fire();
     });
   };
 
@@ -321,15 +299,13 @@ if (copyEmailButton) {
     requestAnimationFrame(checkVisibility);
   };
 
-  // Only deliberate pointer movement triggers rollover.
+  // Deliberate mouse movement, never synthetic touch hover.
   let hoveredCard = null;
   let lastX = null;
   let lastY = null;
 
   document.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' ||
-        !matchMedia('(any-hover: hover)').matches) return;
-
+    if (event.pointerType !== 'mouse' || !hover.matches) return;
     if (event.clientX === lastX && event.clientY === lastY) return;
     lastX = event.clientX;
     lastY = event.clientY;
@@ -337,16 +313,10 @@ if (copyEmailButton) {
     const card = event.target.closest?.('#approach .approach-card');
     if (card === hoveredCard) return;
     hoveredCard = card;
+    const item = items.find(item => item.card === card);
 
-    if (!card) return;
-
-    syncRows();
-    const row = rows.find(row => row.items.some(item => item.card === card));
-
-    if (!row || performance.now() < row.lockUntil) return;
-
-    const item = row.items.find(item => item.card === card);
-    play(item);
+    if (!item || item.pending !== null || !geometry(item).visible) return;
+    if (play(item)) item.played = true;
   }, { passive: true });
 
   items.forEach(({ card }) => {
@@ -355,10 +325,20 @@ if (copyEmailButton) {
     });
   });
 
+  reducedMotion.addEventListener('change', () => {
+    items.forEach(item => {
+      cancelPending(item);
+      stop(item);
+      item.played = false;
+    });
+    scheduleCheck();
+  });
+
   window.addEventListener('scroll', scheduleCheck, { passive: true });
   window.addEventListener('resize', scheduleCheck);
   window.visualViewport?.addEventListener('resize', scheduleCheck);
   window.visualViewport?.addEventListener('scroll', scheduleCheck);
+  document.addEventListener('visibilitychange', scheduleCheck);
 
   scheduleCheck();
 })();
