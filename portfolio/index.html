@@ -2500,7 +2500,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="/styles.css?v=17" rel="stylesheet">
 <link href="/site-pages.css?v=9" rel="stylesheet">
-<link href="/portfolio.css?v=12" rel="stylesheet"/>
+<link href="/portfolio.css?v=13" rel="stylesheet"/>
 <link href="/publications.css?v=4" rel="stylesheet"/>
 <style id="credentials-layout-styles">
 /* Scoped concept: credential section only */
@@ -3770,9 +3770,12 @@
         if (!entries.length) return;
         const sticky = getComputedStyle(index).position === 'sticky';
         const threshold = Math.max(110, sticky ? index.getBoundingClientRect().bottom + 18 : 110);
+        const scrollPadding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         let current = entries[0];
         for (const entry of entries) {
-          if (entry.target.getBoundingClientRect().top <= threshold) current = entry;
+          const scrollMargin = parseFloat(getComputedStyle(entry.target).scrollMarginTop) || 0;
+          const activationLine = Math.max(threshold, scrollPadding + scrollMargin + 8);
+          if (entry.target.getBoundingClientRect().top <= activationLine) current = entry;
         }
         if (mobileLabel) mobileLabel.textContent = current.link.textContent.trim();
         for (const entry of entries) {
