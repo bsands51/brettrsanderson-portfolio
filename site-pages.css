@@ -923,6 +923,23 @@
   color: var(--muted);
 }
 
+@media (min-width: 901px) {
+  .site-footer {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .site-footer .footer-credit {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site-footer .footer-nav {
+    grid-column: 2;
+    grid-row: 1;
+    justify-content: flex-end;
+  }
+}
+
 @media (max-width: 900px) {
   .site-footer {
     grid-template-columns: minmax(0, 1fr);
