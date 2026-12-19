@@ -605,12 +605,20 @@
 /* Contact: optical vertical alignment */
 
 @media (min-width: 1001px) {
-  #contact .contact-profile {
+  #contact:not(.contact-standard) .contact-profile {
     transform: translateY(-12px);
   }
 
-  #contact .contact-actions {
+  #contact:not(.contact-standard) .contact-actions {
     transform: translateY(12px);
+  }
+
+  #contact.contact-standard .contact-card {
+    align-items: center;
+  }
+
+  #contact.contact-standard .contact-profile > div > p:last-child {
+    max-width: 740px;
   }
 }
 /* Contact: signature forward-motion animation */
