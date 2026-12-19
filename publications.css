@@ -436,6 +436,18 @@
   #bs-pub-carousel .publication { flex-basis: 91%; }
   #bs-pub-carousel .publication-copy { padding: 11px; gap: 8px; }
   #bs-pub-carousel .publication-lead { grid-template-columns: minmax(74px,31%) minmax(0,1fr); gap: 8px; }
+  #bs-pub-carousel .article-thumb {
+    position: relative;
+    align-self: stretch;
+    min-height: 0;
+  }
+  #bs-pub-carousel .article-image {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    aspect-ratio: auto;
+  }
   #bs-pub-carousel .publication h4 { font-size: 16px; }
   #bs-pub-carousel .section-title { font-size: 19px; }
   #bs-pub-carousel .section-heading { gap: 7px; }
