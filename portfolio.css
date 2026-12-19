@@ -84,28 +84,18 @@
 
 /* Hover state */
 
-@media (hover: hover) {
-  .chapters .concept-nav a:hover {
-    background: rgba(62, 96, 188, .10);
+@media (hover: hover) and (pointer: fine) {
+  .chapters .concept-nav a:not([aria-current="location"]):hover {
     color: var(--accent);
     text-decoration: none;
-  }
-
-  .chapters .concept-nav a:hover::after {
-    transform: scaleX(1);
   }
 }
 
 /* Keyboard focus */
 
 .chapters .concept-nav a:focus-visible {
-  background: rgba(62, 96, 188, .10);
-  color: var(--accent);
+  outline: 2px solid var(--lapis);
   outline-offset: -3px;
-}
-
-.chapters .concept-nav a:focus-visible::after {
-  transform: scaleX(1);
 }
 
 /* Tablet navigation */
@@ -1018,15 +1008,6 @@
 }
 .chapters .concept-nav a[aria-current="location"]::after {
   transform: scaleX(1);
-}
-@media (hover: hover) {
-  .chapters .concept-nav a:hover {
-    background: linear-gradient(0deg, var(--surface-tint), transparent);
-    color: var(--accent);
-  }
-}
-.chapters .concept-nav a:focus-visible {
-  background: linear-gradient(0deg, var(--surface-tint), transparent);
 }
 .chapters .featured-work {
   padding-block: 28px 30px;
