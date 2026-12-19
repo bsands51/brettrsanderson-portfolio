@@ -111,7 +111,7 @@
 #bs-pub-carousel .rail {
   display: flex;
   gap: 12px;
-  align-items: stretch;
+  align-items: flex-start;
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
