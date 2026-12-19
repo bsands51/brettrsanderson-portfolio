@@ -2559,7 +2559,9 @@
 
 @media(max-width:750px) { 
  #credentials .cred-feature { grid-template-columns:1fr; }
- #credentials .cred-feature-copy { padding:24px 22px 18px; }
+  #credentials .cred-feature-copy { padding:24px 22px 18px; }
+ #credentials .cred-feature-brand { flex-direction:column; align-items:flex-start; gap:5px; }
+ #credentials .cred-feature-brand > span > span[aria-hidden="true"] { display:none; }
  #credentials .cred-feature-stat { font-size:clamp(39px,11vw,58px); }
  #credentials .cred-feature-photo { min-height:245px; }
  #credentials .cred-feature-photo img { object-position:50% top; mask-image:linear-gradient(to bottom,transparent 0%,#000 28%); }
@@ -3710,7 +3712,7 @@
   </div>
 </details>
 
-</div></div><section class="contact-section contact-band section-pad contact-standard" id="contact"><div class="contact-card section-wrap reveal"><div class="contact-profile"><div><h2>Let's <em>chat</em></h2><p>I'm always interested in exchanging ideas, discussing emerging technologies and business opportunities, or exploring ways to collaborate.</p></div></div><div class="contact-actions">
+</div></div><section class="contact-section contact-band section-pad contact-standard" id="contact"><div class="contact-card section-wrap reveal"><div class="contact-profile"><div><h2>Let's <em>chat</em></h2><p>I'm always interested in exchanging ideas, exploring new opportunities, and connecting with people who are building interesting things.</p></div></div><div class="contact-actions">
 <div class="contact-email-actions" role="group" aria-label="Email actions">
 <a class="button button-dark" href="mailto:brettrsanderson@gmail.com"> <svg aria-hidden="true" class="contact-mail-icon" viewbox="0 0 24 24"> <rect height="15" rx="2" width="19" x="2.5" y="4.5"></rect> <path d="m3 6 9 7 9-7"></path> </svg> <span class="contact-button-label">Email</span> <svg aria-hidden="true" class="contact-arrow" viewbox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"></path></svg> </a>
 <button type="button" class="copy-email" aria-label="Copy email address" title="Copy email address">
