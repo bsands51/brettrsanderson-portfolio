@@ -163,19 +163,26 @@ if (orbitalArt && motionToggle) {
   }
   document.addEventListener('visibilitychange', syncMotion);
 }
-// Copy email address to clipboard
+// Copy email address to clipboard; Email remains an independent mailto link.
 const copyEmailButton = document.querySelector('.copy-email');
-
 if (copyEmailButton) {
+  const label = copyEmailButton.querySelector('.copy-email-label');
+  const status = copyEmailButton.parentElement.querySelector('.copy-email-status');
+  let copyReset;
   copyEmailButton.addEventListener('click', async () => {
     const email = 'brettrsanderson@gmail.com';
-
     try {
       await navigator.clipboard.writeText(email);
-      copyEmailButton.textContent = 'Copied!';
-
-      setTimeout(() => {
-        copyEmailButton.textContent = 'Copy email address';
+      clearTimeout(copyReset);
+      if (label) label.textContent = 'Copied!';
+      else copyEmailButton.textContent = 'Copied!';
+      if (status) status.textContent = 'Email address copied.';
+      copyEmailButton.classList.add('is-copied');
+      copyReset = setTimeout(() => {
+        if (label) label.textContent = 'Copy';
+        else copyEmailButton.textContent = 'Copy email address';
+        if (status) status.textContent = '';
+        copyEmailButton.classList.remove('is-copied');
       }, 2000);
     } catch {
       window.prompt('Copy my email address:', email);

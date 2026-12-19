@@ -13,6 +13,9 @@
   const more = root.querySelector('#bs-work-more');
   const count = root.querySelector('#bs-work-count');
   const reset = root.querySelector('.reset');
+  const filters = root.querySelector('.filters');
+  const filterToggle = root.querySelector('.filter-toggle');
+  const filterSummary = root.querySelector('.filter-summary');
   const facets = [...root.querySelectorAll('.facet')];
   if (!source || !grid || !company || !search || !sort || !more || !count || !reset) return;
   const data = [
@@ -596,6 +599,11 @@
     count.textContent = list.length ? 'Showing ' + visible.length + ' of ' + list.length + ' projects' : 'No matching projects';
     more.hidden = visible.length >= list.length;
     reset.hidden = !company.value && !type && !search.value;
+    if (filterSummary) {
+      const applied = Number(Boolean(company.value)) + Number(Boolean(type));
+      const summary = applied ? applied + (applied === 1 ? ' filter' : ' filters') : 'All work';
+      filterSummary.textContent = summary + (sort.value !== 'career' ? ' · Sorted' : '');
+    }
     facets.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type)));
     const cols = columnCount();
     prevCols = cols;
@@ -727,7 +735,18 @@
   }
   render();
   source.hidden = true;
-  root.querySelector('.filters').hidden = false;
+  filters.hidden = false;
+  if (filterToggle && filterSummary) {
+    const setFiltersOpen = open => {
+      filterToggle.setAttribute('aria-expanded', String(open));
+      filters.dataset.filtersOpen = String(open);
+    };
+    filterToggle.addEventListener('click', () => {
+      setFiltersOpen(filters.dataset.filtersOpen !== 'true');
+    });
+    setFiltersOpen(false);
+    filters.dataset.filtersReady = 'true';
+  }
   root.querySelector('.results').hidden = false;
   window.portfolioProjects = {revealAnchor, isProjectAnchor: id => anchorOwners.has(id)};
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => {
