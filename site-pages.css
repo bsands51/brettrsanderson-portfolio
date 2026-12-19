@@ -252,6 +252,13 @@
 #contact.contact-band {
   background: var(--gradient-about);
   color: var(--white);
+  padding-block: 75px;
+}
+
+@media (max-width: 680px) {
+  #contact.contact-band {
+    padding-block: 44px;
+  }
 }
 
 #contact.contact-band .contact-card {
