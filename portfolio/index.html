@@ -2499,8 +2499,8 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="/styles.css?v=17" rel="stylesheet">
-<link href="/site-pages.css?v=7" rel="stylesheet">
-<link href="/portfolio.css?v=11" rel="stylesheet"/>
+<link href="/site-pages.css?v=8" rel="stylesheet">
+<link href="/portfolio.css?v=12" rel="stylesheet"/>
 <link href="/publications.css?v=4" rel="stylesheet"/>
 <style id="credentials-layout-styles">
 /* Scoped concept: credential section only */
@@ -2702,7 +2702,11 @@
 </header>
 <main id="top"><div class="concept-main chapters"><section class="concept-hero" id="professional-record"><div aria-hidden="true" class="orbit"></div><div aria-hidden="true" class="orbit two"></div><div class="section-wrap"><div><p class="section-label">Portfolio</p><h1>Strategy is the start,<br/><em>the proof is in the outcomes</em></h1></div><p class="intro">Explore highlights from my career, from bringing innovative products to market and building strategic partnerships, to delivering award-winning campaigns and shaping industry conversations.</p></div></section>
 <nav aria-label="Portfolio sections" class="concept-nav" id="portfolio-sections">
-  <div class="section-wrap">
+  <button type="button" class="portfolio-mobile-index" aria-controls="portfolio-section-links" aria-expanded="false">
+    <span class="portfolio-index-copy"><span class="portfolio-index-label">Portfolio sections</span><span class="portfolio-active-section">Featured work &amp; outcomes</span></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="section-wrap" id="portfolio-section-links">
     <a href="#featured-work" aria-current="location">Featured work &amp; outcomes</a>
     <a href="#career">Career experience</a>
     <a href="#projects">Product launches, campaigns &amp; awards</a>
@@ -2728,7 +2732,10 @@
     </a>
     <a class="featured-card featured-card--miq" href="#miq-hdi" aria-labelledby="featured-miq-title">
       <div class="featured-art">
-        <img src="/portfolio/featured/miq.webp" width="1336" height="891" alt="" decoding="async" loading="lazy">
+        <picture>
+          <source media="(max-width: 680px)" srcset="/portfolio/featured/mobile/miq.webp" width="480" height="480">
+          <img src="/portfolio/featured/miq.webp" width="1336" height="891" alt="" decoding="async" loading="lazy">
+        </picture>
       </div>
       <div class="featured-copy">
         <span class="featured-company">MiQ</span>
@@ -2739,7 +2746,10 @@
     </a>
     <a class="featured-card featured-card--aperture" href="#cadent-aperture" aria-labelledby="featured-aperture-title">
       <div class="featured-art">
-        <img src="/portfolio/featured/aperture.webp" width="1241" height="1754" alt="" decoding="async" loading="lazy">
+        <picture>
+          <source media="(max-width: 680px)" srcset="/portfolio/featured/mobile/aperture.webp" width="480" height="480">
+          <img src="/portfolio/featured/aperture.webp" width="1241" height="1754" alt="" decoding="async" loading="lazy">
+        </picture>
       </div>
       <div class="featured-copy">
         <span class="featured-company">Cadent</span>
@@ -2750,7 +2760,10 @@
     </a>
     <a class="featured-card featured-card--applegate" href="#applegate" aria-labelledby="featured-applegate-title">
       <div class="featured-art">
-        <img src="/portfolio/featured/applegate.webp" width="1800" height="531" alt="" decoding="async" loading="lazy">
+        <picture>
+          <source media="(max-width: 680px)" srcset="/portfolio/featured/mobile/applegate.webp" width="480" height="480">
+          <img src="/portfolio/featured/applegate.webp" width="1800" height="531" alt="" decoding="async" loading="lazy">
+        </picture>
       </div>
       <div class="featured-copy">
         <span class="featured-company">Cadent</span>
@@ -2762,7 +2775,10 @@
     </a>
     <a class="featured-card featured-card--oreo" href="#oreo-daily-twist" aria-labelledby="featured-oreo-title">
       <div class="featured-art">
-        <img src="/portfolio/featured/oreo.webp" width="2000" height="2000" alt="" decoding="async" loading="lazy">
+        <picture>
+          <source media="(max-width: 680px)" srcset="/portfolio/featured/mobile/oreo.webp" width="480" height="480">
+          <img src="/portfolio/featured/oreo.webp" width="2000" height="2000" alt="" decoding="async" loading="lazy">
+        </picture>
       </div>
       <div class="featured-copy">
         <span class="featured-company">360i</span>
@@ -2952,10 +2968,13 @@
   <div class="filters" hidden>
    <div class="fields">
     <label class="field search-field">Search projects <span class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" id="bs-work-search" placeholder="Project, topic or award"></span></label>
-    <label class="field">Company <select id="bs-work-company"><option value="">All companies</option></select></label>
-    <label class="field">Sort by <select id="bs-work-sort"><option value="career">Career order</option><option value="alpha">Company A–Z</option><option value="title">Project title A–Z</option></select></label>
+    <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="bs-work-company-field bs-work-sort-field bs-work-typebar">
+      <span>Filters &amp; sort</span><span class="filter-summary">All work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <label class="field" id="bs-work-company-field">Company <select id="bs-work-company"><option value="">All companies</option></select></label>
+    <label class="field" id="bs-work-sort-field">Sort by <select id="bs-work-sort"><option value="career">Career order</option><option value="alpha">Company A–Z</option><option value="title">Project title A–Z</option></select></label>
    </div>
-   <div class="typebar" role="group" aria-label="Filter by work type">
+   <div class="typebar" id="bs-work-typebar" role="group" aria-label="Filter by work type">
     <button type="button" class="facet cursor-interaction" data-type="" aria-pressed="true">All work</button>
     <button type="button" class="facet cursor-interaction" data-type="Product launches" aria-pressed="false">Product launches</button>
     <button type="button" class="facet cursor-interaction" data-type="GTM strategy" aria-pressed="false">GTM strategy</button>
@@ -3692,8 +3711,14 @@
 </details>
 
 </div></div><section class="contact-section contact-band section-pad" id="contact"><div class="contact-card section-wrap reveal"><div class="contact-profile"><div><h2>Let's turn ideas into <em>outcomes</em></h2><p>I'm always interested in thoughtful conversations about product marketing, go-to-market strategy, AI-enabled work, and building what comes next.</p></div></div><div class="contact-actions">
+<div class="contact-email-actions" role="group" aria-label="Email actions">
 <a class="button button-dark" href="mailto:brettrsanderson@gmail.com"> <svg aria-hidden="true" class="contact-mail-icon" viewbox="0 0 24 24"> <rect height="15" rx="2" width="19" x="2.5" y="4.5"></rect> <path d="m3 6 9 7 9-7"></path> </svg> <span class="contact-button-label">Email</span> <svg aria-hidden="true" class="contact-arrow" viewbox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"></path></svg> </a>
-<button aria-live="polite" class="copy-email" type="button">Copy email address</button>
+<button type="button" class="copy-email" aria-label="Copy email address" title="Copy email address">
+  <svg class="copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+  <span class="copy-email-label">Copy</span>
+</button>
+<span class="copy-email-status" role="status" aria-live="polite"></span>
+</div>
 <a class="meeting-contact" href="https://calendly.com/brettrsanderson/30min" target="_blank" rel="noopener noreferrer">
   <svg class="contact-calendar-icon" viewBox="0 0 24 24" aria-hidden="true">
     <rect x="3" y="5" width="18" height="16" rx="2"/>
@@ -3707,9 +3732,9 @@
   <a class="linkedin-contact" href="https://www.linkedin.com/in/brettrsanderson/" rel="noopener noreferrer" target="_blank"><span aria-hidden="true" class="linkedin-mini">in</span> <span class="contact-button-label">LinkedIn</span> <svg aria-hidden="true" class="contact-arrow" viewbox="0 0 24 24"><path d="M6 18L18 6M8 6h10v10"></path></svg></a><span class="resume-note">Resume available upon request.</span></div></div></section></main>
 <footer class="site-footer section-wrap"><a aria-label="Back to top" class="wordmark" href="#top">Brett Sanderson</a><div class="footer-credit"><span>Designed, built, and deployed by Brett Sanderson using Claude, GitHub, and Vercel.</span><span>© <span id="year"></span> Brett Sanderson. All rights reserved.</span></div><a class="footer-top" href="#top">Back to top</a></footer>
 </div>
-<script src="/script.js?v=3"></script>
+<script src="/script.js?v=4"></script>
 <script src="/publications.js?v=1" defer></script>
-  <script src="/projects.js?v=1"></script>
+  <script src="/projects.js?v=2"></script>
 <script>
     (() => {
       const portfolio = document.querySelector('.concept-main.chapters');
@@ -3719,6 +3744,15 @@
         target: document.getElementById(link.getAttribute('href').slice(1))
       })).filter(entry => entry.target) : [];
 
+      const mobileButton = index?.querySelector('.portfolio-mobile-index');
+      const mobileLabel = index?.querySelector('.portfolio-active-section');
+      const mobileQuery = matchMedia('(max-width: 600px)');
+      const setMobileOpen = (open, restoreFocus = false) => {
+        if (!mobileButton) return;
+        index.dataset.mobileIndexOpen = String(open);
+        mobileButton.setAttribute('aria-expanded', String(open));
+        if (restoreFocus) mobileButton.focus({ preventScroll: true });
+      };
       let framePending = false;
       const syncCurrentSection = () => {
         framePending = false;
@@ -3729,6 +3763,7 @@
         for (const entry of entries) {
           if (entry.target.getBoundingClientRect().top <= threshold) current = entry;
         }
+        if (mobileLabel) mobileLabel.textContent = current.link.textContent.trim();
         for (const entry of entries) {
           if (entry === current) entry.link.setAttribute('aria-current', 'location');
           else entry.link.removeAttribute('aria-current');
@@ -3763,11 +3798,32 @@
         });
       };
       if (index) {
+        if (mobileButton && mobileLabel && entries.length) {
+          setMobileOpen(false);
+          mobileButton.addEventListener('click', () => {
+            setMobileOpen(index.dataset.mobileIndexOpen !== 'true');
+          });
+          document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && mobileQuery.matches && index.dataset.mobileIndexOpen === 'true') {
+              event.preventDefault();
+              setMobileOpen(false, true);
+            }
+          });
+          document.addEventListener('click', event => {
+            if (mobileQuery.matches && index.dataset.mobileIndexOpen === 'true' && !index.contains(event.target)) {
+              setMobileOpen(false, index.contains(document.activeElement));
+            }
+          });
+          mobileQuery.addEventListener?.('change', () => setMobileOpen(false));
+          index.dataset.mobileIndexReady = 'true';
+        }
         index.addEventListener('click', event => {
           const link = event.target.closest('a[href^="#"]');
+          if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey ||
+              event.shiftKey || event.altKey || event.button !== 0) return;
+          if (mobileQuery.matches) setMobileOpen(false, true);
           // Clicking the current hash must also reopen a manually closed chapter.
-          if (link && link.hash === location.hash && !event.defaultPrevented &&
-              !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) showAnchor();
+          if (link.hash === location.hash) showAnchor();
         });
         window.addEventListener('scroll', queueSync, { passive: true });
         window.addEventListener('resize', measureIndex, { passive: true });
