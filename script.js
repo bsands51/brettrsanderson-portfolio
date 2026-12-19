@@ -205,7 +205,7 @@ if (copyEmailButton) {
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
-  const stagger = 160;
+  const stagger = 420;
   const duration = 1150;
   let scheduled = false;
   let columns = 0;
