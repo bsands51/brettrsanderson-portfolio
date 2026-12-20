@@ -513,7 +513,7 @@
 }
 
 /* Headlines on dark surfaces */
-#ai-system #gtm-heading em,
+#ai-gtm-system #gtm-heading em,
 #professional-record.concept-hero h1 em {
   font-style: normal;
   color: var(--glacier);
