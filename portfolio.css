@@ -130,7 +130,7 @@
 
 .chapters .concept-hero{background:var(--gradient-about);color:var(--white)}.chapters .concept-hero .section-wrap{padding-block:75px 80px}.chapters .concept-hero .section-label{color:var(--accent-light)}.chapters .concept-hero h1 em{color:var(--accent-light)}.chapters .concept-hero .intro{color:var(--dark-muted);max-width:720px;margin-top:25px}.chapters .concept-hero .orbit{border-color:rgba(135,174,222,.28);width:690px;height:330px;right:-140px;top:16px}.chapters .concept-hero .orbit.two{right:-90px;top:42px;width:600px;height:400px}
 .chapters .chapters-wrap{padding-block:52px 65px}.chapters .chapter-details{border-bottom:1px solid var(--line);scroll-margin-top:20px}.chapters .chapter-details:first-child{border-top:1px solid var(--line)}
-.chapters .chapter-details>summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px;gap:30px;align-items:center;padding:35px 0;transition:background .2s ease}.chapters .chapter-details>summary:hover h2{color:var(--accent)}.chapters .chapter-details h2{font-size:clamp(27px,3.3vw,42px);font-weight:600;margin:0;transition:color .2s}.chapters .chapter-details .blurb{margin:0 0 10px;font-size:17px}.chapters .chapter-details .peek{display:block;color:var(--accent);font-size:13px;line-height:1.65}.chapters .chapter-action{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:flex-end;gap:13px;color:var(--accent)}.chapters .chapter-action .when-open{display:none}.chapters details[open]>summary .when-open{display:inline}.chapters details[open]>summary .when-closed{display:none}
+.chapters .chapter-details>summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 110px;gap:30px;align-items:center;padding:35px 0;transition:background .2s ease}.chapters .chapter-details h2{font-size:clamp(27px,3.3vw,42px);font-weight:600;margin:0;transition:color .2s}.chapters .chapter-details .blurb{margin:0 0 10px;font-size:17px}.chapters .chapter-details .peek{display:block;color:var(--accent);font-size:13px;line-height:1.65}.chapters .chapter-action{font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:flex-end;gap:13px;color:var(--accent)}.chapters .chapter-action .when-open{display:none}.chapters details[open]>summary .when-open{display:inline}.chapters details[open]>summary .when-closed{display:none}
 .chapters .chapter-details[open]>summary{border-bottom:1px solid var(--line)}.chapters .chapter-body{padding:30px clamp(18px,4vw,50px) 40px;background:linear-gradient(135deg,var(--surface),#e9eff7);margin-bottom:24px}.chapters .chapter-body>h3:not(:first-child){margin-top:28px}.chapters .chapter-body article{border-top:1px solid var(--line);padding:22px 0}.chapters .chapter-body article h3{font-size:23px}.chapters .chapter-body article:first-of-type{border-top:0}.chapters .chapter-body li{padding:13px 0}
 @media(max-width:750px){.chapters .concept-hero .section-wrap{padding-block:55px 60px}.chapters .chapters-wrap{padding-block:25px 45px}.chapters .chapter-details>summary{grid-template-columns:minmax(0,1fr) 40px;gap:12px;padding:26px 0}.chapters .chapter-details>summary .chapter-text{grid-column:1;grid-row:2}.chapters .chapter-action{grid-row:1;grid-column:2}.chapters .chapter-action>span{display:none!important}.chapters .chapter-body{padding:22px 16px}.chapters .chapter-details .blurb{font-size:16px}}
 /* Portfolio chapter interaction states */
@@ -173,6 +173,14 @@
 
 /* Expanded state */
 
+.chapters .chapter-details > summary > h2 {
+  color: var(--ink);
+}
+
+.chapters .chapter-details[open] > summary > h2 {
+  color: var(--accent);
+}
+
 .chapters .chapter-details[open] > summary::before {
   opacity: .65;
 }
@@ -183,6 +191,12 @@
 }
 
 /* Hover and keyboard focus */
+
+@media (hover: hover) and (pointer: fine) {
+  .chapters .chapter-details > summary:hover > h2 {
+    color: var(--accent);
+  }
+}
 
 @media (hover: hover) {
   .chapters .chapter-details > summary:hover::before {
@@ -227,8 +241,6 @@
 .chapters .chapter-details > summary{padding-block:30px}
 
 .chapters .chapter-body{border-radius:var(--cohesion-radius);border-left:3px solid var(--glacier)}
-
-.chapters .chapter-details > summary:focus-visible h2{color:var(--accent)}
 
 .chapters .concept-more > summary::after{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-tint);color:var(--accent);flex:none;transition:background 220ms ease,color 220ms ease}
 
