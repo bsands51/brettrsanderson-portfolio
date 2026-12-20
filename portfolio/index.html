@@ -2500,7 +2500,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="/styles.css?v=17" rel="stylesheet">
 <link href="/site-pages.css?v=9" rel="stylesheet">
-<link href="/portfolio.css?v=13" rel="stylesheet"/>
+<link href="/portfolio.css?v=14" rel="stylesheet"/>
 <link href="/publications.css?v=4" rel="stylesheet"/>
 <style id="credentials-layout-styles">
 /* Scoped concept: credential section only */
@@ -2970,9 +2970,9 @@
   <div class="filters" hidden>
    <div class="fields">
     <label class="field search-field">Search projects <span class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" id="bs-work-search" placeholder="Project, topic or award"></span></label>
-    <button type="button" class="filter-toggle" aria-expanded="false" aria-controls="bs-work-company-field bs-work-sort-field bs-work-typebar">
+    <div class="mobile-filter-actions"><button type="button" class="filter-toggle" aria-expanded="false" aria-controls="bs-work-company-field bs-work-sort-field bs-work-typebar">
       <span>Filters &amp; sort</span><span class="filter-summary">All work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </button>
+    </button><button class="reset cursor-interaction" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 9 9 9 9 0 0 1-6.4-2.6L3 15"/><path d="M3 21v-6h6"/></svg>Clear all</button></div>
     <label class="field" id="bs-work-company-field">Company <select id="bs-work-company"><option value="">All companies</option></select></label>
     <label class="field" id="bs-work-sort-field">Sort by <select id="bs-work-sort"><option value="career">Career order</option><option value="alpha">Company A–Z</option><option value="title">Project title A–Z</option></select></label>
    </div>
@@ -2984,9 +2984,10 @@
     <button type="button" class="facet cursor-interaction" data-type="Campaigns" aria-pressed="false">Campaigns</button>
     <button type="button" class="facet cursor-interaction" data-type="Research" aria-pressed="false">Research</button>
     <button type="button" class="facet cursor-interaction" data-type="Awards &amp; recognition" aria-pressed="false">Awards &amp; recognition</button>
+    <button class="reset cursor-interaction" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 9 9 9 9 0 0 1-6.4-2.6L3 15"/><path d="M3 21v-6h6"/></svg>Clear all</button>
    </div>
   </div>
-  <div class="results" hidden><span id="bs-work-count" role="status" aria-live="polite"></span><button class="reset cursor-interaction" type="button" hidden>Clear filters</button></div>
+  <div class="results" hidden><span id="bs-work-count" role="status" aria-live="polite"></span></div>
   <div class="project-grid" id="bs-work-grid"></div>
   <div class="more" id="bs-work-more" hidden><button type="button" class="cursor-interaction">Show more projects <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:middle;"><path d="m6 9 6 6 6-6"/></svg></button></div>
 
@@ -3747,7 +3748,7 @@
 </div>
 <script src="/script.js?v=4"></script>
 <script src="/publications.js?v=1" defer></script>
-  <script src="/projects.js?v=4"></script>
+  <script src="/projects.js?v=5"></script>
 <script>
     (() => {
       const portfolio = document.querySelector('.concept-main.chapters');
