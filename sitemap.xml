@@ -3,7 +3,10 @@
   <url>
     <loc>https://www.brettrsanderson.com/</loc>
   </url>
-  <url>
+    <url>
     <loc>https://www.brettrsanderson.com/portfolio/</loc>
+  </url>
+  <url>
+    <loc>https://www.brettrsanderson.com/consulting/</loc>
   </url>
 </urlset>
