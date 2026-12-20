@@ -1612,3 +1612,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* Applied project filters and inline reset controls. */
+#projects .project-library .field :is(select,input)[data-active="true"] {
+  background-color:#e4ebfa;border-color:#b5c8f0;color:#2d51ac;
+}
+#projects .project-library .reset {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:34px;padding:6px 4px;white-space:nowrap;text-decoration:none;
+}
+#projects .project-library .reset svg {width:14px;height:14px;flex:none}
+#projects .project-library .reset:disabled {color:var(--muted);opacity:.55;cursor:default}
+#projects .project-library .reset:not(:disabled):hover {text-decoration:underline}
+#projects .project-library .typebar > .reset {margin-left:auto}
+#projects .project-library .mobile-filter-actions {display:none}
+@media (max-width:680px) {
+  #projects .project-library .typebar > .reset {display:none}
+  #projects .project-library .filters[data-filters-ready] .mobile-filter-actions {
+    grid-column:1/-1;display:flex;align-items:center;gap:8px;min-width:0;
+  }
+  #projects .project-library .mobile-filter-actions .filter-toggle {flex:1;min-width:0;width:auto}
+  #projects .project-library .mobile-filter-actions .reset {min-height:44px;flex:none}
+  #projects .project-library .filter-toggle[data-active="true"] {
+    background:#e4ebfa;border-color:#b5c8f0;color:#2d51ac;
+  }
+  #projects .project-library .filter-toggle[data-active="true"] .filter-summary {color:#2d51ac}
+}
