@@ -530,7 +530,8 @@
   const trophyIcon = svg('<path d="M6 9H4a2 2 0 0 1-2-2V4h4M18 9h2a2 2 0 0 0 2-2V4h-4M4 22h16M10 14v3.2c0 .8-.68 1.43-1.4 1.75C7.1 19.65 6 20.6 6 22M14 14v3.2c0 .8.68 1.43 1.4 1.75C16.9 19.65 18 20.6 18 22M18 2H6v7a6 6 0 0 0 12 0z"/>');
   const labels = {'Product launches':'Product launch','GTM strategy':'GTM strategy','Partnerships':'Partnership','Campaigns':'Campaign','Research':'Research','Awards & recognition':'Recognition'};
   const batch = 6;
-  let limit = batch, type = '', selected = null, activeArticle = null;
+  const initialType = new URLSearchParams(window.location.search).get('filter') === 'awards' ? 'Awards & recognition' : '';
+  let limit = batch, type = initialType, selected = null, activeArticle = null;
 
   [...new Set(data.map(x => x.company))].forEach(c => {
     const option = document.createElement('option');
