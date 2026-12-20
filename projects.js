@@ -12,7 +12,8 @@
   const sort = root.querySelector('#bs-work-sort');
   const more = root.querySelector('#bs-work-more');
   const count = root.querySelector('#bs-work-count');
-  const reset = root.querySelector('.reset');
+  const resets = [...root.querySelectorAll('.reset')];
+  const reset = resets[0];
   const filters = root.querySelector('.filters');
   const filterToggle = root.querySelector('.filter-toggle');
   const filterSummary = root.querySelector('.filter-summary');
@@ -629,12 +630,13 @@
     grid.innerHTML = visible.map(card).join('') || '<div class="empty">No projects match these filters. Try another company, type or search.</div>';
     count.textContent = list.length ? 'Showing ' + visible.length + ' of ' + list.length + ' projects' : 'No matching projects';
     more.hidden = visible.length >= list.length;
-    reset.hidden = !company.value && !type && !search.value;
-    if (filterSummary) {
-      const applied = Number(Boolean(company.value)) + Number(Boolean(type));
-      const summary = applied ? applied + (applied === 1 ? ' filter' : ' filters') : 'All work';
-      filterSummary.textContent = summary + (sort.value !== 'career' ? ' · Sorted' : '');
-    }
+    const applied = Number(Boolean(company.value)) + Number(Boolean(type)) + Number(Boolean(search.value.trim())) + Number(sort.value !== 'career');
+    resets.forEach(button => { button.hidden = false; button.disabled = !applied; });
+    company.dataset.active = String(Boolean(company.value));
+    search.dataset.active = String(Boolean(search.value.trim()));
+    sort.dataset.active = String(sort.value !== 'career');
+    if (filterToggle) filterToggle.dataset.active = String(Boolean(applied));
+    if (filterSummary) filterSummary.textContent = applied ? applied + ' active' : 'All work';
     facets.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type)));
     const cols = columnCount();
     prevCols = cols;
@@ -692,11 +694,11 @@
   sort.addEventListener('change', resetResult);
   search.addEventListener('input', resetResult);
   facets.forEach(b => b.addEventListener('click', () => {type = b.dataset.type; resetResult();}));
-  reset.addEventListener('click', () => {
-    company.value = ''; search.value = ''; type = '';
+  resets.forEach(button => button.addEventListener('click', () => {
+    company.value = ''; search.value = ''; type = ''; sort.value = 'career';
     resetResult();
     search.focus({preventScroll:true});
-  });
+  }));
    more.querySelector('button').addEventListener('click', () => {
     const list = filtered();
     const previous = grid.querySelectorAll('.work-card').length;
