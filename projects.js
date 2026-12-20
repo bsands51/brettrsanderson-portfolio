@@ -530,8 +530,13 @@
   const trophyIcon = svg('<path d="M6 9H4a2 2 0 0 1-2-2V4h4M18 9h2a2 2 0 0 0 2-2V4h-4M4 22h16M10 14v3.2c0 .8-.68 1.43-1.4 1.75C7.1 19.65 6 20.6 6 22M14 14v3.2c0 .8.68 1.43 1.4 1.75C16.9 19.65 18 20.6 18 22M18 2H6v7a6 6 0 0 0 12 0z"/>');
   const labels = {'Product launches':'Product launch','GTM strategy':'GTM strategy','Partnerships':'Partnership','Campaigns':'Campaign','Research':'Research','Awards & recognition':'Recognition'};
   const batch = 6;
-  const initialType = new URLSearchParams(window.location.search).get('filter') === 'awards' ? 'Awards & recognition' : '';
-  let limit = batch, type = initialType, selected = null, activeArticle = null;
+  const typeSlugs = new Map([
+    ['Product launches', 'launches'], ['GTM strategy', 'gtm'],
+    ['Partnerships', 'partnerships'], ['Campaigns', 'campaigns'],
+    ['Research', 'research'], ['Awards & recognition', 'awards']
+  ]);
+  const companySlug = value => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  let limit = batch, type = '', selected = null, activeArticle = null;
 
   [...new Set(data.map(x => x.company))].forEach(c => {
     const option = document.createElement('option');
@@ -539,6 +544,31 @@
     option.textContent = c;
     company.append(option);
   });
+  const companyValues = [...company.options].map(option => option.value).filter(Boolean);
+  function readURL() {
+    const params = new URLSearchParams(window.location.search);
+    type = [...typeSlugs].find(([, slug]) => slug === params.get('filter'))?.[0] || '';
+    company.value = companyValues.find(value => companySlug(value) === params.get('company')) || '';
+    search.value = params.get('q') || '';
+    const sortValue = params.get('sort');
+    sort.value = ['alpha', 'title'].includes(sortValue) ? sortValue : 'career';
+  }
+  function syncURL(setProjectAnchor = false) {
+    const url = new URL(window.location.href);
+    const values = {
+      filter: typeSlugs.get(type) || '',
+      company: companySlug(company.value),
+      q: search.value.trim(),
+      sort: sort.value === 'career' ? '' : sort.value
+    };
+    Object.entries(values).forEach(([key, value]) => {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    });
+    if (setProjectAnchor) url.hash = 'projects';
+    if (url.href !== window.location.href) history.replaceState(history.state, '', url);
+  }
+  readURL();
   function filtered() {
     const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return data.filter(x => (!company.value || x.company === company.value) &&
@@ -656,6 +686,7 @@
     limit = batch;
     selected = null;
     render();
+    syncURL(true);
   }
   company.addEventListener('change', resetResult);
   sort.addEventListener('change', resetResult);
@@ -728,12 +759,19 @@
       company.value = ''; search.value = ''; type = '';
       list = filtered();
       index = list.findIndex(x => x.id === owner);
+      syncURL();
     }
     limit = Math.max(limit, Math.ceil((index + 1) / batch) * batch);
     selected = owner;
     render();
     return true;
   }
+  window.addEventListener('popstate', () => {
+    readURL();
+    limit = batch;
+    selected = null;
+    render();
+  });
   render();
   source.hidden = true;
   filters.hidden = false;
