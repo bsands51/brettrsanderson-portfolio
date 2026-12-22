@@ -215,6 +215,16 @@
   .consulting-service:hover .consulting-service-icon {
     background-color: #D3E0F2;
   }
+
+  /* Keep the optical highlight localized on the wider consulting cards. */
+  html[data-ruri=artwork-iii] .consulting-services .consulting-service::before {
+    background: linear-gradient(#6c9bd538,#6c9bd538), var(--ruri-art) 86% 5%/auto 175% no-repeat;
+    mask-image: radial-gradient(ellipse min(88%, 260px) 76% at var(--card-light-x,75%) var(--card-light-y,10%),#000 0%,#000b 26%,transparent 83%);
+  }
+
+  html[data-ruri=artwork-iii] .consulting-services .consulting-service:hover::before {
+    opacity: .27;
+  }
 }
 
 /* Ruri service icon motion: the shared site scheduler adds scroll-active
