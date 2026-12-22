@@ -104,6 +104,10 @@
     {
       "source": "/portfolio/publication-assets/:path*",
       "destination": "/assets/images/portfolio/publications/:path*"
+    },
+    {
+      "source": "/ruri/optical-glass.js",
+      "destination": "/assets/js/optical-glass.js"
     }
   ]
 }
