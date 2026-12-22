@@ -24,3 +24,14 @@ The project reflects my broader interest in applying emerging technologies to pr
 ## Copyright
 
 © Brett Sanderson. All rights reserved. Third-party trademarks, publications and referenced materials remain the property of their respective owners.
+
+## Repository structure
+
+- `index.html`, `portfolio/index.html`, and `consulting/index.html`: public page entry points.
+- `assets/css/`: shared styles, brand/optical styling, and page- or component-specific stylesheets. Preserve their existing inclusion order.
+- `assets/js/`: shared behavior, optical effects, interactive AI GTM system, and portfolio components.
+- `assets/images/brand/`: shared glass artwork, portrait, and Open Graph image. The root `favicon.svg` is also the canonical diamond brand mark.
+- `assets/images/portfolio/`: images organized by career logos, education, featured work, projects, and publications.
+- `vercel.json`: compatibility rewrites for former asset URLs. Public page URLs and section anchors are unchanged.
+
+The Ruri visual identity is the current site design, not a separate site or theme. Keep asset references root-relative and use the canonical paths for new work. The previous files and revisions remain in Git history.

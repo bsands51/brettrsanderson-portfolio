@@ -1,6 +1,6 @@
 // Original material study: photograph + spatially varying optical surface.
 // WebGL 1, no external dependencies. The photograph is also the non-GPU fallback.
-import { softLaminateFragment } from "./shader.js";
+import { softLaminateFragment } from "./optical-glass.js";
 import "./identity.js";
 import "./data-flow.js";
 const art=document.querySelector('.hero-art');
@@ -98,7 +98,7 @@ function initialize(){
     ready=true;resize();canvas.classList.add('ready');updateMotion();
    }catch(e){console.warn('Organic glass fallback:',e);fail();}
   };
-  photo.onerror=fail;photo.src='/ruri/artwork-rhythm-soft.png';
+  photo.onerror=fail;photo.src='/assets/images/brand/glass-hero.png';
  }catch(e){console.warn('Organic glass fallback:',e);fail();}
 }
 initialize();

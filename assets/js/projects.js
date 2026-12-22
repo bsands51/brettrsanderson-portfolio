@@ -33,7 +33,7 @@
     "label": "Model Context Protocol (MCP)",
     "art": "infillion",
     "rank": 0,
-    "image": "/portfolio/project-assets/infillion-agent-connector.webp",
+    "image": "/assets/images/portfolio/projects/infillion-agent-connector.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -49,7 +49,7 @@
     "label": "US individuals in XGraph",
     "art": "omni",
     "rank": 1,
-    "image": "/portfolio/project-assets/infillion-performance-omnichannel.webp",
+    "image": "/assets/images/portfolio/projects/infillion-performance-omnichannel.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -65,7 +65,7 @@
     "label": "Connected customer journeys",
     "art": "smart",
     "rank": 2,
-    "image": "/portfolio/project-assets/infillion-smart-sequencing.webp",
+    "image": "/assets/images/portfolio/projects/infillion-smart-sequencing.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -81,7 +81,7 @@
     "label": "Reduction in contextual data costs",
     "art": "segment",
     "rank": 3,
-    "image": "/portfolio/project-assets/infillion-segment-optimization.webp",
+    "image": "/assets/images/portfolio/projects/infillion-segment-optimization.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -98,7 +98,7 @@
     "label": "Incremental store visits",
     "art": "arrival",
     "rank": 4,
-    "image": "/portfolio/project-assets/arrival-mediamath.webp",
+    "image": "/assets/images/portfolio/projects/arrival-mediamath.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -114,7 +114,7 @@
     "label": "Vertical solutions",
     "art": "health",
     "rank": 5,
-    "image": "/portfolio/project-assets/infillion-solution-commercialization.webp",
+    "image": "/assets/images/portfolio/projects/infillion-solution-commercialization.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -131,7 +131,7 @@
     "label": "CTV CPM efficiency advantage",
     "art": "questions",
     "rank": 6,
-    "image": "/portfolio/project-assets/infillion-competitive-differentiation.webp",
+    "image": "/assets/images/portfolio/projects/infillion-competitive-differentiation.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -149,7 +149,7 @@
     "label": "Patient claims in case study",
     "art": "miq",
     "rank": 7,
-    "image": "/portfolio/project-assets/miq-hdi.webp",
+    "image": "/assets/images/portfolio/projects/miq-hdi.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -168,7 +168,7 @@
     "label": "Best Ad Technology Innovation",
     "art": "political",
     "rank": 8,
-    "image": "/portfolio/project-assets/miq-political-gtm.webp",
+    "image": "/assets/images/portfolio/projects/miq-political-gtm.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -185,7 +185,7 @@
     "label": "Monthly viewing signals reported",
     "art": "miqtvactual",
     "rank": 9,
-    "image": "/portfolio/project-assets/miq-tv-intelligence.webp",
+    "image": "/assets/images/portfolio/projects/miq-tv-intelligence.webp",
     "artDescription": "MiQ TV Intelligence interface, 2023: linear and OTT reach and top-performing ads",
     "artSource": "https://www.wearemiq.com/us/resources/blog/miq-marketing"
   },
@@ -203,7 +203,7 @@
     "label": "Sales lift",
     "art": "applegatecrop",
     "rank": 10,
-    "image": "/portfolio/project-assets/applegate.webp",
+    "image": "/assets/images/portfolio/projects/applegate.webp",
     "artDescription": "Applegate case study image, recropped to show the featured sandwich",
     "artSource": "https://www.catalina.com/success-stories/a-natural-way-to-reach-shoppers"
   },
@@ -220,7 +220,7 @@
     "label": "Average audience segment match rate",
     "art": "aperture",
     "rank": 11,
-    "image": "/portfolio/project-assets/cadent-aperture.webp",
+    "image": "/assets/images/portfolio/projects/cadent-aperture.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -237,7 +237,7 @@
     "label": "Year-over-year partnership growth",
     "art": "catalinacase",
     "rank": 12,
-    "image": "/portfolio/project-assets/cadent-catalina.webp",
+    "image": "/assets/images/portfolio/projects/cadent-catalina.webp",
     "artDescription": "Actual Cadent–Catalina partnership case study illustration",
     "artSource": "https://www.catalina.com/success-stories/getting-precision-audiences-down-cold"
   },
@@ -254,7 +254,7 @@
     "label": "Documented strategic partnerships",
     "art": "partnerdirectory",
     "rank": 13,
-    "image": "/portfolio/project-assets/cadent-partner-ecosystem.webp",
+    "image": "/assets/images/portfolio/projects/cadent-partner-ecosystem.webp",
     "artDescription": "Excerpt of the published Cadent Aperture data partner directory",
     "artSource": "https://longform.natewalsh.com/samples/cadentplaybook.pdf#page=12"
   },
@@ -270,7 +270,7 @@
     "label": "Identity and media integration",
     "art": "viewerguide",
     "rank": 14,
-    "image": "/portfolio/project-assets/cadent-4info-integration.webp",
+    "image": "/assets/images/portfolio/projects/cadent-4info-integration.webp",
     "artDescription": "Official Aperture Viewer Graph product collateral, the later product incorporating 4INFO technology",
     "artSource": "https://longform.natewalsh.com/samples/cadentplaybook.pdf#page=11"
   },
@@ -287,7 +287,7 @@
     "label": "Households in Addressable TV Playbook",
     "art": "cadentplaybook",
     "rank": 15,
-    "image": "/portfolio/project-assets/cadent-research-analyst-relations.webp",
+    "image": "/assets/images/portfolio/projects/cadent-research-analyst-relations.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -306,7 +306,7 @@
     "label": "Seed round alongside launch",
     "art": "altan",
     "rank": 16,
-    "image": "/portfolio/project-assets/altan-insights.webp",
+    "image": "/assets/images/portfolio/projects/altan-insights.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -322,7 +322,7 @@
     "label": "Verification and fraud prevention",
     "art": "fraud",
     "rank": 17,
-    "image": "/portfolio/project-assets/eyeview-advertising-verification.webp",
+    "image": "/assets/images/portfolio/projects/eyeview-advertising-verification.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -339,7 +339,7 @@
     "label": "Higher ROAS in Finish Line A/B test",
     "art": "egoproduct",
     "rank": 18,
-    "image": "/portfolio/project-assets/bazaarvoice-shopper-advertising.webp",
+    "image": "/assets/images/portfolio/projects/bazaarvoice-shopper-advertising.webp",
     "artDescription": "Product imagery from the Bazaarvoice EGO case study",
     "artSource": "https://cdn.featuredcustomers.com/CustomerCaseStudy.document/bazaarvoice_ego-brand_None.pdf#page=1"
   },
@@ -356,7 +356,7 @@
     "label": "Brand and retail websites studied",
     "art": "bvschoolinfographic",
     "rank": 19,
-    "image": "/portfolio/project-assets/bazaarvoice-research-commercialization.webp",
+    "image": "/assets/images/portfolio/projects/bazaarvoice-research-commercialization.webp",
     "artDescription": "Original 2016 Bazaarvoice back-to-school advertising infographic",
     "artSource": "https://0ca36445185fb449d582-f6ffa6baf5dd4144ff990b4132ba0c4d.ssl.cf1.rackcdn.com/IG_Bazaarvoice_05.24.16.pdf"
   },
@@ -374,7 +374,7 @@
     "label": "Employee of the Quarter recognition",
     "art": "sizmekshowcaseexample",
     "rank": 20,
-    "image": "/portfolio/project-assets/sizmek-showcase.webp",
+    "image": "/assets/images/portfolio/projects/sizmek-showcase.webp",
     "artDescription": "Representative rich media campaign examples from Sizmek’s period best-practices guide; not a screenshot of Showcase",
     "artSource": "https://d3kjp0zrek7zit.cloudfront.net/uploads/attachment/file/11442/uploads_2F6397db24-ca13-4825-aebd-adaf618a5066_2FRich_Media_Best_Practices-Tips_to_Boost_Engagement-Sizmek.pdf"
   },
@@ -391,7 +391,7 @@
     "label": "YoY mobile-format revenue growth (Q3 2015)",
     "art": "adbuilderdemo",
     "rank": 21,
-    "image": "/portfolio/project-assets/sizmek-ad-builder.webp",
+    "image": "/assets/images/portfolio/projects/sizmek-ad-builder.webp",
     "artDescription": "Sizmek Ad Builder interactive video demonstration from 2016 product coverage",
     "artSource": "https://martech.org/sizmek-updates-html5-ad-builder-video-tool-vpaid-interactive-authoring/"
   },
@@ -409,7 +409,7 @@
     "label": "beIN SPORTS creative variations",
     "art": "beinsportscreative",
     "rank": 22,
-    "image": "/portfolio/project-assets/sizmek-dynamic-creative.webp",
+    "image": "/assets/images/portfolio/projects/sizmek-dynamic-creative.webp",
     "artDescription": "Original 2015 beIN SPORTS dynamic creative campaign variations",
     "artSource": "https://cdn.featuredcustomers.com/CustomerCaseStudy.document/sizmek_bein-sports_50417.pdf#page=2"
   },
@@ -425,7 +425,7 @@
     "label": "Dynamic creative at national scale",
     "art": "xfinityhistorical",
     "rank": 23,
-    "image": "/portfolio/project-assets/comcast-xfinity.webp",
+    "image": "/assets/images/portfolio/projects/comcast-xfinity.webp",
     "artDescription": "Period-appropriate Xfinity client wordmark, fallback only",
     "artSource": "https://commons.wikimedia.org/wiki/File:Xfinity_logo.svg"
   },
@@ -442,7 +442,7 @@
     "label": "Sustained marketing success",
     "art": "sbs",
     "rank": 24,
-    "image": "/portfolio/project-assets/small-business-saturday.webp",
+    "image": "/assets/images/portfolio/projects/small-business-saturday.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -459,7 +459,7 @@
     "label": "Including Cyber Grand Prix",
     "art": "oreo",
     "rank": 25,
-    "image": "/portfolio/project-assets/oreo-daily-twist.webp",
+    "image": "/assets/images/portfolio/projects/oreo-daily-twist.webp",
     "artDescription": "",
     "artSource": ""
   },
@@ -475,7 +475,7 @@
     "label": "Global business and news sources",
     "art": "wsjclose",
     "rank": 26,
-    "image": "/portfolio/project-assets/wsj-professional-edition.webp",
+    "image": "/assets/images/portfolio/projects/wsj-professional-edition.webp",
     "artDescription": "Historical Wall Street Journal Professional Edition product screenshot",
     "artSource": "https://www.businessinsider.com/wall-street-journal-launches-their-49-per-month-pro-edition-2010-4"
   },
@@ -491,7 +491,7 @@
     "label": "Stores in campaign",
     "art": "jcp2011",
     "rank": 27,
-    "image": "/portfolio/project-assets/jcpenney-pennies-from-heaven.webp",
+    "image": "/assets/images/portfolio/projects/jcpenney-pennies-from-heaven.webp",
     "artDescription": "Original 2011 JCPenney email masthead and archival photo of the Pennies from Heaven television spot",
     "artSource": "https://ttabvue.uspto.gov/ttabvue/ttabvue-91207728-OPP-67.pdf#page=174 | https://www.chiefdelphi.com/t/pic-jcpenny-shout-out-to-first-on-a-commercial/114161"
   },
@@ -508,7 +508,7 @@
     "label": "Facebook community members (2011)",
     "art": "coca",
     "rank": 28,
-    "image": "/portfolio/project-assets/coca-cola-360i.webp",
+    "image": "/assets/images/portfolio/projects/coca-cola-360i.webp",
     "artDescription": "",
     "artSource": ""
   }
