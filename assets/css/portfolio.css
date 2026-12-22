@@ -663,9 +663,9 @@
   width: 100%;
   max-width: 700px;
   box-sizing: border-box;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px 24px;
   margin: 0 0 12px;
   padding: 14px 18px;
@@ -677,6 +677,8 @@
 #career .career-recommendations > div {
   position: relative;
   padding-left: 44px;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 #career .career-recommendations > div::before {
@@ -702,7 +704,13 @@
   line-height: 1.5;
   margin: 2px 0 0;
 }
-#career .career-recommendations .career-gratitude { max-width: 285px; }
+#career .career-recommendations .career-gratitude {
+  flex: 0 1 285px;
+  min-width: 0;
+  max-width: 285px;
+  margin: 0;
+  text-align: right;
+}
 
 #career .career-timeline {
   list-style: none;
@@ -918,12 +926,21 @@
     --career-spine-left: calc(var(--career-marker-size) / 2);
     padding: 16px 14px 20px;
   }
-  #career .career-recommendations {
+   #career .career-recommendations {
     margin: 0 0 8px;
     padding: 12px;
     gap: 8px;
+    flex-direction: column;
+    align-items: flex-start;
   }
-  #career .career-gratitude { max-width: none; }
+  #career .career-recommendations > div {
+    flex: none;
+  }
+  #career .career-recommendations .career-gratitude {
+    flex: none;
+    max-width: none;
+    text-align: left;
+  }
   .chapters #career .career-timeline > .career-entry {
     grid-template-columns: var(--career-marker-size) minmax(0,1fr);
     grid-template-rows: auto auto;
