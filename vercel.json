@@ -1,0 +1,109 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/styles.css",
+      "destination": "/assets/css/site.css"
+    },
+    {
+      "source": "/site-pages.css",
+      "destination": "/assets/css/site-pages.css"
+    },
+    {
+      "source": "/ai-gtm.css",
+      "destination": "/assets/css/ai-gtm.css"
+    },
+    {
+      "source": "/portfolio.css",
+      "destination": "/assets/css/portfolio.css"
+    },
+    {
+      "source": "/publications.css",
+      "destination": "/assets/css/publications.css"
+    },
+    {
+      "source": "/ruri/site.css",
+      "destination": "/assets/css/brand.css"
+    },
+    {
+      "source": "/ruri/inner-pages.css",
+      "destination": "/assets/css/inner-pages.css"
+    },
+    {
+      "source": "/script.js",
+      "destination": "/assets/js/site.js"
+    },
+    {
+      "source": "/projects.js",
+      "destination": "/assets/js/projects.js"
+    },
+    {
+      "source": "/publications.js",
+      "destination": "/assets/js/publications.js"
+    },
+    {
+      "source": "/ruri/ai-gtm.js",
+      "destination": "/assets/js/ai-gtm.js"
+    },
+    {
+      "source": "/ruri/data-flow.js",
+      "destination": "/assets/js/data-flow.js"
+    },
+    {
+      "source": "/ruri/homepage.js",
+      "destination": "/assets/js/homepage.js"
+    },
+    {
+      "source": "/ruri/identity.js",
+      "destination": "/assets/js/identity.js"
+    },
+    {
+      "source": "/ruri/shader.js",
+      "destination": "/assets/js/optical-glass.js"
+    },
+    {
+      "source": "/ruri/artwork-rhythm-soft.png",
+      "destination": "/assets/images/brand/glass-hero.png"
+    },
+    {
+      "source": "/ruri/og-image.png",
+      "destination": "/assets/images/brand/og-image.png"
+    },
+    {
+      "source": "/headshot.png",
+      "destination": "/assets/images/brand/headshot.png"
+    },
+    {
+      "source": "/og-image.png",
+      "destination": "/assets/images/brand/og-image.png"
+    },
+    {
+      "source": "/ruri/ruri-diamond.svg",
+      "destination": "/favicon.svg"
+    },
+    {
+      "source": "/ai-gtm.js",
+      "destination": "/assets/js/ai-gtm.js"
+    },
+    {
+      "source": "/portfolio/career-logos/:path*",
+      "destination": "/assets/images/portfolio/career-logos/:path*"
+    },
+    {
+      "source": "/portfolio/edu/:path*",
+      "destination": "/assets/images/portfolio/education/:path*"
+    },
+    {
+      "source": "/portfolio/featured/:path*",
+      "destination": "/assets/images/portfolio/featured/:path*"
+    },
+    {
+      "source": "/portfolio/project-assets/:path*",
+      "destination": "/assets/images/portfolio/projects/:path*"
+    },
+    {
+      "source": "/portfolio/publication-assets/:path*",
+      "destination": "/assets/images/portfolio/publications/:path*"
+    }
+  ]
+}
