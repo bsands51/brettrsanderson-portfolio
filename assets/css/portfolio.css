@@ -663,10 +663,10 @@
   width: 100%;
   max-width: 700px;
   box-sizing: border-box;
-  justify-content: space-between;
+   justify-content: space-between;
   align-items: center;
   flex-wrap: nowrap;
-  gap: 8px 24px;
+  gap: 8px 16px;
   margin: 0 0 12px;
   padding: 14px 18px;
   background: #FFFFFF;
@@ -705,11 +705,12 @@
   margin: 2px 0 0;
 }
 #career .career-recommendations .career-gratitude {
-  flex: 0 1 285px;
+  flex: 0 1 230px;
   min-width: 0;
-  max-width: 285px;
+  max-width: 230px;
   margin: 0;
   text-align: right;
+  text-wrap: pretty;
 }
 
 #career .career-timeline {
