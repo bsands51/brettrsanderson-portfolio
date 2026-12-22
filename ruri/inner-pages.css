@@ -1,0 +1,144 @@
+/* The approved Ruri material, interpreted for the content-rich inner pages.
+   Layout, interactions, project images, and content are left in place.
+   No artwork behind long-form content or filter controls. */
+html[data-ruri=artwork-iii] {
+  --ruri-dark-field:linear-gradient(115deg,#111a30,#192743 56%,#243c64);
+  --ruri-pane:linear-gradient(140deg,#fafcfd,#f4f6f7 48%,#e8eff8);
+  --ruri-edge:#b6c8df;
+}
+
+/* Portfolio and Consulting: a quiet dark optical header, not a second animated
+   homepage. Fade the material away from text and the portrait. */
+html[data-ruri=artwork-iii] :is(.chapters .concept-hero,.consulting-hero) {
+  position:relative;isolation:isolate;
+  background:var(--ruri-dark-field);
+  color:#f5f7fc;
+}
+html[data-ruri=artwork-iii] :is(.chapters .concept-hero,.consulting-hero)::before {
+  content:"";position:absolute;inset:0 0 0 37%;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,#15223b 0%,#15223bd6 36%,#182b4a70 78%,#253c64a6),var(--ruri-art) right 47%/cover no-repeat;
+  opacity:.57;mask-image:linear-gradient(90deg,transparent,#000 26%);
+}
+html[data-ruri=artwork-iii] .chapters .concept-hero .orbit {display:none}
+html[data-ruri=artwork-iii] :is(.chapters .concept-hero,.consulting-hero) h1 {
+  color:#f5f7fc;line-height:1.12;letter-spacing:-.05em;
+}
+html[data-ruri=artwork-iii] :is(.chapters .concept-hero,.consulting-hero) h1 em {
+  color:#c7daf4;background:var(--gradient-heading-dark);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+html[data-ruri=artwork-iii] :is(.chapters .concept-hero .intro,.consulting-lead,.consulting-portrait figcaption) {color:#c8d7eb}
+html[data-ruri=artwork-iii] :is(.chapters .concept-hero .section-label,.consulting-label) {color:#b8d5f6}
+html[data-ruri=artwork-iii] .chapters .concept-nav {
+  background:linear-gradient(105deg,#e5edf6,#f4f6f7 42%,#e2ebf6);border-color:var(--ruri-edge);
+}
+
+/* Portfolio: satin panel edges, clearer selected state; do not alter the
+   featured work images, project layouts, carousel geometry or disclosures. */
+html[data-ruri=artwork-iii] .chapters a.featured-card {
+  border-radius:var(--optic-radius-shell);border-color:#c3d1e1;
+  box-shadow:0 2px 12px #2749770b;
+}
+html[data-ruri=artwork-iii] .chapters a.featured-card--infillion {
+  background:var(--ruri-dark-field);border-color:#789ac46b;
+}
+@media(hover:hover) and (pointer:fine) {
+  html[data-ruri=artwork-iii] .chapters a.featured-card:hover {
+    border-color:#87aede;box-shadow:0 8px 25px #27497726;
+  }
+}
+html[data-ruri=artwork-iii] .chapters .chapter-body {
+  background:var(--ruri-pane);border-radius:var(--optic-radius-shell);
+  border-left-color:#87aede;
+}
+html[data-ruri=artwork-iii] .chapters .chapter-details > summary::before {
+  background:linear-gradient(105deg,#f4f7fa,#e1ecf8 66%,#d4e3f4);
+  border-radius:var(--optic-radius-pane);
+}
+html[data-ruri=artwork-iii] .chapters .chapter-action::after,
+html[data-ruri=artwork-iii] .chapters .concept-more > summary::after {
+  border-radius:var(--optic-radius-control);
+}
+html[data-ruri=artwork-iii] #projects .project-library :is(.filters,.work-card) {
+  border-radius:var(--optic-radius-pane);border-color:#c1d1e3;
+}
+html[data-ruri=artwork-iii] #projects .project-library .work-card[aria-expanded=true] {
+  border-color:var(--lapis);box-shadow:0 0 0 1px var(--lapis);
+}
+html[data-ruri=artwork-iii] #projects .project-library .facet[aria-pressed=true] {
+  background:#e2edfa;border-color:#a9c2e4;color:#24488b;
+}
+html[data-ruri=artwork-iii] #credentials .cred-highlight {
+  background:var(--ruri-dark-field);border-radius:var(--optic-radius-shell);
+}
+
+/* Consulting: repeat the fixed portrait pane. Keep the portrait within its
+   original image scale, allowing the rear glass to read only at its edges. */
+html[data-ruri=artwork-iii] .consulting-portrait .about-portrait {
+  position:relative;isolation:isolate;overflow:visible;
+  width:min(100%,258px);max-width:258px;margin:0 auto 20px;
+  transform:none;animation:none;transition:none;
+}
+html[data-ruri=artwork-iii] .consulting-portrait .about-portrait::before {
+  content:"";display:block;position:absolute;z-index:0;
+  inset:12px -16px -16px 12px;transform:none;
+  background:linear-gradient(125deg,#eef5fd5c,#d6e5f57a 62%,#c5d9ef45),var(--ruri-art) right top/auto 200% no-repeat;
+  border:1px solid #b0cae8;border-radius:var(--optic-radius-pane);
+  box-shadow:inset 0 1px #fff,inset -2px -2px #6b9bd455,0 10px 28px #0003;
+  pointer-events:none;animation:none;transition:none;
+}
+html[data-ruri=artwork-iii] .consulting-portrait .about-portrait-frame {
+  width:100%;max-width:none;position:relative;z-index:1;
+  border:1px solid #ffffffb8;border-radius:var(--optic-radius-pane);
+  box-shadow:0 5px 18px #0a152d32;transform:none;transition:none;animation:none;
+}
+html[data-ruri=artwork-iii] .consulting-portrait figcaption {margin:28px 0 0}
+html[data-ruri=artwork-iii] .consulting-main .consulting-heading em {
+  color:var(--lapis);background:var(--gradient-heading);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+html[data-ruri=artwork-iii] .consulting-service {
+  position:relative;isolation:isolate;overflow:hidden;
+  border-radius:var(--optic-radius-pane);border-color:#c1d1e3;
+  background:var(--ruri-pane);box-shadow:inset 0 1px #fff;
+}
+html[data-ruri=artwork-iii] .consulting-service-icon {
+  background:linear-gradient(145deg,#fbfdff,#e9f0f9 48%,#d7e4f4);
+  color:#284d91;border:1px solid #abc3df;border-radius:var(--optic-radius-pane);
+  box-shadow:inset 1px 1px #fff,inset -1px -1px #8eacd05c,0 3px 10px #27497716;
+}
+@media(hover:hover) and (pointer:fine) {
+  html[data-ruri=artwork-iii] .consulting-service::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:var(--ruri-art) 86% 5%/auto 175% no-repeat;
+    mask-image:radial-gradient(ellipse 88% 80% at var(--card-light-x,75%) var(--card-light-y,10%),#000 0%,#000b 26%,transparent 83%);
+    opacity:0;transition:opacity .26s ease;
+  }
+  html[data-ruri=artwork-iii] .consulting-service:hover::before {opacity:.19}
+  html[data-ruri=artwork-iii] .consulting-service:hover {border-color:#87aede}
+  html[data-ruri=artwork-iii] .consulting-service:hover .consulting-service-icon {
+    background:linear-gradient(145deg,#fbfdff,#e4eef9 48%,#cedff3);
+    border-color:#81a5d1;
+  }
+}
+html[data-ruri=artwork-iii] .consulting-about {
+  background:linear-gradient(110deg,#f4f6f7,#eaf0f8 66%,#dce8f6);
+  border-color:var(--ruri-edge);
+}
+@media(max-width:750px) {
+  html[data-ruri=artwork-iii] :is(.chapters .concept-hero,.consulting-hero)::before {
+    inset:0 0 0 12%;opacity:.30;
+    background:linear-gradient(90deg,#15223b,#15223b9e 68%,#253c64c7),var(--ruri-art) right center/cover no-repeat;
+  }
+}
+@media(max-width:680px) {
+  html[data-ruri=artwork-iii] .consulting-portrait .about-portrait {
+    width:min(calc(100% - 24px),210px);max-width:210px;
+  }
+  html[data-ruri=artwork-iii] .consulting-portrait .about-portrait::before {
+    inset:10px -12px -12px 10px;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-ruri=artwork-iii] .consulting-service::before {transition:none}
+}

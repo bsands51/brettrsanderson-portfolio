@@ -1,4 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="29" fill="#3E60BC" opacity=".14"/>
-  <circle cx="32" cy="32" r="18" fill="#3E60BC"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+ <defs>
+  <clipPath id="core"><path d="M20 8 32 20 20 32 8 20Z"/></clipPath>
+  <linearGradient id="deep" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#31569b"/><stop offset="1" stop-color="#233d77"/></linearGradient>
+  <linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c8e1f6"/><stop offset="1" stop-color="#79a4dc"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6b9bd4"/><stop offset="1" stop-color="#3e60bc"/></linearGradient>
+ </defs>
+ <path fill="#294472" fill-rule="evenodd" d="M20 1 39 20 20 39 1 20Z M20 5.1 5.1 20 20 34.9 34.9 20Z"/>
+ <!-- Three broad optical columns, mirrored about the vertical axis.
+      The central pane changes density ahead of its flanking panes. -->
+ <g clip-path="url(#core)" transform="rotate(-90 20 20)">
+  <path fill="url(#deep)" d="M8 8H32V32H8Z"/>
+  <path fill="url(#blue)" d="M8 19H32V32H8Z"/>
+  <path fill="url(#light)" d="M16 8H24V24H16Z"/>
+  <path fill="url(#deep)" d="M16 24H24V32H16Z"/>
+  <path fill="url(#light)" d="M8 24H16V32H8Z M24 24H32V32H24Z"/>
+ </g>
 </svg>
