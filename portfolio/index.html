@@ -3813,6 +3813,20 @@
         queueSync();
       };
 
+      // Opening a chapter directly gives it the same shareable URL as its navigation link.
+      for (const { link, target } of entries) {
+        if (!target.matches('details.chapter-details')) continue;
+        const summary = target.querySelector(':scope > summary');
+        summary?.addEventListener('click', event => {
+          if (target.open || event.defaultPrevented || event.button !== 0 ||
+              event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+              link.hash === location.hash) return;
+          const url = new URL(location.href);
+          url.hash = link.hash;
+          history.pushState(history.state, '', url);
+        });
+      }
+
       // Keep the existing expandable chapter and direct-link behavior.
       const showAnchor = () => {
         let id;
