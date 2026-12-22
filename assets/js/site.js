@@ -189,12 +189,13 @@ if (copyEmailButton) {
     }
   });
 }
-// Approach: coordinated scroll and hover icon animations
+// Shared approach and consulting: coordinated scroll and hover icon animations
 (() => {
-  const items = [...document.querySelectorAll('#approach .approach-card')]
+  const cardSelector = '#approach .approach-card, .consulting-service';
+  const items = [...document.querySelectorAll(cardSelector)]
     .map(card => ({
       card,
-      icon: card.querySelector('.card-icon'),
+      icon: card.querySelector('.card-icon, .consulting-service-icon'),
       played: false,
       pending: null,
       finish: null
@@ -310,7 +311,7 @@ if (copyEmailButton) {
     lastX = event.clientX;
     lastY = event.clientY;
 
-    const card = event.target.closest?.('#approach .approach-card');
+    const card = event.target.closest?.(cardSelector);
     if (card === hoveredCard) return;
     hoveredCard = card;
     const item = items.find(item => item.card === card);
