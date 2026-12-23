@@ -180,9 +180,14 @@ function drawForwardArrow(){
 
   arrowSvg.setAttribute('viewBox',`0 0 ${width} 28`);
 
-  const path=`M0 14H${width-6}`;
-  arrowPath.setAttribute('d',path);
-  arrowMotion.setAttribute('d',path);
+const end=width-3;
+const path=`M0 14H${end}`;
+
+arrowPath.setAttribute('d',
+  `${path}M${end-6} 8L${end} 14L${end-6} 20`
+);
+
+arrowMotion.setAttribute('d',path);
 }
 
 new ResizeObserver(drawForwardArrow).observe(arrowSvg);
