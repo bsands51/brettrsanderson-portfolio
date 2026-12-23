@@ -800,18 +800,18 @@ background:linear-gradient(145deg,#fbfdff,#e9f0f9 48%,#d7e4f4);
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-grid .approach-card {
 isolation:isolate;overflow:hidden;
 }
+
+  
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-grid .approach-card::before {
-content:'';display:block;position:absolute;inset:0;width:auto;height:auto;z-index:-1;
-  background:var(--ruri-art) 86% 5%/auto 175% no-repeat;
-  mask-image:radial-gradient(ellipse 88% 80% at var(--card-light-x,75%) var(--card-light-y,10%),#000 0%,#000b 26%,transparent 83%);
-  opacity:0;transition:opacity .26s ease;pointer-events:none;
+  content:none;
+  display:none;
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-grid .approach-card:hover {
-background:linear-gradient(140deg,#fafcfd,#edf3fa);
+  background:#E2ECF8;
 }
-html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-grid .approach-card:hover::before {
-width:auto;opacity:.19
-}
+
+
+  
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-method .approach-card:hover .card-icon {
 background:linear-gradient(145deg,#fbfdff,#e4eef9 48%,#cedff3);
   color:#24488b;border-color:#81a5d1;box-shadow:inset 1px 1px #fff,inset -1px -1px #7c9fc45c,0 4px 12px #628fc940;
