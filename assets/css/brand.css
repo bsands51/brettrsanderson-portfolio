@@ -861,8 +861,30 @@ background:linear-gradient(105deg,#f4f6f7,#e0ecfa 74%,#c8dff4);
  box-shadow:inset 2px 0 #f4fbff,0 0 calc(4px + var(--optic-energy)*15px) #9ac9ff55;
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-workflow span {
-background:var(--ruri-mark) center/contain no-repeat;transform:none;border:0;border-radius:0;width:15px;height:15px;font-size:0;
- filter:brightness(1.7);
+ background:var(--ruri-mark) center/contain no-repeat;
+ transform:none;
+ border:0;
+ border-radius:0;
+ width:15px;
+ height:15px;
+ font-size:0;
+ filter:none;
+}
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-workflow[aria-pressed=false] span {
+ background:none;
+ border:1.5px solid #87aede;
+ width:11px;
+ height:11px;
+ margin-inline:2px;
+ transform:rotate(45deg);
+ transition:border-color .2s ease;
+}
+
+@media(hover:hover) {
+ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-workflow[aria-pressed=false]:hover span {
+  border-color:#dcecff;
+ }
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-workflow span::after {
 display:none
