@@ -78,6 +78,12 @@
   max-width: 800px;
   text-wrap: pretty;
 }
+
+@media (max-width: 900px) {
+  .consulting-desktop-break {
+    display: none;
+  }
+}
     .consulting-main .consulting-heading { font-size:clamp(32px,3.5vw,48px); font-weight:600; letter-spacing:-.045em; line-height:1.15; margin:0; }
     .consulting-heading em { color:var(--lapis); font-style:normal; }
     .consulting-intro p, .consulting-about-copy p { color:var(--muted); font-size:17px; line-height:1.7; margin:0; }
@@ -396,7 +402,7 @@
   <section class="section-wrap consulting-services" id="services" aria-labelledby="services-heading">
     <div class="consulting-intro">
       <h2 class="consulting-heading" id="services-heading">How I can <em>help</em></h2>
-      <p>Whether you're looking for ongoing marketing guidance or help with a specific project, I offer flexible support based on your business needs, priorities and resources.</p>
+      <p>Whether you're looking for ongoing marketing guidance or help with a specific project,<br class="consulting-desktop-break"> I offer flexible support based on your business needs, priorities and resources.</p>
     </div>
     <div class="consulting-grid">
       <article class="consulting-service">
