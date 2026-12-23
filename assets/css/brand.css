@@ -499,8 +499,22 @@ border-color:#87a6ca80
 html[data-ruri=artwork-iii] #ai-system .gtm-cycle .gtm-feedback {
 background:linear-gradient(112deg,#2f487255,#1b2c49c9);border-color:#7696bd50;margin-top:54px;
 }
-html[data-ruri=artwork-iii] #ai-system :is(#branch-path,#execution-branches,#branch-dot) {
-display:none
+html[data-ruri=artwork-iii] #ai-system :is(#branch-path,#execution-branches) {
+ display:inline;
+ stroke:#779bcf;
+ stroke-width:1.15;
+ opacity:.45;
+}
+
+html[data-ruri=artwork-iii] #ai-system #branch-dot {
+ display:inline;
+ fill:#a9cafa;
+}
+
+@media(max-width:760px) {
+ html[data-ruri=artwork-iii] #ai-system :is(#branch-path,#execution-branches,#branch-dot) {
+  display:none;
+ }
 }
 html[data-ruri=artwork-iii] #ai-system :is(#active-path,#execution-base,#signal-base,.gtm-mobile-link.gtm-circuit-base) {
 stroke:#9bbde9;stroke-width:1.8;opacity:.88;
