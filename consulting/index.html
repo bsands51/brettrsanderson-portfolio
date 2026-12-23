@@ -385,9 +385,15 @@
   }
 }
 @keyframes consulting-compass {
-  0%,100% { transform:rotate(0deg); }
-  35% { transform:rotate(-30deg); }
-  68% { transform:rotate(9deg); }
+  0%,100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-90deg);
+  }
+  60%,76% {
+    transform: rotate(-45deg);
+  }
 }
 @keyframes consulting-trace {
   from { stroke-dashoffset:100; }
