@@ -913,7 +913,7 @@ background:linear-gradient(90deg,#f4f6f7 0%,#f4f6f7e8 30%,#f4f6f7a8 70%,#f4f6f78
 }
 
 
-/* Shared CTA signature: directional optical refraction */
+/* Shared CTA signature: continuous internal optical signal */
 html[data-ruri=artwork-iii] .cta-signature {
   gap:3px;
   --cta-optical-cycle:9.5s;
@@ -925,13 +925,13 @@ html[data-ruri=artwork-iii] .cta-signature::before {
       90deg,
       transparent 0%,
       #87aede 30%,
-      #e7f5ff 72%,
-      #527ab8 90%,
+      #527ab8 65%,
+      #a9cafa 85%,
       transparent 100%
     ) no-repeat,
     linear-gradient(90deg,transparent,#527ab8);
-  background-size:18px 100%,100% 100%;
-  background-position:-20px center,center;
+  background-size:13px 100%,100% 100%;
+  background-position:-13px center,center;
   animation:cta-optical-trail var(--cta-optical-cycle) linear infinite;
 }
 
@@ -945,53 +945,43 @@ html[data-ruri=artwork-iii] .cta-signature .optical-mark::after {
   display:block;
   position:absolute;
   inset:0;
+  border:0;
+  border-radius:0;
   pointer-events:none;
-  clip-path:polygon(50% 4%,96% 50%,50% 96%,4% 50%);
-  background:linear-gradient(
-    115deg,
-    transparent 34%,
-    rgba(135,174,222,.12) 41%,
-    rgba(190,221,255,.55) 47%,
-    rgba(247,252,255,.95) 50%,
-    rgba(190,221,255,.48) 54%,
-    transparent 64%
+  clip-path:polygon(
+    50% 22%,
+    78% 50%,
+    50% 78%,
+    22% 50%
   );
-  background-size:240% 100%;
-  background-position:100% center;
-  opacity:0;
-  animation:cta-facet-refraction var(--cta-optical-cycle) linear infinite;
+  background:linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(135,174,222,.15) 25%,
+    rgba(169,202,250,.55) 60%,
+    rgba(193,224,255,.80) 80%,
+    transparent 100%
+  ) no-repeat;
+  background-size:13px 100%;
+  background-position:-58px center;
+  animation:cta-inner-refraction var(--cta-optical-cycle) linear infinite;
 }
 
 @keyframes cta-optical-trail {
   0%,8% {
-    background-position:-20px center,center;
+    background-position:-13px center,center;
   }
-  18% {
-    background-position:42px center,center;
-  }
-  19%,100% {
-    background-position:60px center,center;
+  32%,100% {
+    background-position:72px center,center;
   }
 }
 
-@keyframes cta-facet-refraction {
-  0%,16% {
-    background-position:100% center;
-    opacity:0;
+@keyframes cta-inner-refraction {
+  0%,8% {
+    background-position:-58px center;
   }
-  18% {
-    opacity:.85;
-  }
-  23% {
-    opacity:1;
-  }
-  28% {
-    background-position:0% center;
-    opacity:.65;
-  }
-  31%,100% {
-    background-position:0% center;
-    opacity:0;
+  32%,100% {
+    background-position:27px center;
   }
 }
 
@@ -1104,13 +1094,7 @@ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .ruri-portrait-glint 
 display:none
 }
 }
-html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .cta-signature::before {
-animation:ruri-contact-trail var(--ruri-cadence) ease-in-out infinite;
-}
-@keyframes ruri-contact-trail {
-0%{background-position:-20px center,center}
- 22%,100%{background-position:48px center,center}
-}
+
 html.ruri-cadence-ready[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .cta-signature:not(.ruri-in-view)::before,
 html.ruri-cadence-ready[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .cta-signature:not(.ruri-in-view) .optical-mark::after {
 animation:none
