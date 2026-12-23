@@ -3,7 +3,7 @@
 if (!document.querySelector('#ai-system .gtm-system')) return;
 
 const opticalDiamond=true;
-const examples=[{title:'Turn competitive intelligence into actionable insight.',copy:'Evaluate market trends, buyer needs and competitive evidence against the product’s approved positioning so sellers and product teams can make better-informed decisions.',asset:'Competitive battlecard',items:['Competitive landscape and buyer alternatives','Differentiation and comparison criteria','Evidence gaps and claims requiring validation']},{title:'Equip sellers with a consistent story.',copy:'Translate the approved product narrative into practical resources that help commercial teams explain value, qualify opportunities and respond to buyer questions.',asset:'Sales enablement brief',items:['Buyer challenges and qualification questions','Product value proposition and differentiators','Objection handling and supporting proof points']},{title:'Turn strategic insight into compelling thought leadership.',copy:'Use audience intelligence, market research and approved positioning to develop original perspectives that educate buyers, build credibility and reinforce the brand’s point of view.',asset:'Thought leadership ebook',items:['Audience-relevant thesis and editorial narrative','Research-backed insights and practical takeaways','Brand-aligned messaging and validated supporting evidence']},{title:'Turn launch strategy into coordinated execution.',copy:'Use common objectives and context to organize readiness across product, marketing and commercial teams.',asset:'Launch readiness plan',items:['Audience, positioning and launch priorities','Deliverables, dependencies and responsible teams','Readiness criteria and feedback checkpoints']}];const buttons=[...document.querySelectorAll('.gtm-workflow')];function select(i){const x=examples[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));document.querySelector('#out-title').textContent=x.title;document.querySelector('#out-copy').textContent=x.copy;document.querySelector('#asset-title').textContent=x.asset;const list=document.querySelector('#asset-list');list.replaceChildren(...x.items.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));drawBranches(i)}buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));function drawBranches(i=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')){const svg=document.querySelector('.gtm-branch'),r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const ctx=document.querySelector('.gtm-context').getBoundingClientRect(),y=ctx.top+ctx.height/2-r.top,ys=buttons.map(b=>{const t=b.getBoundingClientRect();return t.top+t.height/2-r.top}),x=(buttons[0].getBoundingClientRect().left-r.left)*.5;svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);if(opticalDiamond){const end=document.querySelector('.gtm-workflows').getBoundingClientRect().left-r.left;document.querySelector('#branch-path').setAttribute('d','');document.querySelector('#active-path').setAttribute('d',`M0 ${y}H${Math.max(1,end-3)}`);document.querySelector('#active-path').setAttribute('marker-end','url(#return-arrow)');return;}document.querySelector('#branch-path').setAttribute('d',`M0 ${y}H${x}M${x} ${Math.min(y,...ys)}V${Math.max(y,...ys)}${ys.map(v=>`M${x} ${v}H${buttons[0].getBoundingClientRect().left-r.left}`).join('')}`);document.querySelector('#active-path').setAttribute('d',`M0 ${y}H${x}V${ys[Math.max(i,0)]}H${buttons[0].getBoundingClientRect().left-r.left}`);const dot=document.querySelector('#branch-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',y)};new ResizeObserver(()=>drawBranches()).observe(document.querySelector('.gtm-architecture'));drawBranches();
+const examples=[{title:'Turn competitive intelligence into actionable insight.',copy:'Evaluate market trends, buyer needs and competitive evidence against the product’s approved positioning so sellers and product teams can make better-informed decisions.',asset:'Competitive battlecard',items:['Competitive landscape and buyer alternatives','Differentiation and comparison criteria','Evidence gaps and claims requiring validation']},{title:'Equip sellers with a consistent story.',copy:'Translate the approved product narrative into practical resources that help commercial teams explain value, qualify opportunities and respond to buyer questions.',asset:'Sales enablement brief',items:['Buyer challenges and qualification questions','Product value proposition and differentiators','Objection handling and supporting proof points']},{title:'Turn strategic insight into compelling thought leadership.',copy:'Use audience intelligence, market research and approved positioning to develop original perspectives that educate buyers, build credibility and reinforce the brand’s point of view.',asset:'Thought leadership ebook',items:['Audience-relevant thesis and editorial narrative','Research-backed insights and practical takeaways','Brand-aligned messaging and validated supporting evidence']},{title:'Turn launch strategy into coordinated execution.',copy:'Use common objectives and context to organize readiness across product, marketing and commercial teams.',asset:'Launch readiness plan',items:['Audience, positioning and launch priorities','Deliverables, dependencies and responsible teams','Readiness criteria and feedback checkpoints']}];const buttons=[...document.querySelectorAll('.gtm-workflow')];function select(i){const x=examples[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));document.querySelector('#out-title').textContent=x.title;document.querySelector('#out-copy').textContent=x.copy;document.querySelector('#asset-title').textContent=x.asset;const list=document.querySelector('#asset-list');list.replaceChildren(...x.items.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));drawBranches(i)}buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));function drawBranches(i=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')){const svg=document.querySelector('.gtm-branch'),r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const ctx=document.querySelector('.gtm-context').getBoundingClientRect(),y=ctx.top+ctx.height/2-r.top,ys=buttons.map(b=>{const t=b.getBoundingClientRect();return t.top+t.height/2-r.top}),x=(buttons[0].getBoundingClientRect().left-r.left)*.5;svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);if(opticalDiamond && matchMedia('(max-width: 760px)').matches){document.querySelector('#branch-path').setAttribute('d','');document.querySelector('#active-path').setAttribute('d','');return;}document.querySelector('#branch-path').setAttribute('d',`M0 ${y}H${x}M${x} ${Math.min(y,...ys)}V${Math.max(y,...ys)}${ys.map(v=>`M${x} ${v}H${buttons[0].getBoundingClientRect().left-r.left}`).join('')}`);document.querySelector('#active-path').setAttribute('d',`M0 ${y}H${x}V${ys[Math.max(i,0)]}H${buttons[0].getBoundingClientRect().left-r.left}`);const dot=document.querySelector('#branch-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',y)};new ResizeObserver(()=>drawBranches()).observe(document.querySelector('.gtm-architecture'));drawBranches();
 
 const feedbackExamples=[
 ['Buyer objections, win/loss insights and changes in the competitive landscape.','Human review informs updated differentiation, evidence and research priorities in the shared foundation.'],
@@ -57,25 +57,29 @@ function drawReturn(){
  })();
  circuit.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);
  drawMobileLinks(r);
- if(opticalDiamond){
-   // A single shared route connects the planes. Individual workflow choices
-   // change the content within the plane, not the external circuit geometry.
+
+  
+  if(opticalDiamond && isNarrow){
+   // Preserve the simplified vertical routing on mobile.
    const w=cycle.querySelector('.gtm-workflows').getBoundingClientRect();
    const out=cycle.querySelector('.gtm-result').getBoundingClientRect();
    const wx=w.left+w.width/2-r.left;
-   const ox=isNarrow?out.left+out.width/2-r.left:ax;
+   const ox=out.left+out.width/2-r.left;
    const start=w.bottom-r.top;
-   const end=(isNarrow?out.top:a.top)-r.top-3;
+   const end=out.top-r.top-3;
    const elbow=(start+end)/2;
    const execution=Math.abs(wx-ox)<2?`M${wx} ${start}V${end}`:`M${wx} ${start}V${elbow}H${ox}V${end}`;
-      const loop=`M${fx} ${fy}H${gutter}V${dy}H${dx-3}`;
-    const signal=sig;
+   const loop=`M${fx} ${fy}H${gutter}V${dy}H${dx-3}`;
+   const signal=sig;
    document.getElementById('execution-branches').setAttribute('d','');
    for(const [ids,path] of [[['return-base','return-motion'],loop],[['signal-base','signal-motion'],signal],[['execution-base','execution-motion'],execution]]){
       for(const id of ids)document.getElementById(id).setAttribute('d',path);
    }
    return;
  }
+
+
+  
  for(const id of ['return-base','return-motion'])document.getElementById(id).setAttribute('d',ret);
  for(const id of ['signal-base','signal-motion'])document.getElementById(id).setAttribute('d',sig);
  // The workflow exits converge on a shared execution route, with the selected branch emphasized.
