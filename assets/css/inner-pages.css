@@ -112,14 +112,17 @@ html[data-ruri=artwork-iii] .consulting-service-icon {
   box-shadow:inset 1px 1px #fff,inset -1px -1px #8eacd05c,0 3px 10px #27497716;
 }
 @media(hover:hover) and (pointer:fine) {
+  
+   
   html[data-ruri=artwork-iii] .consulting-service::before {
-    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:var(--ruri-art) 86% 5%/auto 175% no-repeat;
-    mask-image:radial-gradient(ellipse 88% 80% at var(--card-light-x,75%) var(--card-light-y,10%),#000 0%,#000b 26%,transparent 83%);
-    opacity:0;transition:opacity .26s ease;
+    content:none;
+    display:none;
   }
-  html[data-ruri=artwork-iii] .consulting-service:hover::before {opacity:.19}
-  html[data-ruri=artwork-iii] .consulting-service:hover {border-color:#87aede}
+  html[data-ruri=artwork-iii] .consulting-service:hover {
+    background:#E2ECF8;
+    border-color:#87aede;
+  }
+   
   html[data-ruri=artwork-iii] .consulting-service:hover .consulting-service-icon {
     background:linear-gradient(145deg,#fbfdff,#e4eef9 48%,#cedff3);
     border-color:#81a5d1;
