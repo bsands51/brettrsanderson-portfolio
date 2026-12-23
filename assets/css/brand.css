@@ -386,8 +386,12 @@ stroke:#526e96
 html[data-ruri=artwork-iii] #ai-system #branch-dot {
 fill:#a9cafa
 }
-html[data-ruri=artwork-iii] #ai-system :is(.gtm-arrow,#return-arrow) path {
-stroke:#92b6e7
+html[data-ruri=artwork-iii] #ai-system .gtm-arrow path:not(.gtm-path-motion) {
+ stroke:#9bbde9;
+}
+
+html[data-ruri=artwork-iii] #ai-system #return-arrow path {
+ stroke:#92b6e7;
 }
 html[data-ruri=artwork-iii] #ai-system .gtm-system :is(.gtm-circuit-motion,.gtm-path-motion) {
 animation:none!important;stroke:#e7f6ff;stroke-width:3;stroke-linecap:round;opacity:0;
