@@ -2528,13 +2528,20 @@ font: 700 18px/1.4 var(--sans);
 
   .signal-track {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    align-items: stretch;
     padding: 8px 18px;
     font-size: 11px;
     letter-spacing: .4px;
   }
 
   .signal-track span {
-    padding: 14px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 8px;
+    text-align: center;
     border-bottom: 1px solid var(--line);
   }
 
