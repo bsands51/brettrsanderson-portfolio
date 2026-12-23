@@ -1121,3 +1121,40 @@ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .cta-signature::befor
 animation:none
 }
 }
+/* Mobile Approach layout refinement */
+@media (max-width: 680px) {
+  html[data-ruri=artwork-iii] #approach {
+    padding-top: 48px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  html[data-ruri=artwork-iii] #approach > .section-intro {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  html[data-ruri=artwork-iii] #approach > .section-intro h2 {
+    text-wrap: balance;
+  }
+
+  html[data-ruri=artwork-iii] #approach > .section-intro h2 em {
+    color: var(--lapis);
+    background: var(--gradient-heading);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  html[data-ruri=artwork-iii] #approach > .approach-method {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  html[data-ruri=artwork-iii] #approach .approach-grid {
+    margin: 0;
+  }
+}
