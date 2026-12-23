@@ -301,11 +301,6 @@ if (copyEmailButton) {
   };
 
  
-    // Deliberate mouse movement, never synthetic touch hover.
-  let hoveredCard = null;
-  let lastX = null;
-  let lastY = null;
-
   // Direct icon rollover, independent of card surface hover.
   let hoveredIcon = null;
   let lastX = null;
