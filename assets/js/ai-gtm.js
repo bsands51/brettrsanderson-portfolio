@@ -3,7 +3,48 @@
 if (!document.querySelector('#ai-system .gtm-system')) return;
 
 const opticalDiamond=true;
-const examples=[{title:'Turn competitive intelligence into actionable insight.',copy:'Evaluate market trends, buyer needs and competitive evidence against the product’s approved positioning so sellers and product teams can make better-informed decisions.',asset:'Competitive battlecard',items:['Competitive landscape and buyer alternatives','Differentiation and comparison criteria','Evidence gaps and claims requiring validation']},{title:'Equip sellers with a consistent story.',copy:'Translate the approved product narrative into practical resources that help commercial teams explain value, qualify opportunities and respond to buyer questions.',asset:'Sales enablement brief',items:['Buyer challenges and qualification questions','Product value proposition and differentiators','Objection handling and supporting proof points']},{title:'Turn strategic insight into compelling thought leadership.',copy:'Use audience intelligence, market research and approved positioning to develop original perspectives that educate buyers, build credibility and reinforce the brand’s point of view.',asset:'Thought leadership ebook',items:['Audience-relevant thesis and editorial narrative','Research-backed insights and practical takeaways','Brand-aligned messaging and validated supporting evidence']},{title:'Turn launch strategy into coordinated execution.',copy:'Use common objectives and context to organize readiness across product, marketing and commercial teams.',asset:'Launch readiness plan',items:['Audience, positioning and launch priorities','Deliverables, dependencies and responsible teams','Readiness criteria and feedback checkpoints']}];const buttons=[...document.querySelectorAll('.gtm-workflow')];function select(i){const x=examples[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));document.querySelector('#out-title').textContent=x.title;document.querySelector('#out-copy').textContent=x.copy;document.querySelector('#asset-title').textContent=x.asset;const list=document.querySelector('#asset-list');list.replaceChildren(...x.items.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));drawBranches(i)}buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));function drawBranches(i=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')){const svg=document.querySelector('.gtm-branch'),r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const ctx=document.querySelector('.gtm-context').getBoundingClientRect(),y=ctx.top+ctx.height/2-r.top,ys=buttons.map(b=>{const t=b.getBoundingClientRect();return t.top+t.height/2-r.top}),x=(buttons[0].getBoundingClientRect().left-r.left)*.5;svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);if(opticalDiamond && matchMedia('(max-width: 760px)').matches){document.querySelector('#branch-path').setAttribute('d','');document.querySelector('#active-path').setAttribute('d','');return;}document.querySelector('#branch-path').setAttribute('d',`M0 ${y}H${x}M${x} ${Math.min(y,...ys)}V${Math.max(y,...ys)}${ys.map(v=>`M${x} ${v}H${buttons[0].getBoundingClientRect().left-r.left}`).join('')}`);document.querySelector('#active-path').setAttribute('d',`M0 ${y}H${x}V${ys[Math.max(i,0)]}H${buttons[0].getBoundingClientRect().left-r.left}`);const dot=document.querySelector('#branch-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',y)};new ResizeObserver(()=>drawBranches()).observe(document.querySelector('.gtm-architecture'));drawBranches();
+
+function roundedRoute(points, radius=6) {
+  const clean=points.filter((p,i)=>i===0 ||
+    p[0]!==points[i-1][0] || p[1]!==points[i-1][1]);
+
+  let path=`M${clean[0][0]} ${clean[0][1]}`;
+
+  for(let i=1;i<clean.length-1;i++){
+    const [ax,ay]=clean[i-1];
+    const [bx,by]=clean[i];
+    const [cx,cy]=clean[i+1];
+
+    const incoming=Math.hypot(bx-ax,by-ay);
+    const outgoing=Math.hypot(cx-bx,cy-by);
+    const bend=Math.min(radius,incoming/2,outgoing/2);
+
+    const beforeX=bx+(ax-bx)*bend/incoming;
+    const beforeY=by+(ay-by)*bend/incoming;
+    const afterX=bx+(cx-bx)*bend/outgoing;
+    const afterY=by+(cy-by)*bend/outgoing;
+
+    path+=`L${beforeX} ${beforeY}Q${bx} ${by} ${afterX} ${afterY}`;
+  }
+
+  const last=clean[clean.length-1];
+  return path+`L${last[0]} ${last[1]}`;
+}
+const examples=[{title:'Turn competitive intelligence into actionable insight.',copy:'Evaluate market trends, buyer needs and competitive evidence against the product’s approved positioning so sellers and product teams can make better-informed decisions.',asset:'Competitive battlecard',items:['Competitive landscape and buyer alternatives','Differentiation and comparison criteria','Evidence gaps and claims requiring validation']},{title:'Equip sellers with a consistent story.',copy:'Translate the approved product narrative into practical resources that help commercial teams explain value, qualify opportunities and respond to buyer questions.',asset:'Sales enablement brief',items:['Buyer challenges and qualification questions','Product value proposition and differentiators','Objection handling and supporting proof points']},{title:'Turn strategic insight into compelling thought leadership.',copy:'Use audience intelligence, market research and approved positioning to develop original perspectives that educate buyers, build credibility and reinforce the brand’s point of view.',asset:'Thought leadership ebook',items:['Audience-relevant thesis and editorial narrative','Research-backed insights and practical takeaways','Brand-aligned messaging and validated supporting evidence']},{title:'Turn launch strategy into coordinated execution.',copy:'Use common objectives and context to organize readiness across product, marketing and commercial teams.',asset:'Launch readiness plan',items:['Audience, positioning and launch priorities','Deliverables, dependencies and responsible teams','Readiness criteria and feedback checkpoints']}];const buttons=[...document.querySelectorAll('.gtm-workflow')];function select(i){const x=examples[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));document.querySelector('#out-title').textContent=x.title;document.querySelector('#out-copy').textContent=x.copy;document.querySelector('#asset-title').textContent=x.asset;const list=document.querySelector('#asset-list');list.replaceChildren(...x.items.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));drawBranches(i)}buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));function drawBranches(i=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')){const svg=document.querySelector('.gtm-branch'),r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const ctx=document.querySelector('.gtm-context').getBoundingClientRect(),y=ctx.top+ctx.height/2-r.top,ys=buttons.map(b=>{const t=b.getBoundingClientRect();return t.top+t.height/2-r.top}),x=(buttons[0].getBoundingClientRect().left-r.left)*.5;svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);if(opticalDiamond && matchMedia('(max-width: 760px)').matches){document.querySelector('#branch-path').setAttribute('d','');document.querySelector('#active-path').setAttribute('d','');return;}const branchEnd=buttons[0].getBoundingClientRect().left-r.left;
+const branchRoute=v=>roundedRoute([
+  [0,y],
+  [x,y],
+  [x,v],
+  [branchEnd,v]
+],6);
+
+document.querySelector('#branch-path').setAttribute('d',
+  ys.map(branchRoute).join('')
+);
+
+document.querySelector('#active-path').setAttribute('d',
+  branchRoute(ys[Math.max(i,0)])
+);const dot=document.querySelector('#branch-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',y)};new ResizeObserver(()=>drawBranches()).observe(document.querySelector('.gtm-architecture'));drawBranches();
 
 const feedbackExamples=[
 ['Buyer objections, win/loss insights and changes in the competitive landscape.','Human review informs updated differentiation, evidence and research priorities in the shared foundation.'],
@@ -93,9 +134,19 @@ function drawReturn(){
  const endX=mobile?result.left+result.width/2-r.left:ax;
  const endY=(mobile?result.top:a.top)-r.top-2;
  const turnY=result.top-r.top-22;
- const common=`H${trunk}V${turnY}H${endX}V${endY}`;
- document.getElementById('execution-branches').setAttribute('d',boxes.map((b,i)=>`M${xs[i]} ${ys[i]}H${trunk}`).join('')+`M${trunk} ${Math.min(...ys)}V${turnY}H${endX}V${endY}`);
- let active=`M${xs[selected]} ${ys[selected]}${common}`;
+const executionRoute=i=>roundedRoute([
+  [xs[i],ys[i]],
+  [trunk,ys[i]],
+  [trunk,turnY],
+  [endX,turnY],
+  [endX,endY]
+],6);
+
+document.getElementById('execution-branches').setAttribute('d',
+  boxes.map((b,i)=>executionRoute(i)).join('')
+);
+
+let active=executionRoute(selected);
  if(mobile){
    const left=Math.min(...boxes.map(b=>b.left-r.left)), right=Math.max(...xs);
    const rails=[left-7,right+7];
