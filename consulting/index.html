@@ -49,10 +49,17 @@
     .consulting-main h1, .consulting-main h2, .consulting-main h3 { font-family:var(--display); }
     .consulting-main a:focus-visible { outline:2px solid var(--focus); outline-offset:5px; }
     .consulting-hero { background:var(--gradient-about); color:var(--white); overflow:hidden; }
-    .consulting-hero-inner { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr); gap:52px; align-items:center; padding-block:76px 80px; }
+    .consulting-hero-inner { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,.85fr); gap:52px; align-items:center; padding-block:60px; }
 
     .consulting-hero h1 { font-size:clamp(40px,5vw,68px); font-weight:600; line-height:1.08; letter-spacing:-.05em; margin:0; max-width:800px; text-wrap:balance; }
     .consulting-hero h1 em { color:var(--accent-light); font-style:normal; }
+
+@media (min-width: 901px) {
+  .consulting-hero h1 em {
+    display: inline-block;
+    white-space: nowrap;
+  }
+}
     .consulting-lead { font-size:clamp(17px,1.65vw,20px); color:var(--dark-muted); line-height:1.65; max-width:610px; margin:24px 0 0; }
     .consulting-hero-actions { display:flex; flex-wrap:wrap; gap:16px 26px; align-items:center; }
     .consulting-hero-actions .button { border-radius:5px; background:var(--glacier); color:var(--midnight); gap:22px; }
