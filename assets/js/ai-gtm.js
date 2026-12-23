@@ -170,7 +170,23 @@ let active=executionRoute(selected);
 }
 function addMotion(svg, path){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','gtm-path-motion');p.setAttribute('d',path.getAttribute('d'));svg.append(p);return p;}
 const branchMotion=addMotion(document.querySelector('.gtm-branch'),document.querySelector('#active-path'));
-const arrowMotion=addMotion(document.querySelector('.gtm-arrow'),document.querySelector('.gtm-arrow path'));arrowMotion.setAttribute('d','M0 14H36');
+const arrowSvg=document.querySelector('.gtm-arrow');
+const arrowPath=arrowSvg.querySelector('path');
+const arrowMotion=addMotion(arrowSvg,arrowPath);
+
+function drawForwardArrow(){
+  const width=arrowSvg.getBoundingClientRect().width;
+  if(!width)return;
+
+  arrowSvg.setAttribute('viewBox',`0 0 ${width} 28`);
+
+  const path=`M0 14H${width-6}`;
+  arrowPath.setAttribute('d',path);
+  arrowMotion.setAttribute('d',path);
+}
+
+new ResizeObserver(drawForwardArrow).observe(arrowSvg);
+drawForwardArrow();
 const syncMotion=()=>branchMotion.setAttribute('d',document.querySelector('#active-path').getAttribute('d'));
 new MutationObserver(syncMotion).observe(document.querySelector('#active-path'),{attributes:true,attributeFilter:['d']});
 new ResizeObserver(drawReturn).observe(cycle);new ResizeObserver(drawReturn).observe(document.querySelector('.gtm-deliverable'));
