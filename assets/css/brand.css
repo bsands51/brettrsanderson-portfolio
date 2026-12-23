@@ -911,27 +911,103 @@ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .about-band .about-po
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #contact .contact-card::before {
 background:linear-gradient(90deg,#f4f6f7 0%,#f4f6f7e8 30%,#f4f6f7a8 70%,#f4f6f78c 100%),var(--ruri-art) right top/160% auto no-repeat;
 }
-html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .cta-signature {
-gap:3px;
+
+
+/* Shared CTA signature: directional optical refraction */
+html[data-ruri=artwork-iii] .cta-signature {
+  gap:3px;
+  --cta-optical-cycle:9.5s;
 }
-html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .cta-signature .optical-mark {
-animation:none;position:relative;
+
+html[data-ruri=artwork-iii] .cta-signature::before {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      #87aede 30%,
+      #e7f5ff 72%,
+      #527ab8 90%,
+      transparent 100%
+    ) no-repeat,
+    linear-gradient(90deg,transparent,#527ab8);
+  background-size:18px 100%,100% 100%;
+  background-position:-20px center,center;
+  animation:cta-optical-trail var(--cta-optical-cycle) linear infinite;
 }
-html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .cta-signature .optical-mark::after {
-content:'';display:block;position:absolute;inset:0;pointer-events:none;
- clip-path:polygon(50% 4%,96% 50%,50% 96%,4% 50%);
- background:radial-gradient(ellipse 28% 44% at var(--ruri-spark-x,20%) 52%,#e7f7ffc9 0%,#b6d8ff4a 42%,transparent 78%);
- opacity:0;animation:ruri-diamond-flicker var(--ruri-cadence) ease-in-out infinite;
+
+html[data-ruri=artwork-iii] .cta-signature .optical-mark {
+  animation:none;
+  position:relative;
 }
-@property --ruri-spark-x {
-syntax:'<percentage>';inherits:false;initial-value:15%
+
+html[data-ruri=artwork-iii] .cta-signature .optical-mark::after {
+  content:'';
+  display:block;
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  clip-path:polygon(50% 4%,96% 50%,50% 96%,4% 50%);
+  background:linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(135,174,222,.12) 41%,
+    rgba(190,221,255,.55) 47%,
+    rgba(247,252,255,.95) 50%,
+    rgba(190,221,255,.48) 54%,
+    transparent 64%
+  );
+  background-size:240% 100%;
+  background-position:100% center;
+  opacity:0;
+  animation:cta-facet-refraction var(--cta-optical-cycle) linear infinite;
 }
-@keyframes ruri-diamond-flicker {
-0%,19%{opacity:0;--ruri-spark-x:15%}
- 22%{opacity:.82;--ruri-spark-x:30%}
- 29%{opacity:.54;--ruri-spark-x:60%}
- 36.842105%,100%{opacity:0;--ruri-spark-x:86%}
+
+@keyframes cta-optical-trail {
+  0%,8% {
+    background-position:-20px center,center;
+  }
+  18% {
+    background-position:42px center,center;
+  }
+  19%,100% {
+    background-position:60px center,center;
+  }
 }
+
+@keyframes cta-facet-refraction {
+  0%,16% {
+    background-position:100% center;
+    opacity:0;
+  }
+  18% {
+    opacity:.85;
+  }
+  23% {
+    opacity:1;
+  }
+  28% {
+    background-position:0% center;
+    opacity:.65;
+  }
+  31%,100% {
+    background-position:0% center;
+    opacity:0;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html[data-ruri=artwork-iii] .cta-signature::before {
+    animation:none;
+    background:linear-gradient(90deg,transparent,#527ab8);
+  }
+
+  html[data-ruri=artwork-iii] .cta-signature .optical-mark::after {
+    animation:none;
+    opacity:0;
+  }
+}
+
+
 @media(max-width:680px) {
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #contact .contact-card::before {
 background:linear-gradient(180deg,#f4f6f7 0%,#f4f6f7dd 50%,#f4f6f7a0 100%),var(--ruri-art) right top/auto 170% no-repeat;
