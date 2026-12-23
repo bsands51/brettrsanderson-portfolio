@@ -1560,7 +1560,7 @@ body { font-size: 18px; line-height: 1.65; }
 #approach .card-icon svg > * { transform-box:view-box; transform-origin:24px 24px; transition:transform 380ms cubic-bezier(.2,.75,.25,1); }
 @media (hover:hover) {
   #approach .approach-grid .approach-card:hover { border-color:var(--accent); background:rgba(135,174,222,.09); }
-  #approach .approach-card:hover .card-icon { background:#d3e0f2; }
+  #approach .approach-card .card-icon:hover { background:#d3e0f2; }
 }
 @media(max-width:680px) {
   #approach .approach-grid { gap:12px; }
@@ -1983,6 +1983,65 @@ font: 700 18px/1.4 var(--sans);
     transform: scale(1.8);
   }
 }
+/* Approach: scroll and direct rollover animation bindings */
+@media (prefers-reduced-motion: no-preference) {
+  #approach .approach-card.scroll-active .search-lens {
+    animation: search-zoom 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .search-plus {
+    animation: search-plus 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .search-detail {
+    animation: search-reveal 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .search-focus {
+    animation: search-focus 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .diff-center {
+    animation: diff-vanish 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .diff-diamond {
+    animation: diff-distinct 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .diff-peers {
+    animation: diff-recede 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .diff-halo {
+    animation: diff-pulse 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .power-symbol {
+    animation: power-press 850ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .power-pulse {
+    animation: power-pulse 1000ms ease-out both;
+  }
+
+  #approach .approach-card.scroll-active .measure-original {
+    animation: measure-original 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .measure-growth {
+    animation: measure-draw 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .measure-arrow {
+    animation: measure-arrow 1100ms ease-in-out both;
+  }
+
+  #approach .approach-card.scroll-active .measure-endpoint {
+    animation: measure-pulse 1100ms ease-out both;
+  }
+}
+
 /* Contact: signature closing panel */
 #contact .contact-card {
   position: relative;
