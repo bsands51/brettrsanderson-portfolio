@@ -226,10 +226,10 @@ if (copyEmailButton) {
     };
   };
 
-  const eligible = item => {
+    const eligible = item => {
     const { visible, position } = geometry(item);
-    return visible && position >= 0.08 &&
-      position <= 0.78;
+    return visible && position >= 0.12 &&
+      position <= (columns === 1 ? 0.60 : 0.68);
   };
 
   const cancelPending = item => {
@@ -300,42 +300,30 @@ if (copyEmailButton) {
     requestAnimationFrame(checkVisibility);
   };
 
-  // Icon-only rollover. The initial scroll animation always takes priority.
-  let hoveredIcon = null;
+ 
+    // Deliberate mouse movement, never synthetic touch hover.
+  let hoveredCard = null;
   let lastX = null;
   let lastY = null;
 
   document.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || !hover.matches) return;
     if (event.clientX === lastX && event.clientY === lastY) return;
-
     lastX = event.clientX;
     lastY = event.clientY;
 
-    const icon = event.target.closest?.(
-      '.card-icon, .consulting-service-icon'
-    );
+    const card = event.target.closest?.(cardSelector);
+    if (card === hoveredCard) return;
+    hoveredCard = card;
+    const item = items.find(item => item.card === card);
 
-    if (icon === hoveredIcon) return;
-    hoveredIcon = icon;
-
-    const item = items.find(item => item.icon === icon);
-
-    if (
-      !item ||
-      !item.played ||
-      item.pending !== null ||
-      item.finish !== null ||
-      !geometry(item).visible ||
-      document.hidden
-    ) return;
-
-    play(item);
+    if (!item || item.pending !== null || !geometry(item).visible) return;
+    if (play(item)) item.played = true;
   }, { passive: true });
 
-  items.forEach(({ icon }) => {
-    icon.addEventListener('pointerleave', () => {
-      if (hoveredIcon === icon) hoveredIcon = null;
+  items.forEach(({ card }) => {
+    card.addEventListener('pointerleave', () => {
+      if (hoveredCard === card) hoveredCard = null;
     });
   });
 
