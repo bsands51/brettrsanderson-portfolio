@@ -129,9 +129,11 @@ radial-gradient(
     border-color:#c1d1e3;
   }
    
-  html[data-ruri=artwork-iii] .consulting-service:hover .consulting-service-icon {
+  html[data-ruri=artwork-iii] .consulting-service .consulting-service-icon:hover {
     background:linear-gradient(145deg,#fbfdff,#e4eef9 48%,#cedff3);
+    color:#24488b;
     border-color:#81a5d1;
+    box-shadow:inset 1px 1px #fff,inset -1px -1px #7c9fc45c,0 4px 12px #628fc940;
   }
 }
 html[data-ruri=artwork-iii] .consulting-about {
