@@ -2530,9 +2530,10 @@ font: 700 18px/1.4 var(--sans);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 1fr;
     align-items: stretch;
-    padding: 8px 18px;
+    padding: 0 19px;
     font-size: 11px;
     letter-spacing: .4px;
+  }
   /* Mobile */
 
 @media (max-width: 680px) {
@@ -2550,8 +2551,7 @@ font: 700 18px/1.4 var(--sans);
     align-items: center;
     justify-content: center;
     min-height: 46px;
-    padding: 10px 6px;
-    line-height: 1.4;
+    padding: 10px 8px;
     text-align: center;
     border-bottom: 1px solid var(--line);
   }
