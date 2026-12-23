@@ -332,9 +332,29 @@ if (copyEmailButton) {
     play(item);
   }, { passive: true });
 
-  items.forEach(({ icon }) => {
+  items.forEach(item => {
+    const { icon } = item;
+
     icon.addEventListener('pointerleave', () => {
       if (hoveredIcon === icon) hoveredIcon = null;
+    });
+
+    // Direct touch tap replays the icon animation.
+    icon.addEventListener('click', event => {
+      if (
+        event.pointerType !== 'touch' &&
+        (hover.matches || event.pointerType === 'mouse')
+      ) return;
+
+      if (
+        reducedMotion.matches ||
+        item.finish !== null ||
+        document.hidden
+      ) return;
+
+      cancelPending(item);
+
+      if (play(item)) item.played = true;
     });
   });
 
