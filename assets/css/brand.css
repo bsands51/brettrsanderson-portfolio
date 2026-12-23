@@ -1123,7 +1123,8 @@ animation:none
 }
 /* Mobile Approach layout refinement */
 @media (max-width: 680px) {
-  html[data-ruri=artwork-iii] #approach {
+  html[data-ruri=artwork-iii] #approach.approach {
+    display: grid;
     padding-top: 48px;
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
