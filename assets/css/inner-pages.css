@@ -121,7 +121,7 @@ html[data-ruri=artwork-iii] .consulting-service-icon {
    html[data-ruri=artwork-iii] .consulting-service:hover {
     background:
 radial-gradient(
-  ellipse 65% 65% at var(--card-light-x,50%) var(--card-light-y,50%),
+  circle 180px at var(--card-light-x,50%) var(--card-light-y,50%),
   rgba(135,174,222,.20) 0%,
   transparent 100%
 ),
