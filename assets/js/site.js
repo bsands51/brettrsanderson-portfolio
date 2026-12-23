@@ -228,8 +228,8 @@ if (copyEmailButton) {
 
   const eligible = item => {
     const { visible, position } = geometry(item);
-    return visible && position >= 0.12 &&
-      position <= (columns === 1 ? 0.60 : 0.68);
+    return visible && position >= 0.08 &&
+      position <= 0.78;
   };
 
   const cancelPending = item => {
