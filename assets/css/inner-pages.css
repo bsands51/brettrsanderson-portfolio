@@ -118,9 +118,15 @@ html[data-ruri=artwork-iii] .consulting-service-icon {
     content:none;
     display:none;
   }
-  html[data-ruri=artwork-iii] .consulting-service:hover {
-    background:#E2ECF8;
-    border-color:#87aede;
+   html[data-ruri=artwork-iii] .consulting-service:hover {
+    background:
+radial-gradient(
+  ellipse 65% 65% at var(--card-light-x,50%) var(--card-light-y,50%),
+  rgba(135,174,222,.20) 0%,
+  transparent 100%
+),
+      var(--ruri-pane);
+    border-color:#c1d1e3;
   }
    
   html[data-ruri=artwork-iii] .consulting-service:hover .consulting-service-icon {
