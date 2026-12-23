@@ -86,7 +86,12 @@ function drawMobileLinks(r) {
 function drawReturn(){
  const r=cycle.getBoundingClientRect(), d=document.querySelector('.gtm-direction').getBoundingClientRect(), f=document.querySelector('.gtm-feedback').getBoundingClientRect(), a=document.querySelector('.gtm-deliverable').getBoundingClientRect();
  const dx=d.left-r.left, fy=f.top+f.height/2-r.top, dy=d.top+d.height/2-r.top, gutter=Math.max(5,dx*.32), fx=f.left-r.left;
- const ret=`M${fx} ${fy}H${gutter}V${dy}H${dx-2}`;
+ const ret=roundedRoute([
+  [fx,fy],
+  [gutter,fy],
+  [gutter,dy],
+  [dx-2,dy]
+],6);
  const ax=a.left+a.width/2-r.left, ay=a.bottom-r.top, ft=f.top-r.top;
  // Route reviewed execution back into the market-feedback stage through a visible transfer lane.
  const target=f.left+f.width*.25-r.left;
@@ -110,7 +115,12 @@ function drawReturn(){
    const end=out.top-r.top-3;
    const elbow=(start+end)/2;
    const execution=Math.abs(wx-ox)<2?`M${wx} ${start}V${end}`:`M${wx} ${start}V${elbow}H${ox}V${end}`;
-   const loop=`M${fx} ${fy}H${gutter}V${dy}H${dx-3}`;
+   const loop=roundedRoute([
+  [fx,fy],
+  [gutter,fy],
+  [gutter,dy],
+  [dx-3,dy]
+],6);
    const signal=sig;
    document.getElementById('execution-branches').setAttribute('d','');
    for(const [ids,path] of [[['return-base','return-motion'],loop],[['signal-base','signal-motion'],signal],[['execution-base','execution-motion'],execution]]){
