@@ -289,14 +289,21 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .consulting-service.scroll-active .consulting-icon-ghost { opacity:.23; }
+  .consulting-service.scroll-active .consulting-expansion-core {
+    transform-box: view-box;
+    transform-origin: 22.5px 24.5px;
+    animation: consulting-expansion-core 1150ms ease-in-out both;
+  }
   .consulting-service.scroll-active .consulting-expansion-field {
     animation: consulting-expansion 1150ms ease-in-out both;
   }
-  .consulting-service.scroll-active .consulting-expansion-vector {
-    animation: consulting-trace 650ms 100ms cubic-bezier(.2,.75,.25,1) both;
+  .consulting-service.scroll-active .consulting-expansion-arrow {
+    animation: consulting-expansion-arrow 1150ms ease-in-out both;
   }
-  .consulting-service.scroll-active .consulting-expansion-head {
-    animation: consulting-trace 240ms 680ms ease-out both;
+  .consulting-service.scroll-active .consulting-expansion-ripple {
+    transform-box: view-box;
+    transform-origin: 22.5px 24.5px;
+    animation: consulting-expansion-ripple 1150ms ease-out both;
   }
   .consulting-service.scroll-active .consulting-compass-needle {
     animation: consulting-compass 1150ms ease-in-out both;
@@ -328,8 +335,54 @@
   .consulting-service.scroll-active .consulting-brand-copy .consulting-trace:nth-child(5) {animation-delay:500ms}
 }
 @keyframes consulting-expansion {
-  0%,100% { transform:scale(1); }
-  48% { transform:scale(1.14); }
+  0%,100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(.94);
+  }
+  58% {
+    transform: scale(1.25);
+  }
+}
+
+@keyframes consulting-expansion-core {
+  0%,100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(.86);
+  }
+  58% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes consulting-expansion-arrow {
+  0%,100% {
+    transform: translate(0,0);
+  }
+  25% {
+    transform: translate(-3px,3px);
+  }
+  58% {
+    transform: translate(3px,-3px);
+  }
+}
+
+@keyframes consulting-expansion-ripple {
+  0%,25% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  48% {
+    opacity: .65;
+    transform: scale(1.15);
+  }
+  85%,100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }
 @keyframes consulting-compass {
   0%,100% { transform:rotate(0deg); }
