@@ -542,24 +542,24 @@ border-radius:var(--optic-radius-control);
 html[data-ruri=artwork-iii] .about-band .about-portrait {
 position:relative;isolation:isolate;overflow:visible;margin:0;
 }
+
+
 html[data-ruri=artwork-iii] .about-band .about-portrait::before {
-content:'';display:block;position:absolute;z-index:0;
- inset:12px -16px -16px 12px;transform:none;
- border:1px solid #afc8e4;border-radius:var(--optic-radius-pane);
- background:linear-gradient(115deg,#f4f7fc30,#d9e7f356 55%,#c5d7ee8c),url('/assets/images/brand/glass-hero.png') right center/cover no-repeat;
- box-shadow:inset 0 1px 1px #fff,inset -2px -2px 0 #98b7df50,0 12px 32px #395a8c16;
- pointer-events:none;
+  content:none;
+  display:none;
 }
 html[data-ruri=artwork-iii] .about-band .about-portrait-frame {
-position:relative;z-index:1;width:100%;border-radius:var(--optic-radius-pane);
- border:1px solid #ffffffb8;
- box-shadow:0 5px 18px #23395c14;
+  position:relative;
+  z-index:1;
+  width:100%;
+  border-radius:var(--optic-radius-pane);
+  border:1px solid rgba(135,174,222,.48);
+  box-shadow:
+    0 2px 6px rgba(25,33,61,.05),
+    0 14px 36px rgba(25,33,61,.10);
 }
-@media(max-width:680px) {
-html[data-ruri=artwork-iii] .about-band .about-portrait::before {
-inset:10px -12px -12px 10px
-}
-}
+
+
 html[data-ruri=artwork-iii] #approach .approach-method .approach-card .card-icon {
 border-radius:var(--optic-radius-pane);
  background:linear-gradient(145deg,#fbfdff 0%,#e9f0f9 48%,#d7e4f4 100%);
@@ -865,8 +865,8 @@ background:linear-gradient(105deg,#354d8661,#26345429);
  border-color:#7da5d371;
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .about-band .about-portrait::before {
-background:linear-gradient(125deg,#eef5fd5c,#d6e5f57a 62%,#c5d9ef45),var(--ruri-art) right top/auto 200% no-repeat;
- border-color:#b0cae8;box-shadow:inset 0 1px #fff,inset -2px -2px #6b9bd455,0 10px 28px #34598a22;
+  content:none;
+  display:none;
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #contact .contact-card::before {
 background:linear-gradient(90deg,#f4f6f7 0%,#f4f6f7e8 30%,#f4f6f7a8 70%,#f4f6f78c 100%),var(--ruri-art) right top/160% auto no-repeat;
@@ -966,8 +966,7 @@ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .about-band .about-po
 animation:none;transition:none
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .ruri-portrait-glint {
-display:block;position:absolute;inset:12px -16px -16px 12px;z-index:0;
- overflow:hidden;border-radius:var(--optic-radius-pane);pointer-events:none;
+  display:none;
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .ruri-portrait-glint::before {
 content:'';position:absolute;left:0;bottom:-19%;width:46%;height:40%;
