@@ -809,10 +809,9 @@ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-g
 background:linear-gradient(140deg,#fafcfd 0%,#f4f6f7 44%,#e8eff8 100%);
  box-shadow:inset 0 1px #fff,inset -1px 0 #a8c2df28;
 }
-html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-method .approach-card .card-icon {
-background:linear-gradient(145deg,#fbfdff,#e9f0f9 48%,#d7e4f4);
- color:#284d91;border-color:#abc3df;
- box-shadow:inset 1px 1px #fff,inset -1px -1px #8eacd05c,0 3px 10px #27497716;
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-method .approach-card .card-icon:hover {
+background:linear-gradient(145deg,#fbfdff,#e4eef9 48%,#cedff3);
+  color:#24488b;border-color:#81a5d1;box-shadow:inset 1px 1px #fff,inset -1px -1px #7c9fc45c,0 4px 12px #628fc940;
 }
 @media(hover:hover) and (pointer:fine) {
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #approach .approach-grid .approach-card {
