@@ -111,7 +111,7 @@ function drawReturn(){
    const out=cycle.querySelector('.gtm-result').getBoundingClientRect();
    const wx=w.left+w.width/2-r.left;
    const ox=out.left+out.width/2-r.left;
-   const start=w.bottom-r.top;
+   const start=w.bottom-r.top+2;
    const end=out.top-r.top-3;
    const elbow=(start+end)/2;
    const execution=Math.abs(wx-ox)<2?`M${wx} ${start}V${end}`:`M${wx} ${start}V${elbow}H${ox}V${end}`;
