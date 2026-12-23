@@ -68,10 +68,8 @@ function drawReturn(){
    const end=(isNarrow?out.top:a.top)-r.top-3;
    const elbow=(start+end)/2;
    const execution=Math.abs(wx-ox)<2?`M${wx} ${start}V${end}`:`M${wx} ${start}V${elbow}H${ox}V${end}`;
-   const outputBottom=a.bottom-r.top;
-   const feedbackTop=f.top-r.top-3;
-   const loop=`M${fx} ${fy}H${gutter}V${dy}H${dx-3}`;
-   const signal=`M${ax} ${outputBottom}V${feedbackTop}`;
+      const loop=`M${fx} ${fy}H${gutter}V${dy}H${dx-3}`;
+    const signal=sig;
    document.getElementById('execution-branches').setAttribute('d','');
    for(const [ids,path] of [[['return-base','return-motion'],loop],[['signal-base','signal-motion'],signal],[['execution-base','execution-motion'],execution]]){
       for(const id of ids)document.getElementById(id).setAttribute('d',path);
