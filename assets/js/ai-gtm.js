@@ -89,7 +89,7 @@ function drawReturn(){
  const xs=boxes.map(b=>b.right-r.left);
  const mobile=matchMedia('(max-width: 760px)').matches;
  const result=document.querySelector('.gtm-result').getBoundingClientRect();
- const trunk=Math.max(...xs)+8;
+ const trunk=Math.max(...xs)+16;
  const endX=mobile?result.left+result.width/2-r.left:ax;
  const endY=(mobile?result.top:a.top)-r.top-2;
  const turnY=result.top-r.top-22;
