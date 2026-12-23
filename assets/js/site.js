@@ -334,19 +334,67 @@ if (copyEmailButton) {
 
   items.forEach(item => {
     const { icon } = item;
+    let touchStart = null;
 
     icon.addEventListener('pointerleave', () => {
       if (hoveredIcon === icon) hoveredIcon = null;
     });
 
-    // Direct touch tap replays the icon animation.
-    icon.addEventListener('click', event => {
-      if (
-        event.pointerType !== 'touch' &&
-        (hover.matches || event.pointerType === 'mouse')
-      ) return;
+    // Track deliberate touch taps independently of Safari click events.
+    icon.addEventListener('touchstart', event => {
+      if (event.touches.length !== 1) {
+        touchStart = null;
+        return;
+      }
+
+      const touch = event.touches[0];
+
+      touchStart = {
+        id: touch.identifier,
+        x: touch.clientX,
+        y: touch.clientY,
+        time: performance.now()
+      };
+    }, { passive: true });
+
+    icon.addEventListener('touchmove', event => {
+      if (!touchStart) return;
+
+      const touch = event.touches[0];
 
       if (
+        event.touches.length !== 1 ||
+        touch.identifier !== touchStart.id ||
+        Math.hypot(
+          touch.clientX - touchStart.x,
+          touch.clientY - touchStart.y
+        ) > 10
+      ) {
+        touchStart = null;
+      }
+    }, { passive: true });
+
+    icon.addEventListener('touchcancel', () => {
+      touchStart = null;
+    }, { passive: true });
+
+    icon.addEventListener('touchend', event => {
+      const start = touchStart;
+      touchStart = null;
+
+      if (!start) return;
+
+      const touch = [...event.changedTouches].find(
+        touch => touch.identifier === start.id
+      );
+
+      if (
+        !touch ||
+        performance.now() - start.time > 500 ||
+        Math.hypot(
+          touch.clientX - start.x,
+          touch.clientY - start.y
+        ) > 10 ||
         reducedMotion.matches ||
         item.finish !== null ||
         document.hidden
@@ -355,7 +403,7 @@ if (copyEmailButton) {
       cancelPending(item);
 
       if (play(item)) item.played = true;
-    });
+    }, { passive: true });
   });
 
   reducedMotion.addEventListener('change', () => {
