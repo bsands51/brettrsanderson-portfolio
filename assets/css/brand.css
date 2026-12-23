@@ -613,7 +613,7 @@ html[data-ruri=artwork-iii] #ai-system .gtm-cycle .gtm-result {
 padding:0;gap:28px
 }
 html[data-ruri=artwork-iii] #ai-system :is(.gtm-direction,.gtm-workflows,.gtm-result,.gtm-feedback) .gtm-step {
-text-shadow:0 0 calc(var(--optic-energy)*14px) #add4ff;
+ text-shadow:none;
 }
 html[data-ruri=artwork-iii] #ai-system .gtm-architecture .gtm-context {
 background:linear-gradient(133deg,#46689591,#293e60bd 58%,#38547b80);
