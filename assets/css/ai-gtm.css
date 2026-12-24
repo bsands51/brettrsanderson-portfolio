@@ -298,6 +298,13 @@
 
 #ai-system .gtm-heading{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:64px}
 
+@media (min-width: 1101px) {
+  #ai-system .gtm-heading {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 48px;
+  }
+}
+
 #ai-system .gtm-heading p{max-width:none;font-size:18px;line-height:1.7}
 
 #ai-system.gtm-ai-section{padding-block:96px}
