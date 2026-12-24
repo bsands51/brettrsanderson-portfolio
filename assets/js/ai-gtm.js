@@ -117,8 +117,17 @@ const examples = [
 
 const buttons = [...document.querySelectorAll('.gtm-workflow')];
 
+const workflowDataIndex = Object.freeze({
+  intelligence: 0,
+  strategy: 3,
+  enablement: 1,
+  communications: 2,
+  operations: 4
+});
+
 function select(i) {
-  const x = examples[i];
+  const key = buttons[i]?.dataset.workflow;
+  const x = examples[workflowDataIndex[key]];
   if (!x) return;
 
   buttons.forEach((b,j) =>
@@ -353,7 +362,18 @@ drawForwardArrow();
 const syncMotion=()=>branchMotion.setAttribute('d',document.querySelector('#active-path').getAttribute('d'));
 new MutationObserver(syncMotion).observe(document.querySelector('#active-path'),{attributes:true,attributeFilter:['d']});
 new ResizeObserver(drawReturn).observe(cycle);new ResizeObserver(drawReturn).observe(document.querySelector('.gtm-deliverable'));
-buttons.forEach((b,i)=>b.addEventListener('click',()=>{document.getElementById('feedback-signal').textContent=feedbackExamples[i][0];document.getElementById('feedback-next').textContent=feedbackExamples[i][1];drawReturn();requestAnimationFrame(drawReturn);}));
+buttons.forEach(b => b.addEventListener('click', () => {
+  const key = b.dataset.workflow;
+  const feedback = feedbackExamples[workflowDataIndex[key]];
+
+  if (!feedback) return;
+
+  document.getElementById('feedback-signal').textContent = feedback[0];
+  document.getElementById('feedback-next').textContent = feedback[1];
+
+  drawReturn();
+  requestAnimationFrame(drawReturn);
+}));
 // Loop while visible; pause/resume without resetting the selected workflow or phase.
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let userPaused=reducedMotion.matches, inView=true;
