@@ -32,7 +32,7 @@ function roundedRoute(points, radius=6) {
 }
 const examples = [
   {
-    title: 'Turn competitive intelligence into actionable insight.',
+    title: 'Turn competitive intelligence into actionable insight',
     copy: 'Combine market research, buyer decision criteria and competitive evidence with approved positioning to identify meaningful differentiation and equip commercial teams with actionable intelligence.',
     asset: 'Competitive battlecard',
     items: [
@@ -42,7 +42,7 @@ const examples = [
     ]
   },
   {
-    title: 'Equip sellers to communicate value with confidence.',
+    title: 'Equip sellers to communicate value with confidence',
     copy: 'Apply buyer psychology, product knowledge and approved messaging to develop practical learning experiences that help commercial teams identify opportunities, communicate differentiation and navigate buyer objections.',
     asset: 'Interactive sales training',
     items: [
@@ -52,7 +52,7 @@ const examples = [
     ]
   },
   {
-    title: 'Translate strategic insight into compelling narratives.',
+    title: 'Translate strategic insight into compelling narratives',
     copy: 'Combine audience intelligence, persuasive communication frameworks and editorial standards to develop differentiated narratives that remain consistent across audiences, formats and channels.',
     asset: 'Strategic messaging narrative',
     items: [
@@ -62,7 +62,7 @@ const examples = [
     ]
   },
   {
-    title: 'Turn launch strategy into coordinated execution.',
+    title: 'Turn launch strategy into coordinated execution',
     copy: 'Apply product marketing frameworks, market intelligence and shared business objectives to define commercial priorities, align stakeholders and coordinate cross-functional launch activities.',
     asset: 'Commercial launch plan',
     items: [
@@ -72,7 +72,7 @@ const examples = [
     ]
   },
   {
-    title: 'Turn operational intelligence into informed decisions.',
+    title: 'Turn operational intelligence into informed decisions',
     copy: 'Synthesize commercial activity, stakeholder input and market signals into structured insights that help leadership identify priorities, resolve dependencies and maintain alignment across teams.',
     asset: 'Leadership intelligence report',
     items: [
