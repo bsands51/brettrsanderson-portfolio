@@ -42,38 +42,6 @@ const examples = [
     ]
   },
   {
-    title: 'Equip sellers to communicate value with confidence',
-    copy: 'Apply buyer psychology, product knowledge and approved messaging to develop practical learning experiences that help commercial teams identify opportunities, communicate differentiation and navigate buyer objections.',
-    asset: 'Interactive sales training',
-    items: [
-      'Buyer scenarios and audience-specific value propositions',
-      'Practical objection handling and evidence-backed responses',
-      'Interactive exercises and knowledge reinforcement'
-    ]
-  },
-  {
-    title: 'Translate strategic insight into compelling narratives',
-    copy: 'Combine audience intelligence, persuasive communication frameworks and editorial standards to develop differentiated narratives that remain consistent across audiences, formats and channels.',
-    asset: 'Strategic messaging narrative',
-    items: [
-      'Audience-specific messaging and narrative structure',
-      'Evidence-backed claims and supporting proof points',
-      'Adaptation across content formats and channels'
-    ]
-  },
- 
-  const examples = [
-  {
-    title: 'Turn competitive intelligence into actionable insight',
-    copy: 'Combine market research, buyer decision criteria and competitive evidence with approved positioning to identify meaningful differentiation and equip commercial teams with actionable intelligence.',
-    asset: 'Competitive battlecard',
-    items: [
-      'Evidence-backed competitive differentiation',
-      'Buyer-specific decision criteria and objections',
-      'Actionable positioning and sales guidance'
-    ]
-  },
-  {
     title: 'Turn launch strategy into coordinated execution',
     copy: 'Apply product marketing frameworks, market intelligence and shared business objectives to define commercial priorities, align stakeholders and coordinate cross-functional launch activities.',
     asset: 'Commercial launch plan',
@@ -117,17 +85,8 @@ const examples = [
 
 const buttons = [...document.querySelectorAll('.gtm-workflow')];
 
-const workflowDataIndex = Object.freeze({
-  intelligence: 0,
-  strategy: 3,
-  enablement: 1,
-  communications: 2,
-  operations: 4
-});
-
 function select(i) {
-  const key = buttons[i]?.dataset.workflow;
-  const x = examples[workflowDataIndex[key]];
+  const x = examples[i];
   if (!x) return;
 
   buttons.forEach((b,j) =>
@@ -196,8 +155,6 @@ document.querySelector('#active-path').setAttribute('d',
 );const dot=document.querySelector('#branch-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',y)};new ResizeObserver(()=>drawBranches()).observe(document.querySelector('.gtm-architecture'));drawBranches();
 
 const feedbackExamples = [
-  
-  const feedbackExamples = [
   [
     'Buyer objections, win/loss insights and changes in the competitive landscape.',
     'Human review informs updates to differentiation, research priorities and competitive intelligence workflows.'
@@ -362,9 +319,8 @@ drawForwardArrow();
 const syncMotion=()=>branchMotion.setAttribute('d',document.querySelector('#active-path').getAttribute('d'));
 new MutationObserver(syncMotion).observe(document.querySelector('#active-path'),{attributes:true,attributeFilter:['d']});
 new ResizeObserver(drawReturn).observe(cycle);new ResizeObserver(drawReturn).observe(document.querySelector('.gtm-deliverable'));
-buttons.forEach(b => b.addEventListener('click', () => {
-  const key = b.dataset.workflow;
-  const feedback = feedbackExamples[workflowDataIndex[key]];
+buttons.forEach((b,i) => b.addEventListener('click', () => {
+  const feedback = feedbackExamples[i];
 
   if (!feedback) return;
 
