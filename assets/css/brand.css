@@ -1164,3 +1164,71 @@ animation:none
     margin: 0;
   }
 }
+/* AI GTM: unified workflow-dependent visual treatment */
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system {
+  --gtm-responsive-surface: linear-gradient(105deg,#f4f6f7,#e0ecfa 74%,#c8dff4);
+  --gtm-responsive-border: #d9eeff;
+  --gtm-responsive-ink: #19213d;
+  --gtm-responsive-copy: #263e58;
+  --gtm-responsive-label: #355784;
+}
+
+/* Identical surfaces for workflow-dependent components */
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-workflow[aria-pressed=true],
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-result .gtm-deliverable,
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-cycle .gtm-feedback {
+  background: var(--gtm-responsive-surface);
+  border: 1px solid var(--gtm-responsive-border);
+  color: var(--gtm-responsive-ink);
+  box-shadow:
+    inset 2px 0 #f4fbff,
+    0 0 calc(4px + var(--optic-energy,0)*15px) #9ac9ff55;
+}
+
+/* Consistent heading colors on light surfaces */
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system :is(.gtm-deliverable,.gtm-feedback) :is(h3,h4,strong) {
+  color: var(--gtm-responsive-ink);
+}
+
+/* Consistent body copy on light surfaces */
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system :is(.gtm-deliverable,.gtm-feedback) :is(p,li,.gtm-review) {
+  color: var(--gtm-responsive-copy);
+}
+
+/* Consistent secondary labels */
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system :is(.gtm-deliverable,.gtm-feedback) :is(.gtm-step,.gtm-eyebrow,.gtm-review svg) {
+  color: var(--gtm-responsive-label);
+}
+
+/* Internal separators on light surfaces */
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-deliverable .gtm-review,
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-feedback-part + .gtm-feedback-part {
+  border-color: #87a6ca80;
+}
+
+/* Shared signature diamond across responsive outputs */
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-result .gtm-step,
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-deliverable .gtm-eyebrow,
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-feedback .gtm-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-result .gtm-step::before,
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-deliverable .gtm-eyebrow::before,
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-feedback .gtm-step::before {
+  content: '';
+  display: block;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: var(--ruri-mark) center/contain no-repeat;
+}
