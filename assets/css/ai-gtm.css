@@ -417,3 +417,8 @@
     padding-left: 0;
   }
 }
+@media (max-width: 760px) {
+  #ai-system .gtm-brief-break {
+    display: none;
+  }
+}
