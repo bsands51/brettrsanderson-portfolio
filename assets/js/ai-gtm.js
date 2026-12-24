@@ -30,7 +30,115 @@ function roundedRoute(points, radius=6) {
   const last=clean[clean.length-1];
   return path+`L${last[0]} ${last[1]}`;
 }
-const examples=[{title:'Turn competitive intelligence into actionable insight.',copy:'Evaluate market trends, buyer needs and competitive evidence against the product’s approved positioning so sellers and product teams can make better-informed decisions.',asset:'Competitive battlecard',items:['Competitive landscape and buyer alternatives','Differentiation and comparison criteria','Evidence gaps and claims requiring validation']},{title:'Equip sellers with a consistent story.',copy:'Translate the approved product narrative into practical resources that help commercial teams explain value, qualify opportunities and respond to buyer questions.',asset:'Sales enablement brief',items:['Buyer challenges and qualification questions','Product value proposition and differentiators','Objection handling and supporting proof points']},{title:'Turn strategic insight into compelling thought leadership.',copy:'Use audience intelligence, market research and approved positioning to develop original perspectives that educate buyers, build credibility and reinforce the brand’s point of view.',asset:'Thought leadership ebook',items:['Audience-relevant thesis and editorial narrative','Research-backed insights and practical takeaways','Brand-aligned messaging and validated supporting evidence']},{title:'Turn launch strategy into coordinated execution.',copy:'Use common objectives and context to organize readiness across product, marketing and commercial teams.',asset:'Launch readiness plan',items:['Audience, positioning and launch priorities','Deliverables, dependencies and responsible teams','Readiness criteria and feedback checkpoints']}];const buttons=[...document.querySelectorAll('.gtm-workflow')];function select(i){const x=examples[i];buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));document.querySelector('#out-title').textContent=x.title;document.querySelector('#out-copy').textContent=x.copy;document.querySelector('#asset-title').textContent=x.asset;const list=document.querySelector('#asset-list');list.replaceChildren(...x.items.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));drawBranches(i)}buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));function drawBranches(i=buttons.findIndex(b=>b.getAttribute('aria-pressed')==='true')){const svg=document.querySelector('.gtm-branch'),r=svg.getBoundingClientRect();if(!r.width||!r.height)return;const ctx=document.querySelector('.gtm-context').getBoundingClientRect(),y=ctx.top+ctx.height/2-r.top,ys=buttons.map(b=>{const t=b.getBoundingClientRect();return t.top+t.height/2-r.top}),x=(buttons[0].getBoundingClientRect().left-r.left)*.5;svg.setAttribute('viewBox',`0 0 ${r.width} ${r.height}`);if(opticalDiamond && matchMedia('(max-width: 760px)').matches){document.querySelector('#branch-path').setAttribute('d','');document.querySelector('#active-path').setAttribute('d','');return;}const branchEnd=buttons[0].getBoundingClientRect().left-r.left;
+const examples = [
+  {
+    title: 'Turn competitive intelligence into actionable insight.',
+    copy: 'Combine market research, buyer decision criteria and competitive evidence with approved positioning to identify meaningful differentiation and equip commercial teams with actionable intelligence.',
+    asset: 'Competitive battlecard',
+    items: [
+      'Evidence-backed competitive differentiation',
+      'Buyer-specific decision criteria and objections',
+      'Actionable positioning and sales guidance'
+    ]
+  },
+  {
+    title: 'Equip sellers to communicate value with confidence.',
+    copy: 'Apply buyer psychology, product knowledge and approved messaging to develop practical learning experiences that help commercial teams identify opportunities, communicate differentiation and navigate buyer objections.',
+    asset: 'Interactive sales training',
+    items: [
+      'Buyer scenarios and audience-specific value propositions',
+      'Practical objection handling and evidence-backed responses',
+      'Interactive exercises and knowledge reinforcement'
+    ]
+  },
+  {
+    title: 'Translate strategic insight into compelling narratives.',
+    copy: 'Combine audience intelligence, persuasive communication frameworks and editorial standards to develop differentiated narratives that remain consistent across audiences, formats and channels.',
+    asset: 'Strategic messaging narrative',
+    items: [
+      'Audience-specific messaging and narrative structure',
+      'Evidence-backed claims and supporting proof points',
+      'Adaptation across content formats and channels'
+    ]
+  },
+  {
+    title: 'Turn launch strategy into coordinated execution.',
+    copy: 'Apply product marketing frameworks, market intelligence and shared business objectives to define commercial priorities, align stakeholders and coordinate cross-functional launch activities.',
+    asset: 'Commercial launch plan',
+    items: [
+      'Target audiences, positioning and commercial objectives',
+      'Workstreams, dependencies and stakeholder responsibilities',
+      'Readiness criteria and success measures'
+    ]
+  },
+  {
+    title: 'Turn operational intelligence into informed decisions.',
+    copy: 'Synthesize commercial activity, stakeholder input and market signals into structured insights that help leadership identify priorities, resolve dependencies and maintain alignment across teams.',
+    asset: 'Leadership intelligence report',
+    items: [
+      'Consolidated insights from multiple knowledge sources',
+      'Prioritized developments, risks and decisions',
+      'Actionable next steps and cross-functional dependencies'
+    ]
+  }
+];
+
+const buttons = [...document.querySelectorAll('.gtm-workflow')];
+
+function select(i) {
+  const x = examples[i];
+  if (!x) return;
+
+  buttons.forEach((b,j) =>
+    b.setAttribute('aria-pressed', String(i === j))
+  );
+
+  document.querySelector('#out-title').textContent = x.title;
+  document.querySelector('#out-copy').textContent = x.copy;
+  document.querySelector('#asset-title').textContent = x.asset;
+
+  const list = document.querySelector('#asset-list');
+
+  list.replaceChildren(...x.items.map(t => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    return li;
+  }));
+
+  drawBranches(i);
+}
+
+buttons.forEach((b,i) =>
+  b.addEventListener('click', () => select(i))
+);
+
+function drawBranches(i = buttons.findIndex(b =>
+  b.getAttribute('aria-pressed') === 'true'
+)) {
+  const svg = document.querySelector('.gtm-branch');
+  const r = svg.getBoundingClientRect();
+
+  if (!r.width || !r.height) return;
+
+  const ctx = document.querySelector('.gtm-context').getBoundingClientRect();
+  const y = ctx.top + ctx.height / 2 - r.top;
+
+  const ys = buttons.map(b => {
+    const t = b.getBoundingClientRect();
+    return t.top + t.height / 2 - r.top;
+  });
+
+  const x = (buttons[0].getBoundingClientRect().left - r.left) * .5;
+
+  svg.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
+
+  if (opticalDiamond && matchMedia('(max-width: 760px)').matches) {
+    document.querySelector('#branch-path').setAttribute('d', '');
+    document.querySelector('#active-path').setAttribute('d', '');
+    return;
+  }
+
+  const branchEnd = buttons[0].getBoundingClientRect().left - r.left;
 const branchRoute=v=>roundedRoute([
   [0,y],
   [x,y],
@@ -46,11 +154,27 @@ document.querySelector('#active-path').setAttribute('d',
   branchRoute(ys[Math.max(i,0)])
 );const dot=document.querySelector('#branch-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',y)};new ResizeObserver(()=>drawBranches()).observe(document.querySelector('.gtm-architecture'));drawBranches();
 
-const feedbackExamples=[
-['Buyer objections, win/loss insights and changes in the competitive landscape.','Human review informs updated differentiation, evidence and research priorities in the shared foundation.'],
-['Seller feedback, recurring buyer questions and resource adoption.','Refine approved messaging, objection handling and enablement priorities.'],
-['Audience engagement, qualitative feedback and content performance.','Refine editorial priorities, audience understanding and the evidence behind the point of view.'],
-['Readiness gaps, stakeholder feedback and early market response.','Reassess launch priorities, dependencies and the shared positioning for the next iteration.']
+const feedbackExamples = [
+  [
+    'Buyer objections, win/loss insights and changes in the competitive landscape.',
+    'Human review informs updates to differentiation, research priorities and competitive intelligence workflows.'
+  ],
+  [
+    'Seller feedback, recurring buyer questions, knowledge retention and resource adoption.',
+    'Refine approved messaging, objection handling, training methodologies and enablement priorities.'
+  ],
+  [
+    'Audience engagement, qualitative feedback, editorial review and content performance.',
+    'Refine audience understanding, narrative frameworks, messaging and editorial standards.'
+  ],
+  [
+    'Readiness gaps, stakeholder feedback, adoption and early commercial performance.',
+    'Reassess launch priorities, positioning, planning frameworks and execution dependencies.'
+  ],
+  [
+    'Stakeholder feedback, emerging risks, recurring dependencies and commercial performance.',
+    'Refine knowledge sources, reporting methodologies, prioritization criteria and operational workflows.'
+  ]
 ];
 const cycle=document.querySelector('.gtm-cycle'), circuit=document.querySelector('.gtm-circuit'), system=document.querySelector('.gtm-system');
 // Use real SVG signal paths in the vertical mobile layout, not text arrows.
