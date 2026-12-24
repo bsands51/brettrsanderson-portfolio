@@ -417,14 +417,3 @@
     padding-left: 0;
   }
 }
-/* Align stage copy with the feedback panel */
-
-@media (min-width: 761px) {
-  #ai-system .gtm-direction {
-    padding-left: 24px;
-  }
-
-  #ai-system .gtm-result > div:first-child {
-    padding-left: 24px;
-  }
-}
