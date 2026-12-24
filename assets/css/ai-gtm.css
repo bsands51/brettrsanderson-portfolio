@@ -424,3 +424,10 @@
     display: none;
   }
 }
+/* GTM execution: controlled desktop headline wrapping */
+
+@media (max-width: 950px) {
+  #ai-system .gtm-title-break {
+    display: none;
+  }
+}
