@@ -933,6 +933,7 @@ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] .about-band .about-po
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #contact .contact-card::before {
 background:linear-gradient(90deg,#f4f6f7 0%,#f4f6f7e8 30%,#f4f6f7a8 70%,#f4f6f78c 100%),var(--ruri-art) right top/160% auto no-repeat;
+ opacity:.70;
 }
 
 
