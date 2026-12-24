@@ -93,7 +93,28 @@ function select(i) {
     b.setAttribute('aria-pressed', String(i === j))
   );
 
-  document.querySelector('#out-title').textContent = x.title;
+    const titleBreaks = {
+    0: ' into actionable insight',
+    2: ' value with confidence',
+    3: ' into compelling narratives',
+    4: ' into informed decisions'
+  };
+
+  const title = document.querySelector('#out-title');
+  const breakAt = titleBreaks[i];
+
+  if (breakAt && x.title.endsWith(breakAt)) {
+    const br = document.createElement('br');
+    br.className = 'gtm-title-break';
+
+    title.replaceChildren(
+      document.createTextNode(x.title.slice(0, -breakAt.length)),
+      br,
+      document.createTextNode(breakAt)
+    );
+  } else {
+    title.textContent = x.title;
+  }
   document.querySelector('#out-copy').textContent = x.copy;
   document.querySelector('#asset-title').textContent = x.asset;
 
