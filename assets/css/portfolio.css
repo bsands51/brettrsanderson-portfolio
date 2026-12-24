@@ -1672,3 +1672,12 @@
   }
   #projects .project-library .filter-toggle[data-active="true"] .filter-summary {color:#2d51ac}
 }
+#portfolio-section-links .portfolio-nav-break {
+  display: none;
+}
+
+@media (min-width: 1101px) {
+  #portfolio-section-links .portfolio-nav-break {
+    display: initial;
+  }
+}
