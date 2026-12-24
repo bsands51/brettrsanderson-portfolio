@@ -525,10 +525,16 @@
 /* Contact: three-button action stack */
 
 #contact .contact-actions {
-  width: 240px;
+  width: 270px;
   max-width: 100%;
   gap: 12px;
   margin-top: 0;
+}
+
+@media (min-width: 1101px) {
+  #contact .contact-actions {
+    margin-right: 28px;
+  }
 }
 
 #contact .contact-actions .meeting-contact {
