@@ -405,3 +405,15 @@
     gap: 6px;
   }
 }
+/* Feedback panel: desktop column separation */
+
+@media (min-width: 761px) {
+  #ai-system .gtm-cycle .gtm-feedback {
+    column-gap: 48px;
+  }
+
+  #ai-system .gtm-feedback-part + .gtm-feedback-part {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
