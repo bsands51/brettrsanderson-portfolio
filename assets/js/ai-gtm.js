@@ -61,6 +61,18 @@ const examples = [
       'Adaptation across content formats and channels'
     ]
   },
+ 
+  const examples = [
+  {
+    title: 'Turn competitive intelligence into actionable insight',
+    copy: 'Combine market research, buyer decision criteria and competitive evidence with approved positioning to identify meaningful differentiation and equip commercial teams with actionable intelligence.',
+    asset: 'Competitive battlecard',
+    items: [
+      'Evidence-backed competitive differentiation',
+      'Buyer-specific decision criteria and objections',
+      'Actionable positioning and sales guidance'
+    ]
+  },
   {
     title: 'Turn launch strategy into coordinated execution',
     copy: 'Apply product marketing frameworks, market intelligence and shared business objectives to define commercial priorities, align stakeholders and coordinate cross-functional launch activities.',
@@ -69,6 +81,26 @@ const examples = [
       'Target audiences, positioning and commercial objectives',
       'Workstreams, dependencies and stakeholder responsibilities',
       'Readiness criteria and success measures'
+    ]
+  },
+  {
+    title: 'Equip sellers to communicate value with confidence',
+    copy: 'Apply buyer psychology, product knowledge and approved messaging to develop practical learning experiences that help commercial teams identify opportunities, communicate differentiation and navigate buyer objections.',
+    asset: 'Interactive sales training',
+    items: [
+      'Buyer scenarios and audience-specific value propositions',
+      'Practical objection handling and evidence-backed responses',
+      'Interactive exercises and knowledge reinforcement'
+    ]
+  },
+  {
+    title: 'Translate strategic insight into compelling narratives',
+    copy: 'Combine audience intelligence, persuasive communication frameworks and editorial standards to develop differentiated narratives that remain consistent across audiences, formats and channels.',
+    asset: 'Strategic messaging narrative',
+    items: [
+      'Audience-specific messaging and narrative structure',
+      'Evidence-backed claims and supporting proof points',
+      'Adaptation across content formats and channels'
     ]
   },
   {
@@ -155,9 +187,15 @@ document.querySelector('#active-path').setAttribute('d',
 );const dot=document.querySelector('#branch-dot');dot.setAttribute('cx',x);dot.setAttribute('cy',y)};new ResizeObserver(()=>drawBranches()).observe(document.querySelector('.gtm-architecture'));drawBranches();
 
 const feedbackExamples = [
+  
+  const feedbackExamples = [
   [
     'Buyer objections, win/loss insights and changes in the competitive landscape.',
     'Human review informs updates to differentiation, research priorities and competitive intelligence workflows.'
+  ],
+  [
+    'Readiness gaps, stakeholder feedback, adoption and early commercial performance.',
+    'Reassess launch priorities, positioning, planning frameworks and execution dependencies.'
   ],
   [
     'Seller feedback, recurring buyer questions, knowledge retention and resource adoption.',
@@ -166,10 +204,6 @@ const feedbackExamples = [
   [
     'Audience engagement, qualitative feedback, editorial review and content performance.',
     'Refine audience understanding, narrative frameworks, messaging and editorial standards.'
-  ],
-  [
-    'Readiness gaps, stakeholder feedback, adoption and early commercial performance.',
-    'Reassess launch priorities, positioning, planning frameworks and execution dependencies.'
   ],
   [
     'Stakeholder feedback, emerging risks, recurring dependencies and commercial performance.',
