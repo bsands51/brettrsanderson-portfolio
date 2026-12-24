@@ -1042,7 +1042,7 @@ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-archi
 align-items:center
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-architecture .gtm-direction {
-padding:20px 8px 20px 4px
+padding:20px 8px 20px 24px
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-architecture .gtm-context {
 padding:24px 20px
@@ -1054,7 +1054,12 @@ html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-workf
 margin-inline:0
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-cycle .gtm-result > div:first-child {
+padding-inline:24px 0
+}
+@media(max-width:760px) {
+html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-cycle .gtm-result > div:first-child {
 padding-inline:0
+}
 }
 html[data-hero-artwork=rhythm-soft][data-ruri=artwork-iii] #ai-system .gtm-result .gtm-deliverable {
 padding:20px 23px
