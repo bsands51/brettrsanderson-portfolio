@@ -1005,8 +1005,11 @@
 
 /* Unified portfolio index: navigation, featured work and the full record. */
 .chapters .concept-nav {
-  background: var(--paper);
+  background: linear-gradient(105deg,#e0e8f2,#e8eef5 48%,#dce6f2);
   border: 0;
+  box-shadow:
+    inset 0 -1px 0 #a9bdd5,
+    0 4px 12px rgba(25,33,61,.08);
 }
 .chapters .concept-nav .section-wrap {
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -1035,7 +1038,7 @@
   border-radius: 2px 2px 0 0;
 }
 .chapters .concept-nav a[aria-current="location"] {
-  background: linear-gradient(0deg, var(--surface-tint), transparent);
+  background: linear-gradient(0deg,#c9d9ed,#dce6f240);
   color: var(--accent);
 }
 .chapters .concept-nav a[aria-current="location"]::after {
@@ -1429,12 +1432,12 @@
 /* Mobile section index: the existing list remains the no-script fallback. */
 .chapters .portfolio-mobile-index { display: none; }
 @media (max-width: 600px) {
-  .chapters .concept-nav[data-mobile-index-ready] {
+    .chapters .concept-nav[data-mobile-index-ready] {
     position: relative;
     z-index: 20;
     padding-block: 8px;
-    border-bottom: 1px solid var(--line);
-    background: var(--paper);
+    border-bottom: 1px solid #a9bdd5;
+    background: linear-gradient(105deg,#e0e8f2,#dce6f2);
   }
   .chapters .concept-nav[data-mobile-index-ready] .portfolio-mobile-index {
     display: flex;
