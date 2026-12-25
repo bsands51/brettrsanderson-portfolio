@@ -4,7 +4,7 @@ The source code for [brettrsanderson.com](https://www.brettrsanderson.com), my p
 
 ## About the website
 
-The website showcases my professional experience, approach to product marketing, AI-enabled go-to-market framework, selected projects, published thought leadership and industry contributions.
+The website showcases my professional experience, selected work, strategic frameworks, published thought leadership, industry contributions and marketing advisory services.
 
 ## Technical overview
 
@@ -15,23 +15,25 @@ The website showcases my professional experience, approach to product marketing,
 - **Structured data:** Schema.org JSON-LD
 - **Discoverability:** Search engine optimization (SEO) and answer engine optimization (AEO)
 
-## Development approach
+## Design and development
 
-Designed, built and deployed using AI-assisted development, combining human-led strategy, content development and editorial judgment with AI-supported coding and iteration.
+Designed, built and deployed using AI-assisted development, combining human-led strategy, creative direction and editorial judgment with AI-supported coding and iteration.
+
+The website features Ruri, a custom visual identity incorporating optical glass artwork, dimensional gradients, subtle motion and interactive components.
 
 The project reflects my broader interest in applying emerging technologies to practical problems, building efficient systems and translating ideas into tangible outcomes.
+
+## Repository structure
+
+- `index.html`: Homepage
+- `portfolio/index.html`: Professional portfolio
+- `consulting/index.html`: Marketing advisory and consulting
+- `assets/css/`: Shared and page-specific stylesheets
+- `assets/js/`: Interactive components and shared functionality
+- `assets/images/`: Brand artwork and portfolio imagery
+- `favicon.svg`: Site favicon
+- `vercel.json`: Deployment configuration and URL compatibility
 
 ## Copyright
 
 © Brett Sanderson. All rights reserved. Third-party trademarks, publications and referenced materials remain the property of their respective owners.
-
-## Repository structure
-
-- `index.html`, `portfolio/index.html`, and `consulting/index.html`: public page entry points.
-- `assets/css/`: shared styles, brand/optical styling, and page- or component-specific stylesheets. Preserve their existing inclusion order.
-- `assets/js/`: shared behavior, optical effects, interactive AI GTM system, and portfolio components.
-- `assets/images/brand/`: shared glass artwork, portrait, and Open Graph image. The root `favicon.svg` is also the canonical diamond brand mark.
-- `assets/images/portfolio/`: images organized by career logos, education, featured work, projects, and publications.
-- `vercel.json`: compatibility rewrites for former asset URLs. Public page URLs and section anchors are unchanged.
-
-The Ruri visual identity is the current site design, not a separate site or theme. Keep asset references root-relative and use the canonical paths for new work. The previous files and revisions remain in Git history.
