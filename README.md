@@ -15,11 +15,9 @@ The website showcases my professional experience, selected work, strategic frame
 - **Structured data:** Schema.org JSON-LD
 - **Discoverability:** Search engine optimization (SEO) and answer engine optimization (AEO)
 
-## Design and development
+## Development approach
 
-Designed, built and deployed using AI-assisted development, combining human-led strategy, creative direction and editorial judgment with AI-supported coding and iteration.
-
-The website features Ruri, a custom visual identity incorporating optical glass artwork, dimensional gradients, subtle motion and interactive components.
+Designed, built and deployed using AI-assisted development, combining human-led strategy, creative direction, content development and editorial judgment with AI-supported coding and iteration.
 
 The project reflects my broader interest in applying emerging technologies to practical problems, building efficient systems and translating ideas into tangible outcomes.
 
