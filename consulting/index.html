@@ -41,8 +41,8 @@
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link href="/assets/css/site.css?v=17" rel="stylesheet">
-  <link href="/assets/css/site-pages.css?v=9" rel="stylesheet">
+  <link href="/assets/css/site.css?v=18" rel="stylesheet">
+  <link href="/assets/css/site-pages.css?v=10" rel="stylesheet">
   <style>
     /* Consulting-only layout. All shared brand, nav, footer and contact rules stay in the existing stylesheets. */
     .consulting-main { font-family: var(--sans); }
@@ -107,13 +107,13 @@
   border-radius: 8px;
   background: var(--surface);
   display: grid;
-grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.4fr);
-grid-template-areas:
-  "icon heading offerings"
-  "icon description offerings";
-grid-template-rows: auto 1fr;
-column-gap: 24px;
-row-gap: 12px;
+  grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-areas:
+    "icon heading offerings"
+    "icon description offerings";
+  grid-template-rows: auto 1fr;
+  column-gap: 24px;
+  row-gap: 12px;
   align-content: start;
 }
 
@@ -227,20 +227,18 @@ row-gap: 12px;
     
       
       .consulting-service {
-  padding: 22px;
-  grid-template-columns: 52px minmax(0, 1fr);
-  grid-template-areas:
-    "icon heading"
-    "description description"
-    "offerings offerings";
-  grid-template-rows: auto;
-  column-gap: 16px;
-  row-gap: 12px;
-}
+        padding: 22px;
+        grid-template-columns: 52px minmax(0, 1fr);
+        grid-template-areas:
+          "icon heading"
+          "description description"
+          "offerings offerings";
+        grid-template-rows: auto;
+        column-gap: 16px;
+        row-gap: 12px;
+      }
 
-.consulting-service h3 {
-  align-self: center;
-}
+      .consulting-service h3 { align-self: center; }
 
       .consulting-service ul {
         border-left: 0;
@@ -433,6 +431,11 @@ row-gap: 12px;
   </style>
   <link rel="stylesheet" href="/assets/css/brand.css?v=1" />
   <link rel="stylesheet" href="/assets/css/inner-pages.css?v=1" />
+  <style>
+    .consulting-main .about-facts.credibility-strip { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    @media (max-width:900px) and (min-width:681px) { .consulting-service { column-gap:16px; } .consulting-service ul { padding-left:24px; } }
+    @media (max-width:680px) { .consulting-main .about-facts.credibility-strip { grid-template-columns:1fr; } }
+  </style>
 </head>
 <body>
 <div class="site-shell">
@@ -448,23 +451,19 @@ row-gap: 12px;
       <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">☰</button>
     </header>
 <main class="consulting-main" id="top">
-  <section class="consulting-hero" aria-labelledby="consulting-heading">
-    <div class="section-wrap consulting-hero-inner">
-      <div>
-        
-      <h1 id="consulting-heading">Proven marketing strategy, <em>hands&#8209;on execution</em></h1>
-        <p class="consulting-lead">I help business leaders and marketing teams identify opportunities, develop effective marketing strategies and<br class="consulting-desktop-break"> create the campaigns, programs and materials that move<br class="consulting-desktop-break"> their businesses forward.</p>
-     
-      </div>
-      <figure class="consulting-portrait">
-        <div class="about-portrait"><span class="ruri-portrait-glint" aria-hidden="true"></span>
-          <span class="portrait-orbit-node" aria-hidden="true"></span>
-          <div class="about-portrait-frame"><img src="/assets/images/brand/headshot.png" alt="Brett Sanderson" width="1024" height="1024" decoding="async"></div>
+  <section class="hero section-wrap" aria-labelledby="consulting-heading">
+        <div class="hero-copy reveal">
+          
+          <h1 id="consulting-heading">Proven marketing strategy, <em>hands&#8209;on execution</em></h1>
+<p class="hero-deck">I help business leaders and marketing teams identify opportunities, develop effective marketing strategies and create the campaigns, programs and materials that move their businesses forward.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#services">Explore my services <span aria-hidden="true"><svg class="site-direction-arrow" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></span></a>
+            <a class="button hero-portfolio-link" href="/portfolio/">Explore my portfolio <span aria-hidden="true"><svg class="site-direction-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a>
+            </div>
+          
         </div>
-        
-      </figure>
-    </div>
-  </section>
+        <div class="hero-art reveal" role="img" aria-label="Architectural optical glass inspired by Brett’s geometric artwork"></div>
+      </section>
   <section class="section-wrap consulting-services" id="services" aria-labelledby="services-heading">
     <div class="consulting-intro">
       <h2 class="consulting-heading" id="services-heading">How I can <em>help</em></h2>
@@ -566,30 +565,33 @@ row-gap: 12px;
       </article>
     </div>
   </section>
-  <section class="consulting-about" aria-labelledby="consulting-about-heading">
-    <div class="section-wrap consulting-about-inner">
-      <div class="consulting-about-copy">
-        <h2 class="consulting-heading" id="consulting-about-heading">Your experienced<br><em>marketing partner</em></h2>
+  <section class="about-band" id="about" aria-labelledby="consulting-about-heading">
+  <div class="section-wrap about-inner reveal">
+    <div class="about-copy">
+        <h2 id="consulting-about-heading">Your experienced<br><em>marketing partner</em></h2>
         <p>My background spans more than 15 years across marketing, technology and media, from producing award-winning agency campaigns to leading marketing teams and advising emerging businesses as a fractional CMO and strategic advisor.</p>
         <p>Having worked across startups, established businesses and agencies, I understand the challenges businesses face at different stages of growth. I can lead an initiative independently or work alongside your existing team, with the scope shaped around what your business actually needs.</p>
-        <a class="consulting-portfolio" href="/portfolio/">Explore my professional portfolio <span aria-hidden="true"><svg class="site-direction-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a>
+        <p class="portfolio-cta"><a href="/portfolio/">Explore my professional portfolio <span aria-hidden="true"><svg class="site-direction-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></a></p>
       </div>
-      <div class="consulting-credentials" aria-label="Relevant professional experience">
+    <figure class="about-portrait"><span class="ruri-portrait-glint" aria-hidden="true"></span>   <span class="portrait-orbit-node" aria-hidden="true"></span>
+      <div class="about-portrait-frame"><img src="/assets/images/brand/headshot.png" alt="Brett Sanderson" width="1024" height="1024" loading="lazy" decoding="async"></div>
+    </figure>
+     <div class="about-facts credibility-strip" role="group" aria-label="Professional credibility">
   <a href="/portfolio/#career">
     <strong>15+ years</strong>
-    <span>Across technology, marketing, media and commercial strategy <svg class="site-direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    <span>Across technology, marketing, media and commercial strategy <svg class="credibility-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
   </a>
   <a href="/portfolio/#advisory">
     <strong>Fractional CMO</strong>
-    <span>Helped launch Altan Insights alongside a $4 million seed round <svg class="site-direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+    <span>Helped launch Altan Insights alongside a $4 million seed round <svg class="credibility-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
   </a>
   <a href="https://www.linkedin.com/in/brettrsanderson/details/recommendations/" target="_blank" rel="noopener noreferrer">
     <strong>40+ recommendations</strong>
-    <span>From current and former colleagues <svg class="site-direction-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
+    <span>From current and former colleagues <svg class="credibility-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span>
   </a>
 </div>
-    </div>
-  </section>
+  </div>
+</section>
 <section class="contact-section contact-band section-pad contact-standard" id="contact"><div class="contact-card section-wrap reveal"><div class="contact-profile"><div><span class="cta-signature" aria-hidden="true"><span class="optical-mark"></span></span><h2>Let's <em>chat</em></h2><p>I'm interested in learning about your business, what you're looking<br class="consulting-desktop-break"> to accomplish, and exploring how I can help you get there.</p></div></div><div class="contact-actions">
     <div class="contact-email-actions" role="group" aria-label="Email actions">
 <a class="button button-dark" href="mailto:brettrsanderson@gmail.com">   <svg class="contact-mail-icon" viewBox="0 0 24 24" aria-hidden="true">     <rect x="2.5" y="4.5" width="19" height="15" rx="2"/>     <path d="m3 6 9 7 9-7"/>   </svg>   <span class="contact-button-label">Email</span>   <svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg> </a>
@@ -626,6 +628,6 @@ row-gap: 12px;
 </footer>
 </div>
 <script src="/assets/js/site.js?v=7"></script>
-<script type="module" src="/assets/js/identity.js?v=1"></script>
+<script type="module" src="/assets/js/homepage.js?v=2"></script>
 </body>
 </html>
