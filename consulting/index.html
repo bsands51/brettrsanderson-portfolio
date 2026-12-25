@@ -427,7 +427,26 @@
 @media(prefers-reduced-motion:reduce) {
   .consulting-service-icon { transition:none; }
 }
+/* Consulting capability band */
+@media (min-width: 681px) and (max-width: 1000px) {
+  .consulting-signal-band .signal-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 
+@media (max-width: 680px) {
+  .consulting-signal-band .signal-track {
+    grid-template-rows: repeat(2, minmax(46px, auto));
+  }
+
+  .consulting-signal-band .signal-track span:last-child {
+    grid-column: auto;
+  }
+
+  .consulting-signal-band .signal-track span:nth-of-type(n+3) {
+    border-bottom: 0;
+  }
+}
   </style>
   <link rel="stylesheet" href="/assets/css/brand.css?v=1" />
   <link rel="stylesheet" href="/assets/css/inner-pages.css?v=1" />
@@ -464,7 +483,19 @@
         </div>
         <div class="hero-art reveal" role="img" aria-label="Architectural optical glass inspired by Brett’s geometric artwork"></div>
       </section>
-  <section class="section-wrap consulting-services" id="services" aria-labelledby="services-heading">
+  <section class="signal-band consulting-signal-band" aria-label="Consulting capabilities">
+  <div class="signal-track">
+    <span>MARKETING STRATEGY &amp; GROWTH</span>
+    <b class="signature-star" aria-hidden="true"></b>
+    <span>PRODUCT MARKETING &amp; GO-TO-MARKET</span>
+    <b class="signature-star" aria-hidden="true"></b>
+    <span>PITCH DEVELOPMENT &amp; SALES ENABLEMENT</span>
+    <b class="signature-star" aria-hidden="true"></b>
+    <span>BRAND &amp; CONTENT</span>
+  </div>
+</section>
+
+<section class="section-wrap consulting-services" id="services" aria-labelledby="services-heading">
     <div class="consulting-intro">
       <h2 class="consulting-heading" id="services-heading">How I can <em>help</em></h2>
       <p>Whether you're looking for ongoing marketing guidance or help with a specific project,<br class="consulting-desktop-break"> I offer flexible support based on your business needs, priorities and resources.</p>
