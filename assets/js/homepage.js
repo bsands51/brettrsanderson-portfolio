@@ -2,7 +2,7 @@
 // WebGL 1, no external dependencies. The photograph is also the non-GPU fallback.
 import { softLaminateFragment } from "./optical-glass.js";
 import "./identity.js";
-import "./data-flow.js";
+if (document.querySelector(".gtm-system")) import("./data-flow.js");
 const art=document.querySelector('.hero-art');
 const hero=document.querySelector('.hero');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
