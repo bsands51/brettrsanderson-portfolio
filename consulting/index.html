@@ -107,20 +107,20 @@
   border-radius: 8px;
   background: var(--surface);
   display: grid;
-  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-  grid-template-areas:
-    "icon offerings"
-    "heading offerings"
-    "description offerings";
-  grid-template-rows: auto auto 1fr;
-  column-gap: 32px;
-  row-gap: 14px;
+grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.4fr);
+grid-template-areas:
+  "icon heading offerings"
+  "icon description offerings";
+grid-template-rows: auto 1fr;
+column-gap: 24px;
+row-gap: 12px;
   align-content: start;
 }
 
 .consulting-service .consulting-service-icon {
   grid-area: icon;
   justify-self: start;
+  align-self: start;
 }
 
 .consulting-service h3 {
@@ -227,16 +227,20 @@
     
       
       .consulting-service {
-        padding: 22px;
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas:
-          "icon"
-          "heading"
-          "description"
-          "offerings";
-        grid-template-rows: auto;
-        gap: 12px;
-      }
+  padding: 22px;
+  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-areas:
+    "icon heading"
+    "description description"
+    "offerings offerings";
+  grid-template-rows: auto;
+  column-gap: 16px;
+  row-gap: 12px;
+}
+
+.consulting-service h3 {
+  align-self: center;
+}
 
       .consulting-service ul {
         border-left: 0;
