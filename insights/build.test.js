@@ -40,8 +40,8 @@ test('Kit form appears on both preview and production; private samples stay excl
     assert.match(page,/data-element="submit"/);
     assert.match(page,/data-uid="45aeff4722"/);
     assert.match(page,/recaptcha&quot;:\{&quot;enabled&quot;:true/);
-    assert.match(page,/return_visitor&quot;:\{&quot;action&quot;:&quot;hide/);
-    assert.match(page,/New insights will be delivered directly to your inbox/);
+    assert.match(page,/return_visitor&quot;:\{&quot;action&quot;:&quot;custom_content&quot;,&quot;custom_content&quot;:&quot;Thanks for subscribing!/);
+    assert.match(page,/success_message&quot;:&quot;Thanks for subscribing!/);
     assert.match(page,/Built with Kit/);
     assert.match(page,/insights_subscription/);
     assert.doesNotMatch(page,/placeholder="Your email address" disabled/);

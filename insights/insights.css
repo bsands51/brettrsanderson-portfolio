@@ -75,5 +75,7 @@
 #insights-kit-form .formkit-powered-by-convertkit:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 #insights-kit-form .formkit-alert { margin:0 0 16px; text-align:left; font-size:15px; }
 #insights-kit-form .formkit-alert-success { color:var(--ink); background:var(--surface-tint); border-color:var(--line); }
+/* Kit replaces the form with this content for returning subscribers. */
+#insights-kit-form .seva-custom-content, .insights-signup .seva-custom-content { max-width:620px; padding:12px; margin:0; background:var(--surface-tint); color:var(--ink); border:1px solid var(--line); border-radius:5px; font-size:15px; line-height:1.5; text-align:left; mix-blend-mode:normal; }
 @media(max-width:480px) { #insights-kit-form .formkit-fields[data-stacked] { flex-direction:column; gap:10px; } #insights-kit-form button.formkit-submit { width:100%; } }
 @media(prefers-reduced-motion:reduce) { #insights-kit-form .formkit-spinner > div { animation:none; } }
