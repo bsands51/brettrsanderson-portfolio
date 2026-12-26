@@ -2551,18 +2551,18 @@ font: 700 18px/1.4 var(--sans);
     border-bottom: 0;
   }
 }
-/* Footer privacy link */
-.footer-privacy {
+footer a.footer-privacy {
   display: block;
   width: fit-content;
-  margin-top: 4px;
-  font-size: 11px;
-  line-height: 1.5;
-  color: inherit;
+  margin-top: 2px;
+  font-size: 10px !important;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #647084;
   text-decoration: none;
 }
 
-.footer-privacy:hover,
-.footer-privacy:focus-visible {
+footer a.footer-privacy:hover,
+footer a.footer-privacy:focus-visible {
   text-decoration: underline;
 }
