@@ -2,16 +2,16 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {parseArticle,build} from './build.js';
-const data={title:'A test article',slug:'test-publication',description:'Test description',date:'2026-12-25',category:'Strategy',tags:['Test'],image:'/insights/assets/test.png',imageAlt:'Test image',draft:false,featured:true};
+const data={title:'A test article',slug:'test-publication',description:'Test description',newsletterTeaser:"When product marketing teams evaluate outcomes, the most meaningful signals often sit outside the headline dashboard. This article examines how strategy, customer insight & commercial execution connect, and why apparently strong results can still conceal important gaps. It introduces a framework for identifying those trade-offs and deciding where the next investment of effort matters most.",date:'2026-12-25',category:'Strategy',tags:['Test'],image:'/insights/assets/test.png',imageAlt:'Test image',draft:false,featured:true};
 const md=(overrides={},body='## A heading\n\nA paragraph with **emphasis** and [a link](/portfolio/).')=>'---\n'+JSON.stringify({...data,...overrides},null,2)+'\n---\n'+body+'\n';
 test('approved Markdown generates safe HTML and metadata',()=>{
  const a=parseArticle(md(),'test.md',{verifyAsset:()=>true});
- assert.equal(a.slug,data.slug);assert.match(a.html,/<h2>A heading<\/h2>/);assert.match(a.html,/<strong>emphasis<\/strong>/);assert.equal(a.readingTime,1);
+ assert.equal(a.slug,data.slug);assert.equal(a.newsletterTeaser,data.newsletterTeaser);assert.match(a.html,/<h2>A heading<\/h2>/);assert.match(a.html,/<strong>emphasis<\/strong>/);assert.equal(a.readingTime,1);
 });
 test('drafts are omitted; malformed and unsafe content is rejected',()=>{
  const opts={verifyAsset:()=>true};
  assert.equal(parseArticle(md({draft:true}),'draft.md',opts),null);
- for(const overrides of [{draft:undefined},{slug:'../escape'},{date:'2026-02-30'},{imageAlt:''},{tags:'test'}]) assert.throws(()=>parseArticle(md(overrides),'bad.md',opts));
+ for(const overrides of [{draft:undefined},{slug:'../escape'},{date:'2026-02-30'},{imageAlt:''},{tags:'test'},{newsletterTeaser:undefined},{newsletterTeaser:'Too short'},{newsletterTeaser:'word '.repeat(101)},{newsletterTeaser:data.newsletterTeaser+' <b>HTML</b>'},{newsletterTeaser:data.newsletterTeaser+' https://example.com'}]) assert.throws(()=>parseArticle(md(overrides),'bad.md',opts));
  for(const body of ['<script>alert(1)</script>','[bad](javascript:alert%281%29)','# duplicate title']) assert.throws(()=>parseArticle(md({},body),'bad.md',opts));
 });
 test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=>{
@@ -25,7 +25,14 @@ test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=
   const page=fs.readFileSync('dist/insights/test-publication/index.html','utf8');
   assert.match(page,/"@type":"BlogPosting"/);assert.match(page,/aria-current="page">Insights/);
   assert.match(fs.readFileSync('dist/sitemap.xml','utf8'),/insights\/test-publication\//);
-  assert.match(fs.readFileSync('dist/insights/rss.xml','utf8'),/insights\/test-publication\//);
+  const rss=fs.readFileSync('dist/insights/rss.xml','utf8');
+  assert.match(rss,/insights\/test-publication\//);
+  assert.ok(rss.includes('<description>'+data.newsletterTeaser.replace(/&/g,'&amp;')+'</description>'));
+  assert.ok(!rss.includes('<description>'+data.description+'</description>'));
+  assert.ok(rss.includes('<guid isPermaLink="true">https://www.brettrsanderson.com/insights/test-publication/</guid>'));
+  assert.ok(!rss.includes('utm_'));
+  assert.ok(page.includes('Test description'));
+  assert.ok(!page.includes(data.newsletterTeaser));
   assert.ok(!fs.existsSync('dist/insights/content'));assert.ok(!fs.existsSync('dist/insights/do-not-publish'));assert.ok(!fs.existsSync('dist/insights/build.js'));
   fs.unlinkSync(content);build();assert.ok(!fs.existsSync('dist/insights/test-publication'));
  } finally {for(const p of [content,draft,image]) if(fs.existsSync(p))fs.unlinkSync(p);build({preview:true});}

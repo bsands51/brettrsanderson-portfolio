@@ -15,6 +15,7 @@ Example Markdown (save as `article-slug.md`):
   "title": "Article title",
   "slug": "article-slug",
   "description": "A concise article summary.",
+  "newsletterTeaser": "When product marketing teams evaluate outcomes, the most meaningful signals often sit outside the headline dashboard. This article examines how strategy, customer insight, and commercial execution connect, and why apparently strong results can still conceal important gaps. It introduces a framework for identifying those trade-offs and deciding where the next investment of effort matters most.",
   "date": "2027-01-05",
   "category": "Product marketing",
   "tags": ["Positioning", "Go-to-market"],
@@ -34,6 +35,7 @@ Article body.
 
 Metadata is a JSON object inside the standard front-matter delimiters. This keeps validation deterministic and avoids another dependency. Use one H1 per page: the generator produces it from the title. Use H2/H3 headings in the Markdown body. Use absolute HTTPS links or root-relative website links. Inline visuals must be local approved artwork with descriptive alt text.
 
+- Blog Writer supplies `newsletterTeaser`, a separate editorially reviewed 50–100-word plain-text introduction that preserves the article's voice and gives readers a reason to click. This field is required for approved articles and maps verbatim (XML-escaped) to the RSS item's `<description>`; the article's `description` remains the deck, SEO, social and schema description. The RSS title, link and GUID use the published headline and canonical URL. The email workflow copies the title and decoded teaser without rewriting; it adds “Read the article” and privacy-appropriate UTM parameters to the email link only. Do not embed the CTA, tracking link, raw HTML or subscriber information in the teaser; do not send automatically without separate authorization. Missing or invalid teasers fail approved-article validation rather than silently falling back to SEO metadata. Drafts remain excluded. Before deployment, ensure any already-published article has an approved teaser; do not invent/backfill copy.
 - Set `featured: true` for at most one article; otherwise the most recent article is featured.
 - To update an article without changing its URL, edit its Markdown and optionally add an `updated` date (YYYY-MM-DD). Keep the slug stable.
 - `draft: true` prevents page generation but **does not make a public GitHub file private**. Do not commit unpublished work.
