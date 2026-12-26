@@ -2551,22 +2551,18 @@ font: 700 18px/1.4 var(--sans);
     border-bottom: 0;
   }
 }
-/* Secondary legal footer */
-.footer-legal {
-  padding: 0 24px 20px;
-  text-align: center;
+/* Footer privacy link */
+.footer-privacy {
+  display: block;
+  width: fit-content;
+  margin-top: 4px;
   font-size: 11px;
   line-height: 1.5;
-}
-
-.footer-legal a {
   color: inherit;
-  opacity: 0.65;
   text-decoration: none;
 }
 
-.footer-legal a:hover,
-.footer-legal a:focus-visible {
-  opacity: 1;
+.footer-privacy:hover,
+.footer-privacy:focus-visible {
   text-decoration: underline;
 }
