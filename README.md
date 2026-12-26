@@ -9,7 +9,7 @@ The website showcases my professional experience, selected work, strategic frame
 ## Technical overview
 
 - **Frontend:** HTML5, CSS3 and vanilla JavaScript
-- **Architecture:** Lightweight, responsive static website with no external framework or build dependencies
+- **Architecture:** Lightweight, responsive static website with a small Markdown-to-HTML publishing build and no frontend framework
 - **Hosting and deployment:** Vercel
 - **Version control:** GitHub
 - **Structured data:** Schema.org JSON-LD
@@ -35,3 +35,7 @@ The project reflects my broader interest in applying emerging technologies to pr
 ## Copyright
 
 © Brett Sanderson. All rights reserved. Third-party trademarks, publications and referenced materials remain the property of their respective owners.
+
+## Insights publishing
+
+Articles are generated from Markdown using a reusable template. See [Insights publishing](insights/PUBLISHING.md) for the publishing workflow.
