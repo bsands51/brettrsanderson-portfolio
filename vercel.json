@@ -109,5 +109,7 @@
       "source": "/ruri/optical-glass.js",
       "destination": "/assets/js/optical-glass.js"
     }
-  ]
+  ],
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist"
 }

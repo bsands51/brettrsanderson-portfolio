@@ -1,0 +1,8 @@
+{
+  "name": "brettrsanderson-site",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node insights/build.js", "preview": "node insights/build.js --preview", "test": "node --test insights/build.test.js" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "marked": "17.0.5" }
+}
