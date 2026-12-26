@@ -69,7 +69,10 @@
 #insights-kit-form button.formkit-submit:hover { filter:brightness(1.12); }
 #insights-kit-form button.formkit-submit:disabled { cursor:wait; }
 #insights-kit-form :is(input,button):focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
-#insights-kit-form .formkit-powered-by-convertkit-container { margin:12px 0 0; justify-content:flex-start; }
+#insights-kit-form .formkit-powered-by-convertkit-container { margin:4px 0 0; justify-content:flex-end; }
+#insights-kit-form .formkit-powered-by-convertkit[data-variant="dark"] { width:100px; height:36px; margin:0; background-size:100px auto; opacity:.74; }
+#insights-kit-form .formkit-powered-by-convertkit:is(:hover,:focus-visible) { opacity:1; background-color:transparent; transform:none; }
+#insights-kit-form .formkit-powered-by-convertkit:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
 #insights-kit-form .formkit-alert { margin:0 0 16px; text-align:left; font-size:15px; }
 #insights-kit-form .formkit-alert-success { color:var(--ink); background:var(--surface-tint); border-color:var(--line); }
 @media(max-width:480px) { #insights-kit-form .formkit-fields[data-stacked] { flex-direction:column; gap:10px; } #insights-kit-form button.formkit-submit { width:100%; } }
