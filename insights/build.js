@@ -27,7 +27,10 @@ export function parseArticle(text, filename, {verifyAsset=validAsset}={}) {
   if (!m || typeof m !== 'object' || Array.isArray(m)) fail(filename+': metadata must be an object');
   if (m.draft === true) return null;
   if (m.draft !== false) fail(filename+': explicitly set draft to false for an approved article');
-  for (const k of ['title','slug','description','category','date','image','imageAlt']) if (typeof m[k]!=='string'||!m[k].trim()) fail(filename+': missing '+k);
+  for (const k of ['title','slug','description','newsletterTeaser','category','date','image','imageAlt']) if (typeof m[k]!=='string'||!m[k].trim()) fail(filename+': missing '+k);
+  // Newsletter teaser is editorially written, never derived from the SEO description.
+  const teaserWords=m.newsletterTeaser.trim().split(/\s+/).length;
+  if(teaserWords<50||teaserWords>100||/<[^>]+>|https?:\/\/|www\./i.test(m.newsletterTeaser)) fail(filename+': newsletterTeaser must be 50–100 words of plain text without URLs');
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(m.slug) || ['assets','content','private-drafts','preview','index','rss','build','article-template'].includes(m.slug)) fail(filename+': invalid/reserved slug');
   if (!validDate(m.date)) fail(filename+': invalid date (YYYY-MM-DD)');
   if (m.updated && (!validDate(m.updated)||m.updated<m.date)) fail(filename+': invalid updated date');
@@ -120,7 +123,7 @@ export function build({preview=false,output=path.join(root,'dist')}={}) {
   for(const a of visible) write('insights/'+a.slug+'/index.html',render(a.title+' | Brett Sanderson',meta(a,preview),articleMain(a,visible,demo)));
   const sitemap=read('sitemap.xml').replace('</urlset>',(articles.length?[base+'/insights/',...articles.map(a=>base+route(a))]:[]).map(url=>'  <url>\n    <loc>'+escape(url)+'</loc>\n  </url>\n').join('')+'</urlset>');
   write('sitemap.xml',sitemap);
-  const rss='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Brett Sanderson | Insights</title><link>'+base+'/insights/</link><description>'+escape(intro)+'</description><language>en-us</language><atom:link href="'+base+'/insights/rss.xml" rel="self" type="application/rss+xml"/>'+articles.map(a=>'<item><title>'+escape(a.title)+'</title><link>'+base+route(a)+'</link><guid isPermaLink="true">'+base+route(a)+'</guid><description>'+escape(a.description)+'</description><pubDate>'+new Date(a.date+'T00:00:00Z').toUTCString()+'</pubDate><category>'+escape(a.category)+'</category></item>').join('')+'</channel></rss>\n';
+  const rss='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Brett Sanderson | Insights</title><link>'+base+'/insights/</link><description>'+escape(intro)+'</description><language>en-us</language><atom:link href="'+base+'/insights/rss.xml" rel="self" type="application/rss+xml"/>'+articles.map(a=>'<item><title>'+escape(a.title)+'</title><link>'+base+route(a)+'</link><guid isPermaLink="true">'+base+route(a)+'</guid><description>'+escape(a.newsletterTeaser)+'</description><pubDate>'+new Date(a.date+'T00:00:00Z').toUTCString()+'</pubDate><category>'+escape(a.category)+'</category></item>').join('')+'</channel></rss>\n';
   write('insights/rss.xml',rss);
   console.log('Built '+articles.length+' approved article(s)'+(demo?' and '+visible.length+' preview-only samples':'')+' into dist.');
 }
