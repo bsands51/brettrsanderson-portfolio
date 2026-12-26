@@ -55,11 +55,25 @@
 .insights-signup { border-top:1px solid var(--line); padding-block:clamp(34px,5vw,62px); }
 .insights-signup h2 { font-family:var(--display); font-size:clamp(28px,3.3vw,44px); font-weight:650; line-height:1.14; letter-spacing:-.045em; margin:0 0 12px; }
 .insights-signup p { color:var(--muted); font-size:clamp(17px,1.5vw,20px); line-height:1.6; margin:0 0 24px; }
-.insights-signup-form { display:flex; align-items:stretch; gap:12px; max-width:620px; }
+/* Keep Kit's functional hooks, validation, spinner and required free-plan badge.
+   Override its presentation locally, without touching shared site CSS. */
+#insights-kit-form { max-width:620px; margin:0; }
+#insights-kit-form [data-style="clean"] { padding:0; }
+#insights-kit-form .formkit-fields[data-stacked] { display:flex; flex-wrap:nowrap; align-items:stretch; gap:12px; margin:0; }
+#insights-kit-form .formkit-field { flex:1 1 0; min-width:0; margin:0; }
 .insights-signup-label { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.insights-signup-form input { flex:1; min-width:0; min-height:52px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); padding:14px 16px; border-radius:5px; font:inherit; font-size:16px; }
-.insights-signup-form input::placeholder { color:var(--muted); opacity:1; }
-.insights-signup-form button { min-height:52px; display:inline-flex; align-items:center; justify-content:space-between; gap:22px; border:1px solid var(--midnight); background:var(--midnight); color:var(--white); font:inherit; font-weight:600; padding:14px 20px; border-radius:5px; white-space:nowrap; }
-.insights-signup-form :is(input,button):disabled { opacity:1; cursor:default; }
-.insights-signup-form input:focus-visible,.insights-signup-form button:focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
-@media(max-width:480px) { .insights-signup-form { flex-direction:column; gap:10px; }.insights-signup-form button { justify-content:space-between; width:100%; } }
+#insights-kit-form input.formkit-input { width:100%; min-width:0; min-height:52px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); padding:14px 16px; border-radius:5px; font:inherit; font-size:16px; }
+#insights-kit-form input.formkit-input::placeholder { color:var(--muted); opacity:1; }
+#insights-kit-form button.formkit-submit { position:relative; flex:0 0 auto; min-height:52px; margin:0; border:1px solid var(--midnight); background:var(--midnight); color:var(--white); font:inherit; font-weight:600; padding:0; border-radius:5px; white-space:nowrap; cursor:pointer; }
+#insights-kit-form button.formkit-submit > span { display:flex; align-items:center; justify-content:space-between; gap:22px; padding:14px 20px; background:transparent; }
+#insights-kit-form button.formkit-submit:hover { filter:brightness(1.12); }
+#insights-kit-form button.formkit-submit:disabled { cursor:wait; }
+#insights-kit-form :is(input,button):focus-visible { outline:2px solid var(--focus); outline-offset:3px; }
+#insights-kit-form .formkit-powered-by-convertkit-container { margin:4px 0 0; justify-content:flex-end; }
+#insights-kit-form .formkit-powered-by-convertkit[data-variant="dark"] { width:100px; height:36px; margin:0; background-size:100px auto; opacity:.74; }
+#insights-kit-form .formkit-powered-by-convertkit:is(:hover,:focus-visible) { opacity:1; background-color:transparent; transform:none; }
+#insights-kit-form .formkit-powered-by-convertkit:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+#insights-kit-form .formkit-alert { margin:0 0 16px; text-align:left; font-size:15px; }
+#insights-kit-form .formkit-alert-success { color:var(--ink); background:var(--surface-tint); border-color:var(--line); }
+@media(max-width:480px) { #insights-kit-form .formkit-fields[data-stacked] { flex-direction:column; gap:10px; } #insights-kit-form button.formkit-submit { width:100%; } }
+@media(prefers-reduced-motion:reduce) { #insights-kit-form .formkit-spinner > div { animation:none; } }

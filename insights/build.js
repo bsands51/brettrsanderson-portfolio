@@ -104,9 +104,8 @@ export function build({preview=false,output=path.join(root,'dist')}={}) {
   if(articles.filter(a=>a.featured).length>1) fail('Only one article may be featured');
   const demo=preview&&articles.length===0;
   const visible=demo?demoArticles():articles;
-  // Until Kit supplies the real embed, this is explicitly a non-submitting preview.
-  // Do not render an inactive subscription form in production.
-  const signup=preview?'<section class="section-wrap insights-signup" aria-labelledby="insights-signup-title"><h2 id="insights-signup-title">Stay informed</h2><p>Receive new articles and perspectives directly in your inbox</p><form class="insights-signup-form" aria-label="Subscription form preview (not connected)"><label class="insights-signup-label" for="insights-signup-email">Your email address</label><input id="insights-signup-email" type="email" name="email" autocomplete="email" placeholder="Your email address" disabled><button type="button" disabled>Subscribe '+directionArrow+'</button></form></section>':'';
+  // The same reviewed Kit embed is shared by the index and every article.
+  const signup=read('insights/signup.template.html');
   const render=(title,metadata,main)=>template.replace(/\{\{(\w+)\}\}/g,(_,k)=>({title:escape(title),metadata,main,header,footer,sharedStyles,analytics,signup})[k]??fail('Unknown template token: '+k));
   // Rebuild from an explicit allowlist. The public tree never contains source Markdown,
   // private drafts, templates, build scripts, or developer files.
