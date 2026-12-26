@@ -289,7 +289,13 @@ html[data-ruri=artwork-iii] .method-principle .status-dot {
 --mark-size:16px;vertical-align:-3px;margin-right:8px;background:url('/favicon.svg') center/contain no-repeat
 }
 html[data-ruri=artwork-iii] .footer-credit .optical-mark {
- --mark-size:var(--ruri-signature-size);width:var(--mark-size);height:var(--mark-size);position:absolute;left:0;top:50%;transform:translateY(-50%)
+  --mark-size: var(--ruri-signature-size);
+  width: var(--mark-size);
+  height: var(--mark-size);
+  position: absolute;
+  left: 0;
+  top: 9.75px;
+  transform: translateY(-50%);
 }
 html[data-ruri=artwork-iii] .cta-signature {
  display:flex;align-items:center;gap:10px;margin-bottom:17px;width:max-content
