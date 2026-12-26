@@ -115,16 +115,11 @@ export function build({preview=false,output=path.join(root,'dist')}={}) {
   for(const item of ['assets','favicon.svg','robots.txt']) fs.cpSync(path.join(root,item),path.join(output,item),{recursive:true});
   fs.cpSync(path.join(root,'insights/assets'),path.join(output,'insights/assets'),{recursive:true,filter:(src)=>fs.statSync(src).isDirectory()||/\.(webp|png|jpe?g|avif)$/i.test(src)});
   write('insights/insights.css',read('insights/insights.css'));
-  for(const p of sitePages){
-    let html=read(p);
-    for(const type of ['header','footer']) {const fragment=shellPart(html,type);html=html.replace(fragment,()=>addNav(fragment));}
-    html=html.replace(/<link\b[^>]*href="\/assets\/css\/brand\.css[^"]*"[^>]*>/,m=>m+'\n  <link rel="stylesheet" href="/insights/insights.css?v=1">');
-    if(!html.includes('/insights/insights.css')) fail('Shared stylesheet insertion failed: '+p);
-    write(p,html);
-  }
-  write('insights/index.html',render('Insights | Brett Sanderson',meta(null,preview),indexMain(visible,demo)));
+  // Preserve every existing HTML page byte-for-byte; Insights is a standalone release.
+  for(const p of sitePages) write(p,fs.readFileSync(path.join(root,p)));
+  write('insights/index.html',render('Insights | Brett Sanderson',meta(null,preview||articles.length===0),indexMain(visible,demo)));
   for(const a of visible) write('insights/'+a.slug+'/index.html',render(a.title+' | Brett Sanderson',meta(a,preview),articleMain(a,visible,demo)));
-  const sitemap=read('sitemap.xml').replace('</urlset>',[base+'/insights/',...articles.map(a=>base+route(a))].map(url=>'  <url>\n    <loc>'+escape(url)+'</loc>\n  </url>\n').join('')+'</urlset>');
+  const sitemap=read('sitemap.xml').replace('</urlset>',(articles.length?[base+'/insights/',...articles.map(a=>base+route(a))]:[]).map(url=>'  <url>\n    <loc>'+escape(url)+'</loc>\n  </url>\n').join('')+'</urlset>');
   write('sitemap.xml',sitemap);
   const rss='<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Brett Sanderson | Insights</title><link>'+base+'/insights/</link><description>'+escape(intro)+'</description><language>en-us</language><atom:link href="'+base+'/insights/rss.xml" rel="self" type="application/rss+xml"/>'+articles.map(a=>'<item><title>'+escape(a.title)+'</title><link>'+base+route(a)+'</link><guid isPermaLink="true">'+base+route(a)+'</guid><description>'+escape(a.description)+'</description><pubDate>'+new Date(a.date+'T00:00:00Z').toUTCString()+'</pubDate><category>'+escape(a.category)+'</category></item>').join('')+'</channel></rss>\n';
   write('insights/rss.xml',rss);

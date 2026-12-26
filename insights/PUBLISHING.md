@@ -54,6 +54,6 @@ insights/
   PUBLISHING.md
 ```
 
-`npm install` (Node 22 or later), `npm test`, `npm run preview`, then serve `dist/` locally. `npm run build` makes the production build. Vercel uses the same command and serves only `dist/`. The existing static assets and pages are copied into the output; the generator inserts the Insights link and shared navigation CSS while retaining existing page interactions. It reads the current homepage header and footer for Insights pages each time. Sources, templates and scripts are never copied to the deployment. The existing rewrite rules remain in vercel.json.
+`npm install` (Node 22 or later), `npm test`, `npm run preview`, then serve `dist/` locally. `npm run build` makes the production build. Vercel uses the same command and serves only `dist/`. The existing static assets and pages are copied byte-for-byte into the output; Insights navigation is added only to the Insights pages. Adding Insights links to the other site pages requires a separate approved change. It reads the current homepage header and footer for Insights pages each time. Sources, templates and scripts are never copied to the deployment. The existing rewrite rules remain in vercel.json.
 
-Do not edit generated files. Review changes to the build configuration in a Vercel preview before deployment. Production should launch with approved real content, not illustrative samples.
+Do not edit generated files. Review changes to the build configuration in a Vercel preview before deployment. The empty live index is marked noindex and excluded from the sitemap until the first approved article is published. Sample content stays preview-only. The signup field also stays preview-only until a real Kit form is connected and tested.

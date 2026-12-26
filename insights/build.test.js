@@ -21,7 +21,7 @@ test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=
   fs.writeFileSync(content,md());fs.writeFileSync(draft,md({draft:true,slug:'do-not-publish'},'PRIVATE TEST MARKER'));
   fs.writeFileSync(image,Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR0sAAAAASUVORK5CYII=','base64'));
   build();
-  for(const p of ['index.html','portfolio/index.html','consulting/index.html','privacy/index.html']) assert.match(fs.readFileSync('dist/'+p,'utf8'),/href="\/insights\/">/);
+  for(const p of ['index.html','portfolio/index.html','consulting/index.html','privacy/index.html']) assert.deepEqual(fs.readFileSync('dist/'+p),fs.readFileSync(p));
   const page=fs.readFileSync('dist/insights/test-publication/index.html','utf8');
   assert.match(page,/"@type":"BlogPosting"/);assert.match(page,/aria-current="page">Insights/);
   assert.match(fs.readFileSync('dist/sitemap.xml','utf8'),/insights\/test-publication\//);
@@ -39,5 +39,7 @@ test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=
   assert.match(preview,/type="button" disabled>Subscribe/);
   build();
   assert.doesNotMatch(fs.readFileSync('dist/insights/index.html','utf8'),/insights-signup-form/);
+  assert.match(fs.readFileSync('dist/insights/index.html','utf8'),/noindex, nofollow/);
+  assert.doesNotMatch(fs.readFileSync('dist/sitemap.xml','utf8'),/\/insights\//);
   build({preview:true});
 });
