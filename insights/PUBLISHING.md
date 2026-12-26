@@ -48,6 +48,7 @@ insights/
   content/                 approved Markdown files
   assets/                  approved editorial artwork
   article.template.html    shared page shell
+  signup.template.html     shared Kit subscription embed
   insights.css             editorial and added-navigation styles
   build.js                 deterministic static generator
   build.test.js            publishing regression checks
@@ -56,4 +57,4 @@ insights/
 
 `npm install` (Node 22 or later), `npm test`, `npm run preview`, then serve `dist/` locally. `npm run build` makes the production build. Vercel uses the same command and serves only `dist/`. The existing static assets and pages are copied byte-for-byte into the output; Insights navigation is added only to the Insights pages. Adding Insights links to the other site pages requires a separate approved change. It reads the current homepage header and footer for Insights pages each time. Sources, templates and scripts are never copied to the deployment. The existing rewrite rules remain in vercel.json.
 
-Do not edit generated files. Review changes to the build configuration in a Vercel preview before deployment. The empty live index is marked noindex and excluded from the sitemap until the first approved article is published. Sample content stays preview-only. The signup field also stays preview-only until a real Kit form is connected and tested.
+Do not edit generated files. Review changes to the build configuration in a Vercel preview before deployment. The empty live index is marked noindex and excluded from the sitemap until the first approved article is published. Sample content stays preview-only. The signup form is generated from `signup.template.html` on every Insights page. It posts directly to Kit, with free-plan attribution and invisible reCAPTCHA. If settings change in Kit, refresh the raw HTML embed while preserving the site styling, accessibility hooks and success-only GA4 event. Test subscription and confirm it appears in Kit before approving production deployment. No subscriber data is sent to GA4 by the custom event.

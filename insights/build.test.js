@@ -31,15 +31,24 @@ test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=
  } finally {for(const p of [content,draft,image]) if(fs.existsSync(p))fs.unlinkSync(p);build({preview:true});}
 });
 
- test('unconfigured subscription form is preview-only and cannot submit',()=>{
-  build({preview:true});
-  const preview=fs.readFileSync('dist/insights/index.html','utf8');
-  assert.match(preview,/insights-signup-form/);
-  assert.match(preview,/placeholder="Your email address" disabled/);
-  assert.match(preview,/type="button" disabled>Subscribe/);
-  build();
-  assert.doesNotMatch(fs.readFileSync('dist/insights/index.html','utf8'),/insights-signup-form/);
-  assert.match(fs.readFileSync('dist/insights/index.html','utf8'),/noindex, nofollow/);
-  assert.doesNotMatch(fs.readFileSync('dist/sitemap.xml','utf8'),/\/insights\//);
+test('Kit form appears on both preview and production; private samples stay excluded',()=>{
+  for(const preview of [true,false]) {
+    build({preview});
+    const page=fs.readFileSync('dist/insights/index.html','utf8');
+    assert.match(page,/action="https:\/\/app.kit.com\/forms\/10384493\/subscriptions"/);
+    assert.match(page,/name="email_address"/);
+    assert.match(page,/data-element="submit"/);
+    assert.match(page,/data-uid="45aeff4722"/);
+    assert.match(page,/recaptcha&quot;:\{&quot;enabled&quot;:true/);
+    assert.match(page,/return_visitor&quot;:\{&quot;action&quot;:&quot;hide/);
+    assert.match(page,/New insights will be delivered directly to your inbox/);
+    assert.match(page,/Built with Kit/);
+    assert.match(page,/insights_subscription/);
+    assert.doesNotMatch(page,/placeholder="Your email address" disabled/);
+    assert.match(page,/noindex, nofollow/);
+    assert.doesNotMatch(fs.readFileSync('dist/sitemap.xml','utf8'),/\/insights\//);
+    assert.ok(!fs.existsSync('dist/insights/signup.template.html'));
+    if(preview) assert.match(fs.readFileSync('dist/insights/preview-rethinking-product-marketing/index.html','utf8'),/id="insights-kit-form"/);
+  }
   build({preview:true});
 });
