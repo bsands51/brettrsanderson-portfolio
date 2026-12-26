@@ -30,3 +30,14 @@ test('end to end: publish, exclude drafts, generate SEO, remove stale pages',()=
   fs.unlinkSync(content);build();assert.ok(!fs.existsSync('dist/insights/test-publication'));
  } finally {for(const p of [content,draft,image]) if(fs.existsSync(p))fs.unlinkSync(p);build({preview:true});}
 });
+
+ test('unconfigured subscription form is preview-only and cannot submit',()=>{
+  build({preview:true});
+  const preview=fs.readFileSync('dist/insights/index.html','utf8');
+  assert.match(preview,/insights-signup-form/);
+  assert.match(preview,/placeholder="Your email address" disabled/);
+  assert.match(preview,/type="button" disabled>Subscribe/);
+  build();
+  assert.doesNotMatch(fs.readFileSync('dist/insights/index.html','utf8'),/insights-signup-form/);
+  build({preview:true});
+});

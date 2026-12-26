@@ -6,7 +6,7 @@ import { marked } from 'marked';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const base = 'https://www.brettrsanderson.com';
 const sitePages = ['index.html','portfolio/index.html','consulting/index.html','privacy/index.html'];
-const intro = 'What it takes to bring products to market, build effective marketing organizations and make emerging technology work for the business.';
+const intro = 'Original perspectives and practical frameworks on product marketing, advertising technology, go-to-market strategy and the evolving role of AI';
 const read = (p) => fs.readFileSync(path.join(root,p),'utf8');
 const escape = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const jsonScript = (o) => JSON.stringify(o).replace(/</g,'\\u003c');
@@ -104,7 +104,10 @@ export function build({preview=false,output=path.join(root,'dist')}={}) {
   if(articles.filter(a=>a.featured).length>1) fail('Only one article may be featured');
   const demo=preview&&articles.length===0;
   const visible=demo?demoArticles():articles;
-  const render=(title,metadata,main)=>template.replace(/\{\{(\w+)\}\}/g,(_,k)=>({title:escape(title),metadata,main,header,footer,sharedStyles,analytics})[k]??fail('Unknown template token: '+k));
+  // Until Kit supplies the real embed, this is explicitly a non-submitting preview.
+  // Do not render an inactive subscription form in production.
+  const signup=preview?'<section class="section-wrap insights-signup" aria-labelledby="insights-signup-title"><h2 id="insights-signup-title">Stay informed</h2><p>Receive new articles and perspectives directly in your inbox</p><form class="insights-signup-form" aria-label="Subscription form preview (not connected)"><label class="insights-signup-label" for="insights-signup-email">Your email address</label><input id="insights-signup-email" type="email" name="email" autocomplete="email" placeholder="Your email address" disabled><button type="button" disabled>Subscribe '+directionArrow+'</button></form></section>':'';
+  const render=(title,metadata,main)=>template.replace(/\{\{(\w+)\}\}/g,(_,k)=>({title:escape(title),metadata,main,header,footer,sharedStyles,analytics,signup})[k]??fail('Unknown template token: '+k));
   // Rebuild from an explicit allowlist. The public tree never contains source Markdown,
   // private drafts, templates, build scripts, or developer files.
   fs.rmSync(output,{recursive:true,force:true});fs.mkdirSync(output,{recursive:true});
