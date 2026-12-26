@@ -331,12 +331,6 @@
 .wordmark{font-size:26px;font-weight:750;letter-spacing:-1px;color:var(--ink)}
 .site-header .wordmark{font-size:30px}
 @media(max-width:680px){.site-header .wordmark{font-size:25px}}
-.site-footer .wordmark {
-  font-size: 19px;
-  font-weight: 750;
-  letter-spacing: -.65px;
-  align-self: flex-start;
-}
 
 
 .nav-contact {
